@@ -133,8 +133,14 @@ def _parse_xml_response(response_text, season=None, episode=None, filename=None,
                 if year_el is not None and year_el.text:
                     try:
                         sub_year = int(year_el.text)
-                        # Skip if year doesn't match (allow ±1 year tolerance)
-                        if abs(sub_year - year) > 1:
+                        if episode is not None:
+                            # For series the given year is the first air date, while
+                            # later seasons (and re-releases) carry later years: only
+                            # reject subtitles older than the series itself.
+                            if sub_year < year - 1:
+                                continue
+                        # Movies: skip if year doesn't match (allow ±1 year tolerance)
+                        elif abs(sub_year - year) > 1:
                             continue
                     except ValueError:
                         pass
