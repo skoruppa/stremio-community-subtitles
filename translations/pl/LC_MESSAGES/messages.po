@@ -1861,3 +1861,30 @@ msgstr "Zwróć wszystkie wyniki"
 #: templates/main/account_settings.html
 msgid "When enabled, all found subtitles will be returned instead of just the best match. Your auto/manual selection stays as #1, additional results appear as separate entries."
 msgstr "Po włączeniu wszystkie znalezione napisy będą zwracane zamiast tylko najlepszego dopasowania. Twój automatyczny/ręczny wybór pozostaje jako #1, dodatkowe wyniki pojawiają się jako osobne wpisy."
+
+msgid "%(name)s is not connected"
+msgstr "%(name)s nie jest połączony"
+
+msgid "%(name)s paused"
+msgstr "Wstrzymano %(name)s"
+
+msgid "%(name)s resumed"
+msgstr "Wznowiono %(name)s"
+
+msgid "Error updating %(name)s: %(error)s"
+msgstr "Błąd aktualizacji %(name)s: %(error)s"
+
+msgid "Paused"
+msgstr "Wstrzymany"
+
+msgid "Search this provider again"
+msgstr "Znów przeszukuj tego dostawcę"
+
+msgid "Resume"
+msgstr "Wznów"
+
+msgid "Stop searching this provider, keeping the connection"
+msgstr "Przestań przeszukiwać tego dostawcę, zachowując połączenie"
+
+msgid "Pause"
+msgstr "Wstrzymaj"

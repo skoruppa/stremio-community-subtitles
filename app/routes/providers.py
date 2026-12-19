@@ -98,6 +98,43 @@ async def disconnect_provider(provider_name):
     return redirect(url_for('main.account_settings'))
 
 
+@providers_bp.route('/<provider_name>/toggle', methods=['POST'])
+@login_required
+async def toggle_provider(provider_name):
+    """Pause or resume a connected provider without removing its credentials"""
+    provider = ProviderRegistry.get(provider_name)
+    if not provider:
+        await flash(_('Provider %(name)s not found', name=provider_name), 'danger')
+        return redirect(url_for('main.account_settings'))
+
+    user_id = (current_user.auth_id)
+
+    try:
+        async with async_session_maker() as session:
+            result = await session.execute(select(User).filter_by(id=user_id))
+            user = result.scalar_one_or_none()
+
+            credentials = (user.provider_credentials or {}).get(provider_name)
+            if not credentials:
+                await flash(_('%(name)s is not connected', name=provider.display_name), 'warning')
+                return redirect(url_for('main.account_settings'))
+
+            paused = not credentials.get('disabled', False)
+            credentials['disabled'] = paused
+            flag_modified(user, 'provider_credentials')
+            await session.commit()
+            await User.invalidate_token_cache(user.manifest_token)
+
+            if paused:
+                await flash(_('%(name)s paused', name=provider.display_name), 'success')
+            else:
+                await flash(_('%(name)s resumed', name=provider.display_name), 'success')
+    except Exception as e:
+        await flash(_('Error updating %(name)s: %(error)s', name=provider.display_name, error=str(e)), 'danger')
+
+    return redirect(url_for('main.account_settings'))
+
+
 @providers_bp.route('/<uuid:activity_id>/select', methods=['POST'])
 @login_required
 async def select_provider_subtitle(activity_id):

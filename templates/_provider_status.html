@@ -11,7 +11,11 @@
             <div>
                 <h6 class="mb-1">{{ provider.display_name }}</h6>
                 <small class="text-muted">
-                    {% if is_authenticated %}
+                    {% if is_authenticated and provider.is_paused(user) %}
+                        <span class="badge bg-warning text-dark">
+                            <i class="fas fa-pause-circle"></i> {{ _('Paused') }}
+                        </span>
+                    {% elif is_authenticated %}
                         <span class="badge bg-success">
                             <i class="fas fa-check-circle"></i> {{ _('Connected') }}
                         </span>
@@ -34,6 +38,20 @@
                         <i class="fas fa-cog"></i><span class="d-none d-sm-inline"> {{ _('Settings') }}</span>
                     </button>
                     {% endif %}
+                    <form action="{{ url_for('providers.toggle_provider', provider_name=provider.name) }}" method="POST" class="d-inline">
+                        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                        {% if provider.is_paused(user) %}
+                        <button type="submit" class="btn btn-sm btn-outline-success me-1"
+                                title="{{ _('Search this provider again') }}">
+                            <i class="fas fa-play"></i><span class="d-none d-sm-inline"> {{ _('Resume') }}</span>
+                        </button>
+                        {% else %}
+                        <button type="submit" class="btn btn-sm btn-outline-warning me-1"
+                                title="{{ _('Stop searching this provider, keeping the connection') }}">
+                            <i class="fas fa-pause"></i><span class="d-none d-sm-inline"> {{ _('Pause') }}</span>
+                        </button>
+                        {% endif %}
+                    </form>
                     <form action="{{ url_for('providers.disconnect_provider', provider_name=provider.name) }}" method="POST" class="d-inline">
                         <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
                         {% set disconnect_msg = _('Disconnect from %(name)s?', name=provider.display_name) %}

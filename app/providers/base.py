@@ -62,6 +62,14 @@ class BaseSubtitleProvider(ABC):
             return None
         return user.provider_credentials.get(self.name)
     
+    def is_paused(self, user) -> bool:
+        """Turned off by the user: kept connected, but not searched.
+
+        Subtitles already chosen from it are still served.
+        """
+        creds = (getattr(user, 'provider_credentials', None) or {}).get(self.name)
+        return bool(creds and creds.get('disabled'))
+
     async def save_credentials(self, user, credentials: Dict[str, Any]):
         """Save credentials to user model"""
         if not hasattr(user, 'provider_credentials'):

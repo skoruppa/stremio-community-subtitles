@@ -101,9 +101,10 @@ class ProviderRegistry:
         Returns:
             List of active provider instances
         """
-        import asyncio
         active_providers = []
         for provider in cls._providers.values():
+            if provider.is_paused(user):
+                continue
             if await provider.is_authenticated(user):
                 active_providers.append(provider)
         return active_providers
