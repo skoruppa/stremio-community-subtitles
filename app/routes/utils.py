@@ -5,6 +5,7 @@ from sqlalchemy import select
 from sqlalchemy.orm import selectinload
 from ..models import Subtitle, SubtitleVote, UserSubtitleSelection
 from ..extensions import async_session_maker
+from ..lib.episode_match import parse_season_episode
 import os
 import re
 import aiohttp
@@ -979,10 +980,13 @@ def generate_vtt_message(message: str) -> str:
     return f"WEBVTT\n\n00:00:00.000 --> 00:00:08.000\n{message}"
 
 
-def extract_subtitle_from_zip(zip_content: bytes, episode: int = None, video_filename: str = None, alternate_episode: int = None):
+def extract_subtitle_from_zip(zip_content: bytes, episode: int = None, video_filename: str = None,
+                              alternate_episode: int = None, season: int = None):
     """
     Extracts subtitle file from ZIP or RAR archive.
-    If episode is provided, tries to find file matching episode number.
+    If episode is provided, tries to find file matching episode number; with
+    season too, files explicitly marked with another season (multi-season packs)
+    are never picked over the right one.
     If video_filename is provided, scores files by release name similarity.
     Returns tuple: (subtitle_content: bytes, filename: str, extension: str)
     """
@@ -1020,44 +1024,63 @@ def extract_subtitle_from_zip(zip_content: bytes, episode: int = None, video_fil
     
     def find_and_extract(archive_files, read_func, archive_type):
         """Common logic for finding and extracting subtitle from archive"""
-        subtitle_files = [f for f in archive_files if os.path.splitext(f if isinstance(f, str) else f.filename)[1].lower() in subtitle_extensions]
+        def name_of(f):
+            return f if isinstance(f, str) else f.filename
+
+        def extract(f):
+            fname = name_of(f)
+            return (read_func(f), fname, os.path.splitext(fname)[1].lower())
+
+        subtitle_files = [f for f in archive_files if os.path.splitext(name_of(f))[1].lower() in subtitle_extensions]
         
         if not subtitle_files:
-            all_names = [f if isinstance(f, str) else f.filename for f in archive_files]
+            all_names = [name_of(f) for f in archive_files]
             raise ValueError(f"No subtitle file found in {archive_type} archive. Files in archive: {all_names}. Episode filter: {episode}")
         
         if len(subtitle_files) == 1:
-            chosen = subtitle_files[0]
-            fname = chosen if isinstance(chosen, str) else chosen.filename
-            return (read_func(chosen), fname, os.path.splitext(fname)[1].lower())
-        
+            return extract(subtitle_files[0])
+
+        markers = {id(f): parse_season_episode(name_of(f)) for f in subtitle_files}
+
+        # Exact SxxEyy / NxNN marker match. Without a known season any season
+        # is accepted, which is what the loose matching below did anyway.
+        for wanted_episode in episodes_to_try:
+            for f in subtitle_files:
+                marker = markers[id(f)]
+                if marker and marker[1] == wanted_episode and (season is None or marker[0] == season):
+                    return extract(f)
+
+        # Leave out files explicitly marked with another season. If that leaves
+        # nothing, the archive numbers seasons its own way: keep them all.
+        candidates = subtitle_files
+        if season is not None:
+            candidates = [f for f in subtitle_files if not markers[id(f)] or markers[id(f)][0] == season] or subtitle_files
+
         for wanted_episode in episodes_to_try:
             episode_patterns = build_episode_patterns(wanted_episode)
-            for f in subtitle_files:
-                fname = f if isinstance(f, str) else f.filename
-                fname_lower = fname.lower()
-                # Strip directory path for matching
-                fname_base = os.path.basename(fname_lower)
+            for f in candidates:
+                marker = markers[id(f)]
+                # A marked file names its episode exactly: "e1" must not pick S01E10.
+                if marker and marker[1] != wanted_episode:
+                    continue
+                fname_base = os.path.basename(name_of(f).lower())
                 if any(pattern in fname_base for pattern in episode_patterns):
-                    return (read_func(f), fname, os.path.splitext(fname)[1].lower())
+                    return extract(f)
             
             # Second pass: try regex for number at end of filename (e.g. "Title 4.ass")
-            import re
-            for f in subtitle_files:
-                fname = f if isinstance(f, str) else f.filename
-                fname_base = os.path.basename(fname)
-                name_without_ext = os.path.splitext(fname_base)[0]
+            for f in candidates:
+                name_without_ext = os.path.splitext(os.path.basename(name_of(f)))[0]
                 # Match number at end: "Title 4", "Title - 04", "Title_04"
                 match = re.search(r'[\s_\-.](\d+)$', name_without_ext)
                 if match and int(match.group(1)) == wanted_episode:
-                    return (read_func(f), fname, os.path.splitext(fname)[1].lower())
+                    return extract(f)
         
         # Try filename similarity matching when video_filename is available
-        if video_filename and len(subtitle_files) > 1:
+        if video_filename and len(candidates) > 1:
             best_score = 0.0
             best_file = None
-            for f in subtitle_files:
-                fname = f if isinstance(f, str) else f.filename
+            for f in candidates:
+                fname = name_of(f)
                 fname_base = os.path.basename(fname)
                 # Use both full path and basename for matching (folders often contain release info)
                 full_path = fname.replace('/', ' ').replace('\\', ' ')
@@ -1069,12 +1092,9 @@ def extract_subtitle_from_zip(zip_content: bytes, episode: int = None, video_fil
                     best_score = score
                     best_file = f
             if best_file and best_score > 0.05:
-                fname = best_file if isinstance(best_file, str) else best_file.filename
-                return (read_func(best_file), fname, os.path.splitext(fname)[1].lower())
+                return extract(best_file)
         
-        chosen = subtitle_files[0]
-        fname = chosen if isinstance(chosen, str) else chosen.filename
-        return (read_func(chosen), fname, os.path.splitext(fname)[1].lower())
+        return extract(candidates[0])
     
     # Check if RAR
     if zip_content[:4] == b'Rar!':
