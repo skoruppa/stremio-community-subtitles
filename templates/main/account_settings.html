@@ -130,7 +130,7 @@
                 {% if not all_providers is defined %}{% set all_providers = get_all_providers() %}{% endif %}
                 
                 {% for provider, is_authenticated in all_providers %}
-                    {{ render_provider_status(provider, current_user, is_authenticated) }}
+                    {{ render_provider_status(provider, user, is_authenticated) }}
                 {% endfor %}
             </div>
         </div>
