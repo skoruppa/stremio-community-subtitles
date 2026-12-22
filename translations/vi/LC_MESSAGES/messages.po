@@ -2,8 +2,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: stremio-community-subtitles\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-08-26 23:00+0200\n"
-"PO-Revision-Date: 2026-10-22 02:58\n"
+"POT-Creation-Date: 2026-12-19 01:57+0100\n"
+"PO-Revision-Date: 2026-12-20 03:20\n"
 "Last-Translator: \n"
 "Language-Team: Vietnamese\n"
 "MIME-Version: 1.0\n"
@@ -26,180 +26,6 @@ msgstr "Stremio Community Subtitles - Xác nhận Email của bạn"
 msgid "Stremio Community Subtitles - Reset Your Password"
 msgstr "Stremio Community Subtitles - Đặt lại mật khẩu"
 
-#: app/forms.py:12 app/forms.py:20 app/forms.py:134
-msgid "Email"
-msgstr "Email"
-
-#: app/forms.py:13 app/forms.py:21
-msgid "Password"
-msgstr "Mật khẩu"
-
-#: app/forms.py:14
-msgid "Remember Me"
-msgstr "Ghi nhớ đăng nhập"
-
-#: app/forms.py:15
-msgid "Sign In"
-msgstr "Đăng nhập"
-
-#: app/forms.py:19
-msgid "Username"
-msgstr "Tên người dùng"
-
-#: app/forms.py:22 app/forms.py:140
-msgid "Confirm Password"
-msgstr "Xác nhận mật khẩu"
-
-#: app/forms.py:23 app/forms.py:145
-msgid "Preferred Subtitle Languages"
-msgstr "Ngôn ngữ phụ đề ưu tiên"
-
-#: app/forms.py:24 templates/base.html:96 templates/main/index.html:14
-msgid "Register"
-msgstr "Đăng ký"
-
-#: app/forms.py:49
-msgid "Subtitle File (.srt, .sub, .txt, .ass, .ssa)"
-msgstr "Tập tin phụ đề (.srt, .sub, .txt, .ass, .ssa)"
-
-#: app/forms.py:51
-msgid "Only .srt, .sub, .txt, .ass, .ssa files allowed!"
-msgstr "Chỉ cho phép định dạng .srt, .sub, .txt, .ass, .ssa!"
-
-#: app/forms.py:53
-msgid "Subtitle Language"
-msgstr "Ngôn ngữ phụ đề"
-
-#: app/forms.py:54
-msgid "Encoding"
-msgstr "Bảng mã"
-
-#: app/forms.py:55
-msgid "FPS (Frames Per Second)"
-msgstr "FPS (Số khung hình mỗi giây)"
-
-#: app/forms.py:56
-msgid "Auto"
-msgstr "Tự động"
-
-#: app/forms.py:59
-msgid "Author (Optional)"
-msgstr "Tác giả (Tùy chỉnh)"
-
-#: app/forms.py:60
-msgid "Version/Sync Info (Optional)"
-msgstr "Thông tin phiên bản/đồng bộ (Không bắt buộc)"
-
-#: app/forms.py:61 templates/_provider_subtitle_list_item.html:43
-#: templates/_subtitle_list_item.html:51
-msgid "Forced/Foreign Parts Only"
-msgstr "Chỉ phụ đề bắt buộc/phụ đề nước ngoài"
-
-#: app/forms.py:64
-msgid "Content ID"
-msgstr "Content ID"
-
-#: app/forms.py:66
-msgid "IMDB ID (e.g., tt1234567) or Kitsu ID (e.g., kitsu:12345)"
-msgstr "IMDB ID (vd: tt1234567) hoặc Kitsu ID (vd: kitsu:12345)"
-
-#: app/forms.py:67
-msgid "Content Type"
-msgstr "Loại nội dung"
-
-#: app/forms.py:68 templates/main/content_detail.html:30
-#: templates/main/dashboard.html:63 templates/main/upload_subtitle.html:121
-msgid "Movie"
-msgstr "Phim"
-
-#: app/forms.py:68
-msgid "TV Series"
-msgstr "Phim bộ"
-
-#: app/forms.py:70
-msgid "Season Number"
-msgstr "Số mùa"
-
-#: app/forms.py:72
-msgid "Required for TV series (default: 1)"
-msgstr "Dùng cho Phim bộ (Mặc định: 1)"
-
-#: app/forms.py:73
-msgid "Episode Number"
-msgstr "Số tập"
-
-#: app/forms.py:75
-msgid "Required for TV series"
-msgstr "Dùng cho Phim bộ"
-
-#: app/forms.py:77 templates/main/upload_subtitle.html:4
-#: templates/main/upload_subtitle.html:11
-#: templates/main/upload_subtitle.html:21
-msgid "Upload Subtitle"
-msgstr "Tải lên phụ đề"
-
-#: app/forms.py:117
-msgid "Content ID must be either IMDB ID (starting with \"tt\") or Kitsu ID (format \"kitsu:12345\")"
-msgstr "Content ID phải là IMDB ID (bắt đầu bằng \"tt\") hoặc Kitsu ID (định dạng \"kitsu:12345\")"
-
-#: app/forms.py:123
-msgid "Episode number is required for TV series"
-msgstr "Phim bộ bắt buộc phải có Số tập"
-
-#: app/forms.py:127
-msgid "Current Password"
-msgstr "Mật khẩu hiện tại"
-
-#: app/forms.py:128 app/forms.py:139
-msgid "New Password"
-msgstr "Mật khẩu mới"
-
-#: app/forms.py:129
-msgid "Confirm New Password"
-msgstr "Xác nhận mật khẩu mới"
-
-#: app/forms.py:130 templates/auth/change_password.html:11
-#: templates/main/account_settings.html:174
-msgid "Change Password"
-msgstr "Thay đổi mật khẩu"
-
-#: app/forms.py:135
-msgid "Request Password Reset"
-msgstr "Yêu cầu đặt lại mật khẩu"
-
-#: app/forms.py:141 templates/auth/reset_password_request.html:11
-#: templates/email/reset_password.html:54
-msgid "Reset Password"
-msgstr "Đặt lại mật khẩu"
-
-#: app/forms.py:146
-msgid "Update Preference"
-msgstr "Cập nhật tùy chọn"
-
-#: app/forms.py:150
-msgid "Use OpenSubtitles Integration"
-msgstr "Sử dụng tính năng tích hợp OpenSubtitles"
-
-#: app/forms.py:152 templates/providers/opensubtitles_form.html:3
-msgid "OpenSubtitles Username"
-msgstr "Tên người dùng OpenSubtitles"
-
-#: app/forms.py:154
-msgid "Your OpenSubtitles.com Username"
-msgstr "Tên người dùng OpenSubtitles.com của bạn"
-
-#: app/forms.py:158 templates/providers/opensubtitles_form.html:12
-msgid "OpenSubtitles Password"
-msgstr "Mật khẩu OpenSubtitles"
-
-#: app/forms.py:160
-msgid "Your OpenSubtitles.com Password"
-msgstr "Mật khẩu OpenSubtitles.com của bạn"
-
-#: app/forms.py:163
-msgid "Save OpenSubtitles Settings"
-msgstr "Lưu cài đặt OpenSubtitles"
-
 #: app/routes/auth.py:33
 msgid "Invalid email or password"
 msgstr "Email hoặc mật khẩu không hợp lệ"
@@ -208,87 +34,91 @@ msgstr "Email hoặc mật khẩu không hợp lệ"
 msgid "Please confirm your email address before logging in."
 msgstr "Vui lòng xác nhận địa chỉ Email của bạn trước khi đăng nhập."
 
-#: app/routes/auth.py:152
+#: app/routes/auth.py:82
+msgid "Registration is currently disabled."
+msgstr ""
+
+#: app/routes/auth.py:156
 msgid "A confirmation email has been sent."
 msgstr "Đã gửi email xác nhận."
 
-#: app/routes/auth.py:155
+#: app/routes/auth.py:159
 msgid "Registration successful, but failed to send confirmation email. Please contact support."
 msgstr "Đăng ký thành công nhưng không thể gửi email xác nhận. Vui lòng liên hệ hỗ trợ."
 
-#: app/routes/auth.py:157
+#: app/routes/auth.py:161
 msgid "Registration successful! You can now log in."
 msgstr "Đăng ký thành công! Đăng ký thành công! Bạn có thể đăng nhập ngay."
 
-#: app/routes/auth.py:164
+#: app/routes/auth.py:168
 msgid "An error occurred during registration."
 msgstr "Đã xảy ra lỗi trong quá trình đăng ký."
 
-#: app/routes/auth.py:170
+#: app/routes/auth.py:174
 msgid "An unexpected error occurred."
 msgstr "Đã xảy ra lỗi không mong muốn."
 
-#: app/routes/auth.py:185
+#: app/routes/auth.py:189
 msgid "Current password is incorrect"
 msgstr "Mật khẩu hiện tại không chính xác"
 
-#: app/routes/auth.py:191
+#: app/routes/auth.py:195
 msgid "Your password has been updated"
 msgstr "Mật khẩu của bạn đã được cập nhật"
 
-#: app/routes/auth.py:211
+#: app/routes/auth.py:215
 msgid "Check your email for instructions"
 msgstr "Kiểm tra email của bạn để xem hướng dẫn"
 
-#: app/routes/auth.py:214
+#: app/routes/auth.py:218
 msgid "Failed to send reset email. Please try again later."
 msgstr "Không thể gửi email đặt lại mật khẩu. Vui lòng thử lại sau."
 
-#: app/routes/auth.py:216
+#: app/routes/auth.py:220
 msgid "If that email is in our database, we sent a reset link"
 msgstr "Nếu địa chỉ email đó có trong cơ sở dữ liệu của chúng tôi, chúng tôi sẽ gửi cho bạn một liên kết đặt lại mật khẩu"
 
-#: app/routes/auth.py:237
+#: app/routes/auth.py:241
 msgid "Email is required."
 msgstr "Email là bắt buộc."
 
-#: app/routes/auth.py:247
+#: app/routes/auth.py:251
 msgid "A new confirmation email has been sent."
 msgstr "Một email xác nhận mới đã được gửi."
 
-#: app/routes/auth.py:250
+#: app/routes/auth.py:254
 msgid "Failed to send confirmation email. Please try again later."
 msgstr "Không thể gửi email xác nhận. Vui lòng thử lại sau."
 
-#: app/routes/auth.py:252
+#: app/routes/auth.py:256
 msgid "If that email is in our database and not confirmed, we sent a link."
 msgstr "Nếu địa chỉ email đó có trong cơ sở dữ liệu của chúng tôi và chưa được xác nhận, chúng tôi sẽ gửi đường dẫn."
 
-#: app/routes/auth.py:264
+#: app/routes/auth.py:268
 msgid "The confirmation link is invalid or has expired."
 msgstr "Liên kết xác nhận không hợp lệ hoặc đã hết hạn."
 
-#: app/routes/auth.py:270 app/routes/auth.py:299
+#: app/routes/auth.py:274 app/routes/auth.py:303
 msgid "User not found."
 msgstr "Không tìm thấy người dùng."
 
-#: app/routes/auth.py:274
+#: app/routes/auth.py:278
 msgid "Your email has already been confirmed."
 msgstr "Email của bạn đã được xác nhận."
 
-#: app/routes/auth.py:282
+#: app/routes/auth.py:286
 msgid "Your email has been confirmed. You can now log in."
 msgstr "Email của bạn đã được xác nhận. Bạn có thể đăng nhập ngay bây giờ."
 
-#: app/routes/auth.py:293
+#: app/routes/auth.py:297
 msgid "The reset link is invalid or has expired."
 msgstr "Liên kết đặt lại không hợp lệ hoặc đã hết hạn."
 
-#: app/routes/auth.py:306
+#: app/routes/auth.py:310
 msgid "Your password has been reset."
 msgstr "Mật khẩu của bạn đã được đặt lại."
 
-#: app/routes/content.py:229
+#: app/routes/content.py:234
 msgid "An error occurred while searching for subtitles."
 msgstr "Đã xảy ra lỗi trong quá trình tìm kiếm phụ đề."
 
@@ -296,287 +126,318 @@ msgstr "Đã xảy ra lỗi trong quá trình tìm kiếm phụ đề."
 msgid "Please log in to access this page."
 msgstr "Vui lòng đăng nhập để truy cập trang này."
 
-#: app/routes/main.py:185
+#: app/routes/main.py:195
 msgid "Preferred languages updated successfully!"
 msgstr "Ngôn ngữ ưu tiên đã được cập nhật thành công!"
 
-#: app/routes/main.py:190
+#: app/routes/main.py:200
 msgid "Failed to update language."
 msgstr "Không thể cập nhật ngôn ngữ."
 
-#: app/routes/main.py:222
+#: app/routes/main.py:232
 msgid "Activity record not found."
 msgstr "Không tìm thấy bản ghi hoạt động."
 
-#: app/routes/main.py:232
+#: app/routes/main.py:242
 msgid "You do not have permission to delete this activity record."
 msgstr "Bạn không có quyền xóa bản ghi hoạt động này."
 
-#: app/routes/main.py:238
+#: app/routes/main.py:248
 msgid "Activity record deleted successfully."
 msgstr "Bản ghi hoạt động đã được xóa thành công."
 
-#: app/routes/main.py:242
+#: app/routes/main.py:252
 msgid "Error deleting activity record. Please try again."
 msgstr "Không thể xóa bản ghi hoạt động. Vui lòng thử lại."
 
-#: app/routes/main.py:260
+#: app/routes/main.py:270
 msgid "Username confirmation does not match. Account not deleted."
 msgstr "Xác nhận tên người dùng không khớp. Tài khoản không bị xóa."
 
-#: app/routes/main.py:281
+#: app/routes/main.py:291
 msgid "Your account has been permanently deleted."
 msgstr "Tài khoản của bạn đã bị xóa vĩnh viễn."
 
-#: app/routes/main.py:287
+#: app/routes/main.py:297
 msgid "Error deleting account. Please try again or contact support."
 msgstr "Không thể xóa tài khoản. Vui lòng thử lại hoặc liên hệ hỗ trợ."
 
-#: app/routes/providers.py:22 app/routes/providers.py:75
+#: app/routes/providers.py:22 app/routes/providers.py:77
+#: app/routes/providers.py:107
 #, python-format
 msgid "Provider %(name)s not found"
 msgstr "Không tìm thấy nhà cung cấp %(name)s"
 
-#: app/routes/providers.py:49
+#: app/routes/providers.py:50
 #, python-format
 msgid "%(name)s settings updated!"
 msgstr "Đã cập nhật cài đặt %(name)s!"
 
-#: app/routes/providers.py:60
+#: app/routes/providers.py:62
 #, python-format
 msgid "Successfully connected to %(name)s!"
 msgstr "Đã kết nối thành công với %(name)s!"
 
-#: app/routes/providers.py:62
+#: app/routes/providers.py:64
 #, python-format
 msgid "Authentication failed: %(error)s"
 msgstr "Xác thực không thành công: %(error)s"
 
-#: app/routes/providers.py:64
+#: app/routes/providers.py:66
 #, python-format
 msgid "Error connecting to %(name)s: %(error)s"
 msgstr "Lỗi kết nối với %(name)s: %(error)s"
 
-#: app/routes/providers.py:91
+#: app/routes/providers.py:94
 #, python-format
 msgid "Disconnected from %(name)s"
 msgstr "Đã ngắt kết nối khỏi %(name)s"
 
-#: app/routes/providers.py:93
+#: app/routes/providers.py:96
 #, python-format
 msgid "Error disconnecting: %(error)s"
 msgstr "Lỗi ngắt kết nối: %(error)s"
 
-#: app/routes/providers.py:119 app/routes/providers.py:202
+#: app/routes/providers.py:119
+#, python-format
+msgid "%(name)s is not connected"
+msgstr ""
+
+#: app/routes/providers.py:129
+#, python-format
+msgid "%(name)s paused"
+msgstr ""
+
+#: app/routes/providers.py:131
+#, python-format
+msgid "%(name)s resumed"
+msgstr ""
+
+#: app/routes/providers.py:133
+#, python-format
+msgid "Error updating %(name)s: %(error)s"
+msgstr ""
+
+#: app/routes/providers.py:159 app/routes/providers.py:242
 msgid "Missing required parameters"
 msgstr "Thiếu tham số bắt buộc"
 
-#: app/routes/providers.py:164
+#: app/routes/providers.py:204
 msgid "Subtitle selected successfully!"
 msgstr "Đã chọn phụ đề thành công!"
 
-#: app/routes/providers.py:167
+#: app/routes/providers.py:207
 #, python-format
 msgid "Error selecting subtitle: %(error)s"
 msgstr "Lỗi khi chọn phụ đề: %(error)s"
 
-#: app/routes/providers.py:189
+#: app/routes/providers.py:229
 msgid "Cannot link subtitle: video has no hash"
 msgstr "Không thể liên kết phụ đề: video không có mã hash"
 
-#: app/routes/providers.py:225
+#: app/routes/providers.py:265
 msgid "This subtitle is already linked to this video version"
 msgstr "Phụ đề này đã được liên kết với phiên bản video này"
 
-#: app/routes/providers.py:312
+#: app/routes/providers.py:352
 msgid "Subtitle successfully linked to this video version!"
 msgstr "Phụ đề đã được liên kết thành công với phiên bản video này!"
 
-#: app/routes/providers.py:316 app/routes/subtitles.py:1169
+#: app/routes/providers.py:356 app/routes/subtitles.py:1445
 msgid "Error linking subtitle"
 msgstr "Lỗi liên kết phụ đề"
 
-#: app/routes/subtitles.py:815
+#: app/routes/subtitles.py:1091
 msgid "Content ID must be either IMDB ID (starting with \"tt\") or Kitsu ID (format \"kitsu:12345\") or MAL ID (format \"mal:12345\")"
 msgstr "Content ID phải là IMDB ID (bắt đầu bằng \"tt\") hoặc Kitsu ID (định dạng \"kitsu:12345\") hoặc MAL ID (định dạng \"mal:12345\")"
 
-#: app/routes/subtitles.py:825
+#: app/routes/subtitles.py:1101
 msgid "Episode number is required for series"
 msgstr "Phim bộ bắt buộc phải có Số tập"
 
-#: app/routes/subtitles.py:916
+#: app/routes/subtitles.py:1192
 msgid "These subtitles already exist for this content and video version."
 msgstr "Phụ đề cho nội dung và phiên bản video này đã có sẵn."
 
-#: app/routes/subtitles.py:947
+#: app/routes/subtitles.py:1223
 msgid "Server error: Cloudinary storage is not properly configured."
 msgstr "Lỗi máy chủ: Cấu hình lưu trữ Cloudinary chưa chính xác."
 
-#: app/routes/subtitles.py:973
+#: app/routes/subtitles.py:1249
 #, python-format
 msgid "Error processing/uploading subtitle: %(error)s"
 msgstr "Lỗi khi xử lý/tải phụ đề: %(error)s"
 
-#: app/routes/subtitles.py:982
+#: app/routes/subtitles.py:1258
 msgid "Internal error: Subtitle path not determined."
 msgstr "Lỗi nội bộ: Không xác định được đường dẫn phụ đề."
 
-#: app/routes/subtitles.py:1041
+#: app/routes/subtitles.py:1317
 msgid "Subtitle uploaded and selected successfully!"
 msgstr "Phụ đề đã được tải lên và chọn thành công!"
 
-#: app/routes/subtitles.py:1045
+#: app/routes/subtitles.py:1321
 msgid "Subtitle uploaded, but failed to auto-select."
 msgstr "Phụ đề đã được tải lên nhưng không tự động chọn được."
 
-#: app/routes/subtitles.py:1057
+#: app/routes/subtitles.py:1333
 msgid "Error uploading subtitle. Please try again."
 msgstr "Lỗi khi tải phụ đề lên. Vui lòng thử lại."
 
-#: app/routes/subtitles.py:1078
+#: app/routes/subtitles.py:1354
 msgid "Cannot link: your video has no hash (try playing it first)"
 msgstr "Không thể liên kết: video của bạn không có mã hash (hãy thử phát video trước)"
 
-#: app/routes/subtitles.py:1092
+#: app/routes/subtitles.py:1368
 msgid "Subtitle does not match this content"
 msgstr "Phụ đề không khớp với nội dung này"
 
-#: app/routes/subtitles.py:1105
+#: app/routes/subtitles.py:1381
 msgid "This subtitle is already linked to your video version"
 msgstr "Phụ đề này đã được liên kết với phiên bản video của bạn"
 
-#: app/routes/subtitles.py:1163
+#: app/routes/subtitles.py:1439
 msgid "Subtitle linked to your video version. It will now auto-select for others with the same file."
 msgstr "Phụ đề được liên kết với phiên bản video của bạn. Giờ đây, nó sẽ tự động chọn cho những người khác có cùng tệp tin."
 
-#: app/routes/subtitles.py:1221
+#: app/routes/subtitles.py:1497
 msgid "Subtitle selection updated."
 msgstr "Đã cập nhật tùy chọn phụ đề."
 
-#: app/routes/subtitles.py:1225
+#: app/routes/subtitles.py:1501
 msgid "Error updating subtitle selection."
 msgstr "Lỗi khi cập nhật lựa chọn phụ đề."
 
-#: app/routes/subtitles.py:1247
+#: app/routes/subtitles.py:1523
 msgid "Voting is not available for this type of subtitle."
 msgstr "Chức năng bình chọn không khả dụng cho loại phụ đề này."
 
-#: app/routes/subtitles.py:1262 templates/main/content_detail.html:328
+#: app/routes/subtitles.py:1538 templates/main/content_detail.html:328
 #: templates/main/my_subtitles.html:142
 #: templates/main/selected_subtitles.html:168
 #: templates/main/voted_subtitles.html:140
 msgid "Vote removed."
 msgstr "Đã xóa bình chọn."
 
-#: app/routes/subtitles.py:1267 templates/main/content_detail.html:330
+#: app/routes/subtitles.py:1543 templates/main/content_detail.html:330
 #: templates/main/my_subtitles.html:144
 #: templates/main/selected_subtitles.html:170
 #: templates/main/voted_subtitles.html:142
 msgid "Vote updated."
 msgstr "Đã cập nhật bình chọn."
 
-#: app/routes/subtitles.py:1273 templates/main/content_detail.html:329
+#: app/routes/subtitles.py:1549 templates/main/content_detail.html:329
 #: templates/main/my_subtitles.html:143
 #: templates/main/selected_subtitles.html:169
 #: templates/main/voted_subtitles.html:141
 msgid "Vote recorded."
 msgstr "Đã ghi nhận bình chọn."
 
-#: app/routes/subtitles.py:1284 templates/main/content_detail.html:331
+#: app/routes/subtitles.py:1560 templates/main/content_detail.html:331
 #: templates/main/my_subtitles.html:145
 #: templates/main/selected_subtitles.html:171
 #: templates/main/voted_subtitles.html:143
 msgid "Error processing vote."
 msgstr "Lỗi khi xử lý bình chọn."
 
-#: app/routes/subtitles.py:1302
+#: app/routes/subtitles.py:1578
 msgid "You do not have permission to delete this selection."
 msgstr "Bạn không có quyền xóa lựa chọn này."
 
-#: app/routes/subtitles.py:1308
+#: app/routes/subtitles.py:1584
 msgid "Selection deleted successfully."
 msgstr "Đã xóa lựa chọn thành công."
 
-#: app/routes/subtitles.py:1312
+#: app/routes/subtitles.py:1588
 msgid "Error deleting selection."
 msgstr "Lỗi khi xóa lựa chọn."
 
-#: app/routes/subtitles.py:1345
+#: app/routes/subtitles.py:1634
 msgid "All subtitle selections for this content have been reset."
 msgstr "Tất cả các lựa chọn phụ đề cho nội dung này đã được đặt lại."
 
-#: app/routes/subtitles.py:1351
+#: app/routes/subtitles.py:1640
 msgid "No selections to reset for this content."
 msgstr "Không có lựa chọn nào để đặt lại cho nội dung này."
 
-#: app/routes/subtitles.py:1580
+#: app/routes/subtitles.py:1869
 msgid "You do not have permission to delete this subtitle."
 msgstr "Bạn không có quyền xóa phụ đề này."
 
-#: app/routes/subtitles.py:1644
+#: app/routes/subtitles.py:1933
 msgid "Subtitle deleted successfully."
 msgstr "Đã xóa phụ đề thành công."
 
-#: app/routes/subtitles.py:1648
+#: app/routes/subtitles.py:1937
 msgid "Error deleting subtitle."
 msgstr "Lỗi khi xóa phụ đề."
 
-#: app/routes/subtitles.py:1676
-msgid "You do not have permission to download this subtitle."
-msgstr "Bạn không có quyền tải xuống phụ đề này."
-
-#: app/routes/subtitles.py:1701
+#: app/routes/subtitles.py:1979
 #, python-format
 msgid "Admin's %(provider)s account is not configured/active; cannot download this linked subtitle."
 msgstr "Tài khoản %(provider)s của Admin chưa được cấu hình hoặc chưa kích hoạt; không thể tải phụ đề liên kết này."
 
-#: app/routes/subtitles.py:1716 app/routes/subtitles.py:1726
+#: app/routes/subtitles.py:1994 app/routes/subtitles.py:2004
+#: app/routes/subtitles.py:2098
 #, python-format
 msgid "Error downloading from %(provider)s: %(error)s"
 msgstr "Lỗi khi tải xuống từ %(provider)s: %(error)s"
 
-#: app/routes/subtitles.py:1723
+#: app/routes/subtitles.py:2001
 #, python-format
 msgid "%(provider)s authentication expired. Please log in again in account settings."
 msgstr "Xác thực %(provider)s đã hết hạn. Vui lòng đăng nhập lại trong phần cài đặt tài khoản."
 
-#: app/routes/subtitles.py:1752
+#: app/routes/subtitles.py:2049
+msgid "Provider not found."
+msgstr ""
+
+#: app/routes/subtitles.py:2057
+#, python-format
+msgid "%(provider)s is not connected. Please connect in account settings."
+msgstr ""
+
+#: app/routes/subtitles.py:2101 app/routes/subtitles.py:2105
+msgid "Error downloading subtitle."
+msgstr ""
+
+#: app/routes/subtitles.py:2117
 msgid "Target video hash is missing."
 msgstr "Thiếu mã Hash của video mục tiêu."
 
-#: app/routes/subtitles.py:1755
+#: app/routes/subtitles.py:2120
 msgid "Activity ID is missing."
 msgstr "Thiếu Activity ID."
 
-#: app/routes/subtitles.py:1761
+#: app/routes/subtitles.py:2126
 msgid "Invalid Activity ID format."
 msgstr "Định dạng Activity ID không hợp lệ."
 
-#: app/routes/subtitles.py:1780
+#: app/routes/subtitles.py:2145
 msgid "Content ID mismatch between subtitle and activity."
 msgstr "Content ID không khớp giữa phụ đề và hoạt động."
 
-#: app/routes/subtitles.py:1784
+#: app/routes/subtitles.py:2149
 msgid "This operation is not applicable to provider-linked entries in this manner."
 msgstr "Thao tác này không áp dụng cho các mục được liên kết với nhà cung cấp theo cách này."
 
-#: app/routes/subtitles.py:1787
+#: app/routes/subtitles.py:2152
 msgid "Original subtitle does not have a file path, cannot mark as compatible."
 msgstr "Phụ đề gốc không có đường dẫn tệp, không thể đánh dấu là tương thích."
 
-#: app/routes/subtitles.py:1805
+#: app/routes/subtitles.py:2170
 msgid "A compatible subtitle entry for this hash already exists. Selecting it."
 msgstr "Một phụ đề tương thích cho mã Hash này đã tồn tại. Đang chọn nó."
 
-#: app/routes/subtitles.py:1824
+#: app/routes/subtitles.py:2189
 msgid "Subtitle marked as compatible with the current video version."
 msgstr "Phụ đề đã được đánh dấu là tương thích với phiên bản video hiện tại."
 
-#: app/routes/subtitles.py:1865
+#: app/routes/subtitles.py:2230
 msgid "An error occurred."
 msgstr "Đã xảy ra lỗi."
 
-#: app/routes/utils.py:1067
+#: app/routes/utils.py:1180
 msgid "OpenSubtitles authentication expired. Please log in again in account settings."
 msgstr "Xác thực OpenSubtitles đã hết hạn. Vui lòng đăng nhập lại trong phần cài đặt tài khoản."
 
@@ -589,63 +450,83 @@ msgid "Next"
 msgstr "Tiếp"
 
 #: templates/_provider_status.html:16
+msgid "Paused"
+msgstr ""
+
+#: templates/_provider_status.html:20
 msgid "Connected"
 msgstr "Đã kết nối"
 
-#: templates/_provider_status.html:20
+#: templates/_provider_status.html:24
 msgid "Not Connected"
 msgstr "Chưa kết nối"
 
-#: templates/_provider_status.html:24
+#: templates/_provider_status.html:28
 msgid "Hash Matching"
 msgstr "Khớp mã Hash"
 
-#: templates/_provider_status.html:34
+#: templates/_provider_status.html:38
 msgid "Settings"
 msgstr "Cài đặt"
 
-#: templates/_provider_status.html:39
+#: templates/_provider_status.html:45
+msgid "Search this provider again"
+msgstr ""
+
+#: templates/_provider_status.html:46
+msgid "Resume"
+msgstr ""
+
+#: templates/_provider_status.html:50
+msgid "Stop searching this provider, keeping the connection"
+msgstr ""
+
+#: templates/_provider_status.html:51
+msgid "Pause"
+msgstr ""
+
+#: templates/_provider_status.html:57
 #, python-format
 msgid "Disconnect from %(name)s?"
 msgstr "Ngắt kết nối khỏi %(name)s?"
 
-#: templates/_provider_status.html:42
+#: templates/_provider_status.html:60
 msgid "Disconnect"
 msgstr "Ngắt kết nối"
 
-#: templates/_provider_status.html:49 templates/_provider_status.html:73
+#: templates/_provider_status.html:67 templates/_provider_status.html:91
 msgid "Connect"
 msgstr "Kết nối"
 
-#: templates/_provider_status.html:62
+#: templates/_provider_status.html:80
 #, python-format
 msgid "Connect to %(name)s"
 msgstr "Kết nối tới %(name)s"
 
-#: templates/_provider_status.html:71 templates/_provider_status.html:119
-#: templates/main/account_settings.html:221
+#: templates/_provider_status.html:89 templates/_provider_status.html:137
+#: templates/main/account_settings.html:234
 msgid "Cancel"
 msgstr "Hủy"
 
-#: templates/_provider_status.html:87
+#: templates/_provider_status.html:105
 #, python-format
 msgid "%(name)s Settings"
 msgstr "Cài đặt %(name)s"
 
-#: templates/_provider_status.html:104 templates/providers/subdl_form.html:15
+#: templates/_provider_status.html:122 templates/providers/subdl_form.html:15
 #: templates/providers/subsource_form.html:14
 msgid "Try to provide ASS/SSA format"
 msgstr "Cố gắng cung cấp định dạng ASS/SSA"
 
-#: templates/_provider_status.html:107
+#: templates/_provider_status.html:125
 msgid "Enable this to always offer ASS format option for this provider."
 msgstr "Bật tính năng này để luôn cung cấp tùy chọn định dạng ASS cho nhà cung cấp này."
 
-#: templates/_provider_status.html:114
+#: templates/_provider_status.html:132
 msgid "No additional settings available for this provider."
 msgstr "Không có cài đặt bổ sung cho nhà cung cấp này."
 
-#: templates/_provider_status.html:121
+#: templates/_provider_status.html:139
 msgid "Save"
 msgstr "Lưu"
 
@@ -678,22 +559,32 @@ msgstr "Được dịch bởi AI"
 msgid "Hearing Impaired"
 msgstr "Dành cho người khiếm thính"
 
+#: templates/_provider_subtitle_list_item.html:43
+#: templates/_subtitle_list_item.html:51
+msgid "Forced/Foreign Parts Only"
+msgstr "Chỉ phụ đề bắt buộc/phụ đề nước ngoài"
+
 #: templates/_provider_subtitle_list_item.html:50
 #: templates/_subtitle_list_item.html:72
 msgid "Selected"
 msgstr "Đã chọn"
 
-#: templates/_provider_subtitle_list_item.html:62
+#: templates/_provider_subtitle_list_item.html:53
+#: templates/_subtitle_list_item.html:106
+msgid "Download Subtitle"
+msgstr ""
+
+#: templates/_provider_subtitle_list_item.html:66
 #: templates/_subtitle_list_item.html:98
 msgid "Link this subtitle to the current video version for the community"
 msgstr "Liên kết phụ đề này với phiên bản video hiện tại cho cộng đồng"
 
-#: templates/_provider_subtitle_list_item.html:63
+#: templates/_provider_subtitle_list_item.html:67
 #: templates/_subtitle_list_item.html:89 templates/_subtitle_list_item.html:99
 msgid "Link"
 msgstr "Liên kết"
 
-#: templates/_provider_subtitle_list_item.html:78
+#: templates/_provider_subtitle_list_item.html:82
 #: templates/_subtitle_list_item.html:77
 msgid "Select"
 msgstr "Chọn"
@@ -752,46 +643,81 @@ msgstr "Bạn có chắc chắn muốn xóa phụ đề này? Hành động này
 msgid "Delete Subtitle"
 msgstr "Xóa phụ đề"
 
-#: templates/base.html:53 templates/main/dashboard.html:3
+#: templates/base.html:81 templates/base.html:136
+msgid "Choose appearance"
+msgstr ""
+
+#: templates/base.html:81 templates/base.html:85 templates/base.html:136
+#: templates/base.html:140 templates/base.html:285
+msgid "Appearance"
+msgstr ""
+
+#: templates/base.html:88 templates/base.html:143 templates/base.html:281
+msgid "Light"
+msgstr ""
+
+#: templates/base.html:93 templates/base.html:148 templates/base.html:282
+msgid "Dark"
+msgstr ""
+
+#: templates/base.html:98 templates/base.html:153 templates/base.html:283
+msgid "System"
+msgstr ""
+
+#: templates/base.html:104 templates/base.html:108 templates/base.html:159
+#: templates/base.html:163
+msgid "Language"
+msgstr ""
+
+#: templates/base.html:126 templates/main/dashboard.html:3
 #: templates/main/upload_subtitle.html:18
 msgid "Dashboard"
 msgstr "Bảng điều khiển"
 
-#: templates/base.html:56 templates/main/account_settings.html:162
+#: templates/base.html:129 templates/main/account_settings.html:175
 #: templates/main/dashboard.html:101
 msgid "Install Addon"
 msgstr "Cài đặt Addon"
 
-#: templates/base.html:76
+#: templates/base.html:174
 msgid "Upload Subtitles"
 msgstr "Tải lên phụ đề"
 
-#: templates/base.html:84 templates/main/my_subtitles.html:4
+#: templates/base.html:182 templates/main/my_subtitles.html:4
 #: templates/main/my_subtitles.html:9
 msgid "My Subtitles"
 msgstr "Phụ đề của tôi"
 
-#: templates/base.html:86 templates/main/account_settings.html:4
+#: templates/base.html:184 templates/main/account_settings.html:4
 #: templates/main/account_settings.html:9
 msgid "Account Settings"
 msgstr "Cài đặt tài khoản"
 
-#: templates/base.html:88
+#: templates/base.html:186
 msgid "Logout"
 msgstr "Đăng xuất"
 
-#: templates/auth/login.html:11 templates/base.html:93
-#: templates/main/index.html:13
+#: templates/auth/login.html:11 templates/base.html:191
+#: templates/main/index.html:17
 msgid "Login"
 msgstr "Đăng nhập"
 
-#: templates/base.html:120
+#: templates/base.html:195 templates/main/index.html:19
+msgid "Register"
+msgstr "Đăng ký"
+
+#: templates/base.html:207
 msgid "Like my addon? Consider"
 msgstr "Thích addon của tôi? Hãy cân nhắc"
 
-#: templates/base.html:120
+#: templates/base.html:207
 msgid "buying me a coffee"
 msgstr "donate cho tôi"
+
+#: templates/auth/change_password.html:11
+#: templates/main/account_settings.html:187
+msgid "Change Password"
+msgstr "Thay đổi mật khẩu"
 
 #: templates/auth/change_password.html:26 templates/auth/reset_password.html:27
 msgid "Password Tips"
@@ -825,11 +751,11 @@ msgstr "Quên mật khẩu?"
 msgid "Didn't receive confirmation email?"
 msgstr "Không nhận được Email xác nhận?"
 
-#: templates/auth/login.html:32 templates/providers/opensubtitles_form.html:7
+#: templates/auth/login.html:33 templates/providers/opensubtitles_form.html:7
 msgid "Don't have an account?"
 msgstr "Chưa có tài khoản?"
 
-#: templates/auth/login.html:32 templates/providers/opensubtitles_form.html:7
+#: templates/auth/login.html:33 templates/providers/opensubtitles_form.html:7
 msgid "Register here"
 msgstr "Đăng ký tại đây"
 
@@ -894,6 +820,11 @@ msgstr "Thiết lập mật khẩu mới"
 #: templates/auth/reset_password.html:14
 msgid "Please enter your new password."
 msgstr "Vui lòng nhập mật khẩu mới của bạn."
+
+#: templates/auth/reset_password_request.html:11
+#: templates/email/reset_password.html:54
+msgid "Reset Password"
+msgstr "Đặt lại mật khẩu"
 
 #: templates/auth/reset_password_request.html:14
 msgid "Enter your email address and we'll send you instructions to reset your password."
@@ -972,6 +903,14 @@ msgstr "Nếu bạn không yêu cầu đặt lại mật khẩu, vui lòng bỏ 
 msgid "You have requested to reset your password. Please click the link below to set a new password:"
 msgstr "Bạn đã yêu cầu đặt lại mật khẩu. Vui lòng nhấn vào liên kết bên dưới để thiết lập mật khẩu mới:"
 
+#: templates/errors/error.html:12
+msgid "Home"
+msgstr ""
+
+#: templates/errors/error.html:16
+msgid "Go Back"
+msgstr ""
+
 #: templates/main/account_settings.html:11
 msgid "Manage your account preferences and settings."
 msgstr "Quản lý các tùy chọn và cài đặt tài khoản của bạn."
@@ -999,21 +938,24 @@ msgstr "Khi bật, mục phụ đề sẽ luôn xuất hiện trong Stremio, nga
 #: templates/main/account_settings.html:51
 #: templates/main/account_settings.html:66
 #: templates/main/account_settings.html:81
-#: templates/main/account_settings.html:98
+#: templates/main/account_settings.html:96
+#: templates/main/account_settings.html:111
 msgid "Setting updated successfully"
 msgstr "Đã cập nhật cài đặt thành công"
 
 #: templates/main/account_settings.html:52
 #: templates/main/account_settings.html:67
 #: templates/main/account_settings.html:82
-#: templates/main/account_settings.html:99
+#: templates/main/account_settings.html:97
+#: templates/main/account_settings.html:112
 msgid "Failed to update setting"
 msgstr "Không thể cập nhật cài đặt"
 
 #: templates/main/account_settings.html:53
 #: templates/main/account_settings.html:68
 #: templates/main/account_settings.html:83
-#: templates/main/account_settings.html:100
+#: templates/main/account_settings.html:98
+#: templates/main/account_settings.html:113
 msgid "Error updating setting"
 msgstr "Lỗi khi cập nhật cài đặt"
 
@@ -1033,121 +975,129 @@ msgstr "Ưu tiên phụ đề bắt buộc"
 msgid "When enabled, forced/foreign parts subtitles will be prioritized"
 msgstr "Khi bật, phụ đề bắt buộc/phụ đề nước ngoài sẽ được ưu tiên"
 
-#: templates/main/account_settings.html:92
+#: templates/main/account_settings.html:90
 msgid "Ignore AI-translated subtitles"
 msgstr "Bỏ qua phụ đề do AI dịch"
 
-#: templates/main/account_settings.html:93
+#: templates/main/account_settings.html:91
 msgid "When enabled, AI/machine translated subtitles will be completely excluded from auto-selection"
 msgstr "Khi được bật, các phụ đề do AI/máy dịch sẽ bị loại trừ hoàn toàn khỏi quá trình tự động chọn"
 
-#: templates/main/account_settings.html:111
+#: templates/main/account_settings.html:105
+msgid "Return all results"
+msgstr ""
+
+#: templates/main/account_settings.html:106
+msgid "When enabled, all found subtitles will be returned instead of just the best match. Your auto/manual selection stays as #1, additional results appear as separate entries."
+msgstr ""
+
+#: templates/main/account_settings.html:124
 msgid "Subtitle Providers"
 msgstr "Nhà cung cấp phụ đề"
 
-#: templates/main/account_settings.html:114
+#: templates/main/account_settings.html:127
 msgid "Connect to external subtitle providers for enhanced search capabilities."
 msgstr "Kết nối với các nhà cung cấp phụ đề bên ngoài để tăng cường khả năng tìm kiếm."
 
-#: templates/main/account_settings.html:129
+#: templates/main/account_settings.html:142
 msgid "Account Information"
 msgstr "Thông tin tài khoản"
 
-#: templates/main/account_settings.html:134
+#: templates/main/account_settings.html:147
 msgid "Username:"
 msgstr "Tên đăng nhập:"
 
-#: templates/main/account_settings.html:137
+#: templates/main/account_settings.html:150
 msgid "Email:"
 msgstr "Email:"
 
-#: templates/main/account_settings.html:140
+#: templates/main/account_settings.html:153
 msgid "Member Since:"
 msgstr "Thành viên từ:"
 
-#: templates/main/account_settings.html:143
+#: templates/main/account_settings.html:156
 msgid "Current Languages:"
 msgstr "Ngôn ngữ hiện tại:"
 
-#: templates/main/account_settings.html:149
+#: templates/main/account_settings.html:162
 msgid "No languages selected"
 msgstr "Chưa chọn ngôn ngữ nào"
 
-#: templates/main/account_settings.html:158 templates/main/dashboard.html:97
+#: templates/main/account_settings.html:171 templates/main/dashboard.html:97
 msgid "Addon Installation"
 msgstr "Cài đặt Addon"
 
-#: templates/main/account_settings.html:161
+#: templates/main/account_settings.html:174
 msgid "Need to install your addon in Stremio?"
 msgstr "Cần cài đặt addon của bạn vào Stremio?"
 
-#: templates/main/account_settings.html:168
+#: templates/main/account_settings.html:181
 msgid "Security"
 msgstr "Bảo mật"
 
-#: templates/main/account_settings.html:171
+#: templates/main/account_settings.html:184
 msgid "Manage your account security settings:"
 msgstr "Quản lý cài đặt bảo mật tài khoản:"
 
-#: templates/main/account_settings.html:181
+#: templates/main/account_settings.html:194
 msgid "Danger Zone"
 msgstr "Khu vực nguy hiểm"
 
-#: templates/main/account_settings.html:184
+#: templates/main/account_settings.html:197
 msgid "Warning:"
 msgstr "Cảnh báo:"
 
-#: templates/main/account_settings.html:184
+#: templates/main/account_settings.html:197
 msgid "This action cannot be undone."
 msgstr "Hành động này không thể hoàn tác."
 
-#: templates/main/account_settings.html:185
+#: templates/main/account_settings.html:198
 msgid "Deleting your account will permanently remove all your data including uploaded subtitles, selections, and votes."
 msgstr "Xóa tài khoản sẽ loại bỏ vĩnh viễn tất cả dữ liệu của bạn bao gồm phụ đề đã tải lên, các lựa chọn và bình chọn."
 
-#: templates/main/account_settings.html:187
-#: templates/main/account_settings.html:198
+#: templates/main/account_settings.html:200
+#: templates/main/account_settings.html:211
 msgid "Delete Account"
 msgstr "Xóa tài khoản"
 
-#: templates/main/account_settings.html:202
+#: templates/main/account_settings.html:215
 msgid "Are you absolutely sure?"
 msgstr "Bạn có hoàn toàn chắc chắn không?"
 
-#: templates/main/account_settings.html:203
+#: templates/main/account_settings.html:216
 msgid "This will permanently delete your account and all associated data:"
 msgstr "Hành động này sẽ xóa vĩnh viễn tài khoản và tất cả dữ liệu liên quan:"
 
-#: templates/main/account_settings.html:205
+#: templates/main/account_settings.html:218
 msgid "All uploaded subtitles"
 msgstr "Tất cả phụ đề đã tải lên"
 
-#: templates/main/account_settings.html:206
+#: templates/main/account_settings.html:219
 msgid "All subtitle selections"
 msgstr "Tất cả các lựa chọn phụ đề"
 
-#: templates/main/account_settings.html:207
+#: templates/main/account_settings.html:220
 msgid "All votes"
 msgstr "Tất cả bình chọn"
 
-#: templates/main/account_settings.html:208
+#: templates/main/account_settings.html:221
 msgid "Activity history"
 msgstr "Lịch sử hoạt động"
 
-#: templates/main/account_settings.html:209
+#: templates/main/account_settings.html:222
 msgid "Provider connections"
 msgstr "Kết nối nhà cung cấp"
 
-#: templates/main/account_settings.html:211
+#: templates/main/account_settings.html:224
 msgid "This action cannot be undone!"
 msgstr "Hành động này không thể hoàn tác!"
 
-#: templates/main/account_settings.html:215
+#: templates/main/account_settings.html:228
 #, python-format
 msgid "Type your username %(username)s to confirm:"
 msgstr "Nhập tên đăng nhập %(username)s của bạn để xác nhận:"
 
-#: templates/main/account_settings.html:223
+#: templates/main/account_settings.html:236
 msgid "Delete My Account"
 msgstr "Xóa tài khoản của tôi"
 
@@ -1271,6 +1221,11 @@ msgstr "Loại:"
 
 #: templates/main/content_detail.html:30 templates/main/dashboard.html:63
 #: templates/main/upload_subtitle.html:121
+msgid "Movie"
+msgstr "Phim"
+
+#: templates/main/content_detail.html:30 templates/main/dashboard.html:63
+#: templates/main/upload_subtitle.html:121
 msgid "Series"
 msgstr "Phim bộ"
 
@@ -1323,9 +1278,17 @@ msgstr "Phụ đề cộng đồng"
 msgid "Reset All Selections"
 msgstr "Đặt lại tất cả lựa chọn"
 
+#: templates/main/content_detail.html:111
+msgid "Reset"
+msgstr ""
+
 #: templates/main/content_detail.html:115
 msgid "Upload New"
 msgstr "Tải lên bản mới"
+
+#: templates/main/content_detail.html:115
+msgid "Upload"
+msgstr ""
 
 #: templates/main/content_detail.html:130
 msgid "Currently Selected"
@@ -1436,51 +1399,55 @@ msgstr "Số bình chọn"
 msgid "Stremio Community Subtitles Addon"
 msgstr "Stremio Community Subtitles Addon"
 
-#: templates/main/index.html:10
+#: templates/main/index.html:11
 msgid "Find, share, and vote on subtitles provided by the community for Stremio. Log in or register to get started and receive your personalized addon installation link."
 msgstr "Tìm kiếm, chia sẻ và bình chọn phụ đề từ cộng đồng cho Stremio. Đăng nhập hoặc đăng ký để bắt đầu và nhận liên kết cài đặt addon cá nhân của bạn."
 
-#: templates/main/index.html:24
+#: templates/main/index.html:13
+msgid "Find, share, and vote on subtitles provided by the community for Stremio. Log in to get started and receive your personalized addon installation link."
+msgstr ""
+
+#: templates/main/index.html:30
 msgid "Find Subtitles"
 msgstr "Tìm phụ đề"
 
-#: templates/main/index.html:25
+#: templates/main/index.html:31
 msgid "Easily find subtitles for your favorite movies and TV shows directly in Stremio."
 msgstr "Dễ dàng tìm thấy phụ đề cho phim lẻ và phim bộ yêu thích của bạn trực tiếp trong Stremio."
 
-#: templates/main/index.html:33
+#: templates/main/index.html:39
 msgid "Share Subtitles"
 msgstr "Chia sẻ phụ đề"
 
-#: templates/main/index.html:34
+#: templates/main/index.html:40
 msgid "Upload and share your subtitles with the community to help others enjoy content in their language."
 msgstr "Tải lên và chia sẻ phụ đề của bạn với cộng đồng để giúp người khác thưởng thức nội dung bằng ngôn ngữ của họ."
 
-#: templates/main/index.html:42
+#: templates/main/index.html:48
 msgid "Vote on Quality"
 msgstr "Bình chọn chất lượng"
 
-#: templates/main/index.html:43
+#: templates/main/index.html:49
 msgid "Vote on subtitles to help others find the best quality translations for their viewing experience."
 msgstr "Bình chọn phụ đề để giúp người khác tìm thấy bản dịch chất lượng nhất cho trải nghiệm xem của họ."
 
-#: templates/main/index.html:51
+#: templates/main/index.html:57
 msgid "How It Works"
 msgstr "Cách thức hoạt động"
 
-#: templates/main/index.html:57
+#: templates/main/index.html:64
 msgid "Register for an account"
 msgstr "Đăng ký tài khoản"
 
-#: templates/main/index.html:58
+#: templates/main/index.html:66
 msgid "Install the addon in Stremio using your personal link"
 msgstr "Cài đặt addon vào Stremio bằng liên kết cá nhân của bạn"
 
-#: templates/main/index.html:59
+#: templates/main/index.html:67
 msgid "Start watching content with community subtitles"
 msgstr "Bắt đầu xem nội dung với phụ đề cộng đồng"
 
-#: templates/main/index.html:60
+#: templates/main/index.html:68
 msgid "Upload your own subtitles or vote on existing ones"
 msgstr "Tải lên phụ đề của riêng bạn hoặc bình chọn cho các bản dịch hiện có"
 
@@ -1548,6 +1515,11 @@ msgstr "Chưa có lựa chọn nào"
 #: templates/main/selected_subtitles.html:133
 msgid "You haven't selected any subtitles yet."
 msgstr "Bạn chưa chọn phụ đề nào cả."
+
+#: templates/main/upload_subtitle.html:4 templates/main/upload_subtitle.html:11
+#: templates/main/upload_subtitle.html:21
+msgid "Upload Subtitle"
+msgstr "Tải lên phụ đề"
 
 #: templates/main/upload_subtitle.html:12
 msgid "Advanced Users"
@@ -1752,9 +1724,17 @@ msgstr "Bạn chưa bình chọn cho phụ đề nào."
 msgid "is a Polish subtitle database. No authentication required - just click Connect to activate."
 msgstr "là một cơ sở dữ liệu phụ đề tiếng Ba Lan. Không yêu cầu xác thực - chỉ cần nhấn Kết nối để kích hoạt."
 
+#: templates/providers/opensubtitles_form.html:3
+msgid "OpenSubtitles Username"
+msgstr "Tên người dùng OpenSubtitles"
+
 #: templates/providers/opensubtitles_form.html:5
 msgid "Your OpenSubtitles.com username"
 msgstr "Tên đăng nhập OpenSubtitles.com của bạn"
+
+#: templates/providers/opensubtitles_form.html:12
+msgid "OpenSubtitles Password"
+msgstr "Mật khẩu OpenSubtitles"
 
 #: templates/providers/opensubtitles_form.html:14
 msgid "Your OpenSubtitles.com password"
@@ -1784,7 +1764,7 @@ msgstr "SubDL API Key"
 msgid "Your SubDL API key"
 msgstr "SubDL API key của bạn"
 
-#: templates/providers/subdl_form.html:7
+#: templates/providers/subdl_form.html:7 templates/providers/subsro_form.html:7
 msgid "Get your API key from"
 msgstr "Lấy API key từ"
 
@@ -1824,4 +1804,24 @@ msgstr "SubSource trả về tệp ZIP có thể chứa định dạng ASS. Tùy
 #: templates/providers/subsource_form.html:23
 msgid "SubSource offers API access for subtitle downloads. Check their website for current limits."
 msgstr "SubSource cung cấp quyền truy cập API để tải xuống phụ đề. Kiểm tra trang web của họ để biết các giới hạn hiện tại."
+
+#: templates/providers/subsro_form.html:3
+msgid "Subs.ro API Key"
+msgstr ""
+
+#: templates/providers/subsro_form.html:5
+msgid "Your Subs.ro API key"
+msgstr ""
+
+#: templates/providers/subsro_form.html:13
+msgid "is a Romanian subtitle database. It primarily offers Romanian subtitles, but also supports English, Italian, French, German, Hungarian, Greek, Portuguese and Spanish."
+msgstr ""
+
+#: templates/providers/subtitledb_form.html:4
+msgid "is a free subtitle database. No authentication required — just click Connect to activate."
+msgstr ""
+
+#: templates/providers/subtitledb_form.html:7
+msgid "Rate limit: 150 downloads/hour. Subtitles are fetched directly by your player."
+msgstr ""
 
