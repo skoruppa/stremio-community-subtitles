@@ -2,8 +2,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: stremio-community-subtitles\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-08-26 23:00+0200\n"
-"PO-Revision-Date: 2026-08-27 06:51\n"
+"POT-Creation-Date: 2026-12-19 01:57+0100\n"
+"PO-Revision-Date: 2026-12-20 03:20\n"
 "Last-Translator: \n"
 "Language-Team: Chinese Simplified\n"
 "MIME-Version: 1.0\n"
@@ -26,180 +26,6 @@ msgstr "Stremio 社区字幕 - 确认您的电子邮件"
 msgid "Stremio Community Subtitles - Reset Your Password"
 msgstr "Stremio 社区字幕 - 重置您的密码"
 
-#: app/forms.py:12 app/forms.py:20 app/forms.py:134
-msgid "Email"
-msgstr "邮箱"
-
-#: app/forms.py:13 app/forms.py:21
-msgid "Password"
-msgstr "密码"
-
-#: app/forms.py:14
-msgid "Remember Me"
-msgstr "记住我"
-
-#: app/forms.py:15
-msgid "Sign In"
-msgstr "登录"
-
-#: app/forms.py:19
-msgid "Username"
-msgstr "用户名"
-
-#: app/forms.py:22 app/forms.py:140
-msgid "Confirm Password"
-msgstr "确认密码"
-
-#: app/forms.py:23 app/forms.py:145
-msgid "Preferred Subtitle Languages"
-msgstr "偏好字幕语言"
-
-#: app/forms.py:24 templates/base.html:96 templates/main/index.html:14
-msgid "Register"
-msgstr "注册"
-
-#: app/forms.py:49
-msgid "Subtitle File (.srt, .sub, .txt, .ass, .ssa)"
-msgstr "字幕文件（.srt, .sub, .txt, .ass, .ssa）"
-
-#: app/forms.py:51
-msgid "Only .srt, .sub, .txt, .ass, .ssa files allowed!"
-msgstr "只允许.srt, .sub, .txt, .ass, .ssa 文件！"
-
-#: app/forms.py:53
-msgid "Subtitle Language"
-msgstr "字幕语言"
-
-#: app/forms.py:54
-msgid "Encoding"
-msgstr "字符编码"
-
-#: app/forms.py:55
-msgid "FPS (Frames Per Second)"
-msgstr "FPS（每秒帧数）"
-
-#: app/forms.py:56
-msgid "Auto"
-msgstr "自动"
-
-#: app/forms.py:59
-msgid "Author (Optional)"
-msgstr "作者（可选）"
-
-#: app/forms.py:60
-msgid "Version/Sync Info (Optional)"
-msgstr "版本/同步信息（可选）"
-
-#: app/forms.py:61 templates/_provider_subtitle_list_item.html:43
-#: templates/_subtitle_list_item.html:51
-msgid "Forced/Foreign Parts Only"
-msgstr "仅用于强制/外语部分"
-
-#: app/forms.py:64
-msgid "Content ID"
-msgstr "内容 ID"
-
-#: app/forms.py:66
-msgid "IMDB ID (e.g., tt1234567) or Kitsu ID (e.g., kitsu:12345)"
-msgstr "IMDB ID（e.g., tt1234567）或 Kitsu ID（e.g., kitsu:12345）"
-
-#: app/forms.py:67
-msgid "Content Type"
-msgstr "内容类型"
-
-#: app/forms.py:68 templates/main/content_detail.html:30
-#: templates/main/dashboard.html:63 templates/main/upload_subtitle.html:121
-msgid "Movie"
-msgstr "电影"
-
-#: app/forms.py:68
-msgid "TV Series"
-msgstr "电视剧"
-
-#: app/forms.py:70
-msgid "Season Number"
-msgstr "季号"
-
-#: app/forms.py:72
-msgid "Required for TV series (default: 1)"
-msgstr "电视剧必需（默认：1）"
-
-#: app/forms.py:73
-msgid "Episode Number"
-msgstr "集数"
-
-#: app/forms.py:75
-msgid "Required for TV series"
-msgstr "电视剧必需"
-
-#: app/forms.py:77 templates/main/upload_subtitle.html:4
-#: templates/main/upload_subtitle.html:11
-#: templates/main/upload_subtitle.html:21
-msgid "Upload Subtitle"
-msgstr "上传字幕"
-
-#: app/forms.py:117
-msgid "Content ID must be either IMDB ID (starting with \"tt\") or Kitsu ID (format \"kitsu:12345\")"
-msgstr "内容 ID 必须是 IMDB ID (以 tt开头) 或 Kitsu ID (格式 \"kitsu:12345\")"
-
-#: app/forms.py:123
-msgid "Episode number is required for TV series"
-msgstr "电视剧必须输入集号"
-
-#: app/forms.py:127
-msgid "Current Password"
-msgstr "当前密码"
-
-#: app/forms.py:128 app/forms.py:139
-msgid "New Password"
-msgstr "新密码"
-
-#: app/forms.py:129
-msgid "Confirm New Password"
-msgstr "确认新密码"
-
-#: app/forms.py:130 templates/auth/change_password.html:11
-#: templates/main/account_settings.html:174
-msgid "Change Password"
-msgstr "更改密码"
-
-#: app/forms.py:135
-msgid "Request Password Reset"
-msgstr "请求密码重置"
-
-#: app/forms.py:141 templates/auth/reset_password_request.html:11
-#: templates/email/reset_password.html:54
-msgid "Reset Password"
-msgstr "重置密码"
-
-#: app/forms.py:146
-msgid "Update Preference"
-msgstr "更新偏好"
-
-#: app/forms.py:150
-msgid "Use OpenSubtitles Integration"
-msgstr "使用 OpenSubtitles 集成"
-
-#: app/forms.py:152 templates/providers/opensubtitles_form.html:3
-msgid "OpenSubtitles Username"
-msgstr "OpenSubtites 用户名"
-
-#: app/forms.py:154
-msgid "Your OpenSubtitles.com Username"
-msgstr "您的 OpenSubtitles.com 用户名"
-
-#: app/forms.py:158 templates/providers/opensubtitles_form.html:12
-msgid "OpenSubtitles Password"
-msgstr "OpenSubtitle 密码"
-
-#: app/forms.py:160
-msgid "Your OpenSubtitles.com Password"
-msgstr "您的 OpenSubtitles.com 密码"
-
-#: app/forms.py:163
-msgid "Save OpenSubtitles Settings"
-msgstr "保存 OpenSubtitle 设置"
-
 #: app/routes/auth.py:33
 msgid "Invalid email or password"
 msgstr "无效的电子邮件或密码"
@@ -208,87 +34,91 @@ msgstr "无效的电子邮件或密码"
 msgid "Please confirm your email address before logging in."
 msgstr "登录前请确认您的电子邮件地址。"
 
-#: app/routes/auth.py:152
+#: app/routes/auth.py:82
+msgid "Registration is currently disabled."
+msgstr ""
+
+#: app/routes/auth.py:156
 msgid "A confirmation email has been sent."
 msgstr "已发送确认电子邮件。"
 
-#: app/routes/auth.py:155
+#: app/routes/auth.py:159
 msgid "Registration successful, but failed to send confirmation email. Please contact support."
 msgstr "注册成功，但未能发送确认邮件。请联系技术支持人员。"
 
-#: app/routes/auth.py:157
+#: app/routes/auth.py:161
 msgid "Registration successful! You can now log in."
 msgstr "注册成功！您现在可以登录。"
 
-#: app/routes/auth.py:164
+#: app/routes/auth.py:168
 msgid "An error occurred during registration."
 msgstr "注册过程中发生错误。"
 
-#: app/routes/auth.py:170
+#: app/routes/auth.py:174
 msgid "An unexpected error occurred."
 msgstr "发生了意外错误。"
 
-#: app/routes/auth.py:185
+#: app/routes/auth.py:189
 msgid "Current password is incorrect"
 msgstr "当前密码不正确"
 
-#: app/routes/auth.py:191
+#: app/routes/auth.py:195
 msgid "Your password has been updated"
 msgstr "您的密码已经修改成功"
 
-#: app/routes/auth.py:211
+#: app/routes/auth.py:215
 msgid "Check your email for instructions"
 msgstr "检查您的电子邮件以获取说明"
 
-#: app/routes/auth.py:214
+#: app/routes/auth.py:218
 msgid "Failed to send reset email. Please try again later."
 msgstr "发送重置邮件失败。请稍后再试。"
 
-#: app/routes/auth.py:216
+#: app/routes/auth.py:220
 msgid "If that email is in our database, we sent a reset link"
 msgstr "如果该电子邮件在我们的数据库中，我们发送了一个重置链接"
 
-#: app/routes/auth.py:237
+#: app/routes/auth.py:241
 msgid "Email is required."
 msgstr "邮箱不能为空。"
 
-#: app/routes/auth.py:247
+#: app/routes/auth.py:251
 msgid "A new confirmation email has been sent."
 msgstr "新的确认邮件已发送。"
 
-#: app/routes/auth.py:250
+#: app/routes/auth.py:254
 msgid "Failed to send confirmation email. Please try again later."
 msgstr "发送确认邮件失败。请稍后再试。"
 
-#: app/routes/auth.py:252
+#: app/routes/auth.py:256
 msgid "If that email is in our database and not confirmed, we sent a link."
 msgstr "如果该电子邮件在我们的数据库中且未确认，我们发送了一个链接。"
 
-#: app/routes/auth.py:264
+#: app/routes/auth.py:268
 msgid "The confirmation link is invalid or has expired."
 msgstr "确认链接无效或已过期。"
 
-#: app/routes/auth.py:270 app/routes/auth.py:299
+#: app/routes/auth.py:274 app/routes/auth.py:303
 msgid "User not found."
 msgstr "未能找到该用户。"
 
-#: app/routes/auth.py:274
+#: app/routes/auth.py:278
 msgid "Your email has already been confirmed."
 msgstr "您的电子邮件已被确认。"
 
-#: app/routes/auth.py:282
+#: app/routes/auth.py:286
 msgid "Your email has been confirmed. You can now log in."
 msgstr "您的电子邮件已被确认。您现在可以登录。"
 
-#: app/routes/auth.py:293
+#: app/routes/auth.py:297
 msgid "The reset link is invalid or has expired."
 msgstr "重置链接无效或已过期。"
 
-#: app/routes/auth.py:306
+#: app/routes/auth.py:310
 msgid "Your password has been reset."
 msgstr "您的密码已经被重置。"
 
-#: app/routes/content.py:229
+#: app/routes/content.py:234
 msgid "An error occurred while searching for subtitles."
 msgstr "搜索字幕时出错。"
 
@@ -296,287 +126,318 @@ msgstr "搜索字幕时出错。"
 msgid "Please log in to access this page."
 msgstr "请登录以访问此页面。"
 
-#: app/routes/main.py:185
+#: app/routes/main.py:195
 msgid "Preferred languages updated successfully!"
 msgstr "首选语言更新成功！"
 
-#: app/routes/main.py:190
+#: app/routes/main.py:200
 msgid "Failed to update language."
 msgstr "更新语言失败。"
 
-#: app/routes/main.py:222
+#: app/routes/main.py:232
 msgid "Activity record not found."
 msgstr "未找到活动记录。"
 
-#: app/routes/main.py:232
+#: app/routes/main.py:242
 msgid "You do not have permission to delete this activity record."
 msgstr "您没有权限删除此活动记录。"
 
-#: app/routes/main.py:238
+#: app/routes/main.py:248
 msgid "Activity record deleted successfully."
 msgstr "成功删除活动记录。"
 
-#: app/routes/main.py:242
+#: app/routes/main.py:252
 msgid "Error deleting activity record. Please try again."
 msgstr "删除活动记录时出错。请重试。"
 
-#: app/routes/main.py:260
+#: app/routes/main.py:270
 msgid "Username confirmation does not match. Account not deleted."
 msgstr "用户名确认不匹配。账户未删除。"
 
-#: app/routes/main.py:281
+#: app/routes/main.py:291
 msgid "Your account has been permanently deleted."
 msgstr "您的账户已被永久删除。"
 
-#: app/routes/main.py:287
+#: app/routes/main.py:297
 msgid "Error deleting account. Please try again or contact support."
 msgstr "删除帐户时出错。请再试一次或联系支持人员。"
 
-#: app/routes/providers.py:22 app/routes/providers.py:75
+#: app/routes/providers.py:22 app/routes/providers.py:77
+#: app/routes/providers.py:107
 #, python-format
 msgid "Provider %(name)s not found"
 msgstr "未找到提供方%(name)s"
 
-#: app/routes/providers.py:49
+#: app/routes/providers.py:50
 #, python-format
 msgid "%(name)s settings updated!"
 msgstr "%(name)s 设置已更新！"
 
-#: app/routes/providers.py:60
+#: app/routes/providers.py:62
 #, python-format
 msgid "Successfully connected to %(name)s!"
 msgstr "已成功连接 %(name)s！"
 
-#: app/routes/providers.py:62
+#: app/routes/providers.py:64
 #, python-format
 msgid "Authentication failed: %(error)s"
 msgstr "授权失败：%(error)s"
 
-#: app/routes/providers.py:64
+#: app/routes/providers.py:66
 #, python-format
 msgid "Error connecting to %(name)s: %(error)s"
 msgstr "连接到%(name)s出错：%(error)s"
 
-#: app/routes/providers.py:91
+#: app/routes/providers.py:94
 #, python-format
 msgid "Disconnected from %(name)s"
 msgstr "从%(name)s断开连接"
 
-#: app/routes/providers.py:93
+#: app/routes/providers.py:96
 #, python-format
 msgid "Error disconnecting: %(error)s"
 msgstr "断开连接出错：%(error)s"
 
-#: app/routes/providers.py:119 app/routes/providers.py:202
+#: app/routes/providers.py:119
+#, python-format
+msgid "%(name)s is not connected"
+msgstr ""
+
+#: app/routes/providers.py:129
+#, python-format
+msgid "%(name)s paused"
+msgstr ""
+
+#: app/routes/providers.py:131
+#, python-format
+msgid "%(name)s resumed"
+msgstr ""
+
+#: app/routes/providers.py:133
+#, python-format
+msgid "Error updating %(name)s: %(error)s"
+msgstr ""
+
+#: app/routes/providers.py:159 app/routes/providers.py:242
 msgid "Missing required parameters"
 msgstr "缺少必需的参数"
 
-#: app/routes/providers.py:164
+#: app/routes/providers.py:204
 msgid "Subtitle selected successfully!"
 msgstr "字幕选择成功！"
 
-#: app/routes/providers.py:167
+#: app/routes/providers.py:207
 #, python-format
 msgid "Error selecting subtitle: %(error)s"
 msgstr "选择字幕出错：%(error)s"
 
-#: app/routes/providers.py:189
+#: app/routes/providers.py:229
 msgid "Cannot link subtitle: video has no hash"
 msgstr "无法链接字幕：视频没有哈希值"
 
-#: app/routes/providers.py:225
+#: app/routes/providers.py:265
 msgid "This subtitle is already linked to this video version"
 msgstr "此字幕已经链接到此视频版本"
 
-#: app/routes/providers.py:312
+#: app/routes/providers.py:352
 msgid "Subtitle successfully linked to this video version!"
 msgstr "字幕成功链接到此视频版本！"
 
-#: app/routes/providers.py:316 app/routes/subtitles.py:1169
+#: app/routes/providers.py:356 app/routes/subtitles.py:1445
 msgid "Error linking subtitle"
 msgstr "链接字幕时出错"
 
-#: app/routes/subtitles.py:815
+#: app/routes/subtitles.py:1091
 msgid "Content ID must be either IMDB ID (starting with \"tt\") or Kitsu ID (format \"kitsu:12345\") or MAL ID (format \"mal:12345\")"
 msgstr "内容 ID 必须是 IMDB ID（以 “tt\"开头）或 Kitsu ID（格式 \"kitsu:12345\"）或 MAL ID （格式 ”mal:12345“）"
 
-#: app/routes/subtitles.py:825
+#: app/routes/subtitles.py:1101
 msgid "Episode number is required for series"
 msgstr "电视剧集必须输入剧集编号"
 
-#: app/routes/subtitles.py:916
+#: app/routes/subtitles.py:1192
 msgid "These subtitles already exist for this content and video version."
 msgstr "这些字幕已经存在于此内容和视频版本。"
 
-#: app/routes/subtitles.py:947
+#: app/routes/subtitles.py:1223
 msgid "Server error: Cloudinary storage is not properly configured."
 msgstr "服务器错误：云存储配置不正确。"
 
-#: app/routes/subtitles.py:973
+#: app/routes/subtitles.py:1249
 #, python-format
 msgid "Error processing/uploading subtitle: %(error)s"
 msgstr "处理/上传字幕时出错：%(error)s"
 
-#: app/routes/subtitles.py:982
+#: app/routes/subtitles.py:1258
 msgid "Internal error: Subtitle path not determined."
 msgstr "内部错误：字幕路径未确定。"
 
-#: app/routes/subtitles.py:1041
+#: app/routes/subtitles.py:1317
 msgid "Subtitle uploaded and selected successfully!"
 msgstr "字幕上传并成功选择！"
 
-#: app/routes/subtitles.py:1045
+#: app/routes/subtitles.py:1321
 msgid "Subtitle uploaded, but failed to auto-select."
 msgstr "字幕已上传，但未能自动选择。"
 
-#: app/routes/subtitles.py:1057
+#: app/routes/subtitles.py:1333
 msgid "Error uploading subtitle. Please try again."
 msgstr "上传字幕出错。请重试。"
 
-#: app/routes/subtitles.py:1078
+#: app/routes/subtitles.py:1354
 msgid "Cannot link: your video has no hash (try playing it first)"
 msgstr ""
 
-#: app/routes/subtitles.py:1092
+#: app/routes/subtitles.py:1368
 msgid "Subtitle does not match this content"
 msgstr ""
 
-#: app/routes/subtitles.py:1105
+#: app/routes/subtitles.py:1381
 msgid "This subtitle is already linked to your video version"
 msgstr ""
 
-#: app/routes/subtitles.py:1163
+#: app/routes/subtitles.py:1439
 msgid "Subtitle linked to your video version. It will now auto-select for others with the same file."
 msgstr ""
 
-#: app/routes/subtitles.py:1221
+#: app/routes/subtitles.py:1497
 msgid "Subtitle selection updated."
 msgstr "字幕选择已更新。"
 
-#: app/routes/subtitles.py:1225
+#: app/routes/subtitles.py:1501
 msgid "Error updating subtitle selection."
 msgstr "更新字幕选择时出错。"
 
-#: app/routes/subtitles.py:1247
+#: app/routes/subtitles.py:1523
 msgid "Voting is not available for this type of subtitle."
 msgstr "这类字幕不能投票。"
 
-#: app/routes/subtitles.py:1262 templates/main/content_detail.html:328
+#: app/routes/subtitles.py:1538 templates/main/content_detail.html:328
 #: templates/main/my_subtitles.html:142
 #: templates/main/selected_subtitles.html:168
 #: templates/main/voted_subtitles.html:140
 msgid "Vote removed."
 msgstr "投票已删除。"
 
-#: app/routes/subtitles.py:1267 templates/main/content_detail.html:330
+#: app/routes/subtitles.py:1543 templates/main/content_detail.html:330
 #: templates/main/my_subtitles.html:144
 #: templates/main/selected_subtitles.html:170
 #: templates/main/voted_subtitles.html:142
 msgid "Vote updated."
 msgstr "投票已更新。"
 
-#: app/routes/subtitles.py:1273 templates/main/content_detail.html:329
+#: app/routes/subtitles.py:1549 templates/main/content_detail.html:329
 #: templates/main/my_subtitles.html:143
 #: templates/main/selected_subtitles.html:169
 #: templates/main/voted_subtitles.html:141
 msgid "Vote recorded."
 msgstr "投票已记录。"
 
-#: app/routes/subtitles.py:1284 templates/main/content_detail.html:331
+#: app/routes/subtitles.py:1560 templates/main/content_detail.html:331
 #: templates/main/my_subtitles.html:145
 #: templates/main/selected_subtitles.html:171
 #: templates/main/voted_subtitles.html:143
 msgid "Error processing vote."
 msgstr "处理投票时出错。"
 
-#: app/routes/subtitles.py:1302
+#: app/routes/subtitles.py:1578
 msgid "You do not have permission to delete this selection."
 msgstr "您没有删除此选择的权限。"
 
-#: app/routes/subtitles.py:1308
+#: app/routes/subtitles.py:1584
 msgid "Selection deleted successfully."
 msgstr "选择已成功删除。"
 
-#: app/routes/subtitles.py:1312
+#: app/routes/subtitles.py:1588
 msgid "Error deleting selection."
 msgstr "删除选择时出错。"
 
-#: app/routes/subtitles.py:1345
+#: app/routes/subtitles.py:1634
 msgid "All subtitle selections for this content have been reset."
 msgstr "此内容的所有字幕选择都已重置。"
 
-#: app/routes/subtitles.py:1351
+#: app/routes/subtitles.py:1640
 msgid "No selections to reset for this content."
 msgstr "没有重置此内容的选择。"
 
-#: app/routes/subtitles.py:1580
+#: app/routes/subtitles.py:1869
 msgid "You do not have permission to delete this subtitle."
 msgstr "您没有权限删除此字幕。"
 
-#: app/routes/subtitles.py:1644
+#: app/routes/subtitles.py:1933
 msgid "Subtitle deleted successfully."
 msgstr "字幕删除成功。"
 
-#: app/routes/subtitles.py:1648
+#: app/routes/subtitles.py:1937
 msgid "Error deleting subtitle."
 msgstr "删除字幕时出错。"
 
-#: app/routes/subtitles.py:1676
-msgid "You do not have permission to download this subtitle."
-msgstr ""
-
-#: app/routes/subtitles.py:1701
+#: app/routes/subtitles.py:1979
 #, python-format
 msgid "Admin's %(provider)s account is not configured/active; cannot download this linked subtitle."
 msgstr ""
 
-#: app/routes/subtitles.py:1716 app/routes/subtitles.py:1726
+#: app/routes/subtitles.py:1994 app/routes/subtitles.py:2004
+#: app/routes/subtitles.py:2098
 #, python-format
 msgid "Error downloading from %(provider)s: %(error)s"
 msgstr "从%(provider)s下载时出错：%(error)s"
 
-#: app/routes/subtitles.py:1723
+#: app/routes/subtitles.py:2001
 #, python-format
 msgid "%(provider)s authentication expired. Please log in again in account settings."
 msgstr "%(provider)s认证过期。请在账户设置中再次登录。"
 
-#: app/routes/subtitles.py:1752
+#: app/routes/subtitles.py:2049
+msgid "Provider not found."
+msgstr ""
+
+#: app/routes/subtitles.py:2057
+#, python-format
+msgid "%(provider)s is not connected. Please connect in account settings."
+msgstr ""
+
+#: app/routes/subtitles.py:2101 app/routes/subtitles.py:2105
+msgid "Error downloading subtitle."
+msgstr ""
+
+#: app/routes/subtitles.py:2117
 msgid "Target video hash is missing."
 msgstr "目标视频哈希缺失。"
 
-#: app/routes/subtitles.py:1755
+#: app/routes/subtitles.py:2120
 msgid "Activity ID is missing."
 msgstr "缺少活动ID。"
 
-#: app/routes/subtitles.py:1761
+#: app/routes/subtitles.py:2126
 msgid "Invalid Activity ID format."
 msgstr "无效的活动ID格式。"
 
-#: app/routes/subtitles.py:1780
+#: app/routes/subtitles.py:2145
 msgid "Content ID mismatch between subtitle and activity."
 msgstr "字幕和活动的内容 ID 不匹配。"
 
-#: app/routes/subtitles.py:1784
+#: app/routes/subtitles.py:2149
 msgid "This operation is not applicable to provider-linked entries in this manner."
 msgstr ""
 
-#: app/routes/subtitles.py:1787
+#: app/routes/subtitles.py:2152
 msgid "Original subtitle does not have a file path, cannot mark as compatible."
 msgstr "原字幕没有文件路径，无法标记为兼容。"
 
-#: app/routes/subtitles.py:1805
+#: app/routes/subtitles.py:2170
 msgid "A compatible subtitle entry for this hash already exists. Selecting it."
 msgstr "此哈希的兼容字幕条目已经存在。请选择它。"
 
-#: app/routes/subtitles.py:1824
+#: app/routes/subtitles.py:2189
 msgid "Subtitle marked as compatible with the current video version."
 msgstr "字幕已标记为与当前视频版本兼容。"
 
-#: app/routes/subtitles.py:1865
+#: app/routes/subtitles.py:2230
 msgid "An error occurred."
 msgstr "发生了错误。"
 
-#: app/routes/utils.py:1067
+#: app/routes/utils.py:1180
 msgid "OpenSubtitles authentication expired. Please log in again in account settings."
 msgstr "OpenSubtitles 认证过期。请在账户设置中再次登录。"
 
@@ -589,63 +450,83 @@ msgid "Next"
 msgstr "下一页"
 
 #: templates/_provider_status.html:16
+msgid "Paused"
+msgstr ""
+
+#: templates/_provider_status.html:20
 msgid "Connected"
 msgstr "已连接"
 
-#: templates/_provider_status.html:20
+#: templates/_provider_status.html:24
 msgid "Not Connected"
 msgstr "未连接"
 
-#: templates/_provider_status.html:24
+#: templates/_provider_status.html:28
 msgid "Hash Matching"
 msgstr "哈希匹配中"
 
-#: templates/_provider_status.html:34
+#: templates/_provider_status.html:38
 msgid "Settings"
 msgstr "设置"
 
-#: templates/_provider_status.html:39
+#: templates/_provider_status.html:45
+msgid "Search this provider again"
+msgstr ""
+
+#: templates/_provider_status.html:46
+msgid "Resume"
+msgstr ""
+
+#: templates/_provider_status.html:50
+msgid "Stop searching this provider, keeping the connection"
+msgstr ""
+
+#: templates/_provider_status.html:51
+msgid "Pause"
+msgstr ""
+
+#: templates/_provider_status.html:57
 #, python-format
 msgid "Disconnect from %(name)s?"
 msgstr "从%(name)s断开连接？"
 
-#: templates/_provider_status.html:42
+#: templates/_provider_status.html:60
 msgid "Disconnect"
 msgstr "断开连接"
 
-#: templates/_provider_status.html:49 templates/_provider_status.html:73
+#: templates/_provider_status.html:67 templates/_provider_status.html:91
 msgid "Connect"
 msgstr "连接"
 
-#: templates/_provider_status.html:62
+#: templates/_provider_status.html:80
 #, python-format
 msgid "Connect to %(name)s"
 msgstr "连接到%(name)s"
 
-#: templates/_provider_status.html:71 templates/_provider_status.html:119
-#: templates/main/account_settings.html:221
+#: templates/_provider_status.html:89 templates/_provider_status.html:137
+#: templates/main/account_settings.html:234
 msgid "Cancel"
 msgstr "取消"
 
-#: templates/_provider_status.html:87
+#: templates/_provider_status.html:105
 #, python-format
 msgid "%(name)s Settings"
 msgstr "%(name)s设置"
 
-#: templates/_provider_status.html:104 templates/providers/subdl_form.html:15
+#: templates/_provider_status.html:122 templates/providers/subdl_form.html:15
 #: templates/providers/subsource_form.html:14
 msgid "Try to provide ASS/SSA format"
 msgstr "尝试提供 ASS/SSA 格式"
 
-#: templates/_provider_status.html:107
+#: templates/_provider_status.html:125
 msgid "Enable this to always offer ASS format option for this provider."
 msgstr "启用此选项可以始终为此提供方提供ASS格式选项。"
 
-#: templates/_provider_status.html:114
+#: templates/_provider_status.html:132
 msgid "No additional settings available for this provider."
 msgstr "此提供方没有其他可用设置。"
 
-#: templates/_provider_status.html:121
+#: templates/_provider_status.html:139
 msgid "Save"
 msgstr "保存"
 
@@ -678,22 +559,32 @@ msgstr "由AI翻译"
 msgid "Hearing Impaired"
 msgstr "听力障碍"
 
+#: templates/_provider_subtitle_list_item.html:43
+#: templates/_subtitle_list_item.html:51
+msgid "Forced/Foreign Parts Only"
+msgstr "仅用于强制/外语部分"
+
 #: templates/_provider_subtitle_list_item.html:50
 #: templates/_subtitle_list_item.html:72
 msgid "Selected"
 msgstr "已选择"
 
-#: templates/_provider_subtitle_list_item.html:62
+#: templates/_provider_subtitle_list_item.html:53
+#: templates/_subtitle_list_item.html:106
+msgid "Download Subtitle"
+msgstr ""
+
+#: templates/_provider_subtitle_list_item.html:66
 #: templates/_subtitle_list_item.html:98
 msgid "Link this subtitle to the current video version for the community"
 msgstr "将此字幕链接到当前社区的视频版本"
 
-#: templates/_provider_subtitle_list_item.html:63
+#: templates/_provider_subtitle_list_item.html:67
 #: templates/_subtitle_list_item.html:89 templates/_subtitle_list_item.html:99
 msgid "Link"
 msgstr "链接"
 
-#: templates/_provider_subtitle_list_item.html:78
+#: templates/_provider_subtitle_list_item.html:82
 #: templates/_subtitle_list_item.html:77
 msgid "Select"
 msgstr "选择"
@@ -752,46 +643,81 @@ msgstr "您确定要删除这个字幕吗？此操作无法撤消。"
 msgid "Delete Subtitle"
 msgstr "删除字幕"
 
-#: templates/base.html:53 templates/main/dashboard.html:3
+#: templates/base.html:81 templates/base.html:136
+msgid "Choose appearance"
+msgstr ""
+
+#: templates/base.html:81 templates/base.html:85 templates/base.html:136
+#: templates/base.html:140 templates/base.html:285
+msgid "Appearance"
+msgstr ""
+
+#: templates/base.html:88 templates/base.html:143 templates/base.html:281
+msgid "Light"
+msgstr ""
+
+#: templates/base.html:93 templates/base.html:148 templates/base.html:282
+msgid "Dark"
+msgstr ""
+
+#: templates/base.html:98 templates/base.html:153 templates/base.html:283
+msgid "System"
+msgstr ""
+
+#: templates/base.html:104 templates/base.html:108 templates/base.html:159
+#: templates/base.html:163
+msgid "Language"
+msgstr ""
+
+#: templates/base.html:126 templates/main/dashboard.html:3
 #: templates/main/upload_subtitle.html:18
 msgid "Dashboard"
 msgstr "仪表板"
 
-#: templates/base.html:56 templates/main/account_settings.html:162
+#: templates/base.html:129 templates/main/account_settings.html:175
 #: templates/main/dashboard.html:101
 msgid "Install Addon"
 msgstr "安装插件"
 
-#: templates/base.html:76
+#: templates/base.html:174
 msgid "Upload Subtitles"
 msgstr "上传字幕"
 
-#: templates/base.html:84 templates/main/my_subtitles.html:4
+#: templates/base.html:182 templates/main/my_subtitles.html:4
 #: templates/main/my_subtitles.html:9
 msgid "My Subtitles"
 msgstr "我的字幕"
 
-#: templates/base.html:86 templates/main/account_settings.html:4
+#: templates/base.html:184 templates/main/account_settings.html:4
 #: templates/main/account_settings.html:9
 msgid "Account Settings"
 msgstr "账号设置"
 
-#: templates/base.html:88
+#: templates/base.html:186
 msgid "Logout"
 msgstr "登出"
 
-#: templates/auth/login.html:11 templates/base.html:93
-#: templates/main/index.html:13
+#: templates/auth/login.html:11 templates/base.html:191
+#: templates/main/index.html:17
 msgid "Login"
 msgstr "登录"
 
-#: templates/base.html:120
+#: templates/base.html:195 templates/main/index.html:19
+msgid "Register"
+msgstr "注册"
+
+#: templates/base.html:207
 msgid "Like my addon? Consider"
 msgstr "喜欢我的插件吗？请考虑"
 
-#: templates/base.html:120
+#: templates/base.html:207
 msgid "buying me a coffee"
 msgstr "给我买一杯咖啡吧"
+
+#: templates/auth/change_password.html:11
+#: templates/main/account_settings.html:187
+msgid "Change Password"
+msgstr "更改密码"
 
 #: templates/auth/change_password.html:26 templates/auth/reset_password.html:27
 msgid "Password Tips"
@@ -825,11 +751,11 @@ msgstr "忘记了密码？"
 msgid "Didn't receive confirmation email?"
 msgstr "没有收到确认邮件？"
 
-#: templates/auth/login.html:32 templates/providers/opensubtitles_form.html:7
+#: templates/auth/login.html:33 templates/providers/opensubtitles_form.html:7
 msgid "Don't have an account?"
 msgstr "没有帐户？"
 
-#: templates/auth/login.html:32 templates/providers/opensubtitles_form.html:7
+#: templates/auth/login.html:33 templates/providers/opensubtitles_form.html:7
 msgid "Register here"
 msgstr "点此注册"
 
@@ -894,6 +820,11 @@ msgstr "设置新的密码"
 #: templates/auth/reset_password.html:14
 msgid "Please enter your new password."
 msgstr "请输入新密码。"
+
+#: templates/auth/reset_password_request.html:11
+#: templates/email/reset_password.html:54
+msgid "Reset Password"
+msgstr "重置密码"
 
 #: templates/auth/reset_password_request.html:14
 msgid "Enter your email address and we'll send you instructions to reset your password."
@@ -972,6 +903,14 @@ msgstr "如果您没有请求重置密码，请忽略此电子邮件，您的密
 msgid "You have requested to reset your password. Please click the link below to set a new password:"
 msgstr "您已请求重置密码。请点击下面的链接设置新密码："
 
+#: templates/errors/error.html:12
+msgid "Home"
+msgstr ""
+
+#: templates/errors/error.html:16
+msgid "Go Back"
+msgstr ""
+
 #: templates/main/account_settings.html:11
 msgid "Manage your account preferences and settings."
 msgstr "管理您的账户首选项和设置。"
@@ -999,21 +938,24 @@ msgstr "如果启用，字幕条目将始终出现在Stremio中，即使没有�
 #: templates/main/account_settings.html:51
 #: templates/main/account_settings.html:66
 #: templates/main/account_settings.html:81
-#: templates/main/account_settings.html:98
+#: templates/main/account_settings.html:96
+#: templates/main/account_settings.html:111
 msgid "Setting updated successfully"
 msgstr "设置更新成功"
 
 #: templates/main/account_settings.html:52
 #: templates/main/account_settings.html:67
 #: templates/main/account_settings.html:82
-#: templates/main/account_settings.html:99
+#: templates/main/account_settings.html:97
+#: templates/main/account_settings.html:112
 msgid "Failed to update setting"
 msgstr "更新设置失败"
 
 #: templates/main/account_settings.html:53
 #: templates/main/account_settings.html:68
 #: templates/main/account_settings.html:83
-#: templates/main/account_settings.html:100
+#: templates/main/account_settings.html:98
+#: templates/main/account_settings.html:113
 msgid "Error updating setting"
 msgstr "更新设置时出错"
 
@@ -1033,121 +975,129 @@ msgstr "优先使用强制字幕"
 msgid "When enabled, forced/foreign parts subtitles will be prioritized"
 msgstr "启用时，强制/外语字幕将被优先排序"
 
-#: templates/main/account_settings.html:92
+#: templates/main/account_settings.html:90
 msgid "Ignore AI-translated subtitles"
 msgstr ""
 
-#: templates/main/account_settings.html:93
+#: templates/main/account_settings.html:91
 msgid "When enabled, AI/machine translated subtitles will be completely excluded from auto-selection"
 msgstr ""
 
-#: templates/main/account_settings.html:111
+#: templates/main/account_settings.html:105
+msgid "Return all results"
+msgstr ""
+
+#: templates/main/account_settings.html:106
+msgid "When enabled, all found subtitles will be returned instead of just the best match. Your auto/manual selection stays as #1, additional results appear as separate entries."
+msgstr ""
+
+#: templates/main/account_settings.html:124
 msgid "Subtitle Providers"
 msgstr "字幕提供方"
 
-#: templates/main/account_settings.html:114
+#: templates/main/account_settings.html:127
 msgid "Connect to external subtitle providers for enhanced search capabilities."
 msgstr "连接到外部字幕提供方以增强搜索能力。"
 
-#: templates/main/account_settings.html:129
+#: templates/main/account_settings.html:142
 msgid "Account Information"
 msgstr "账户信息"
 
-#: templates/main/account_settings.html:134
+#: templates/main/account_settings.html:147
 msgid "Username:"
 msgstr "用户名："
 
-#: templates/main/account_settings.html:137
+#: templates/main/account_settings.html:150
 msgid "Email:"
 msgstr "邮箱："
 
-#: templates/main/account_settings.html:140
+#: templates/main/account_settings.html:153
 msgid "Member Since:"
 msgstr "加入时间："
 
-#: templates/main/account_settings.html:143
+#: templates/main/account_settings.html:156
 msgid "Current Languages:"
 msgstr "当前语言："
 
-#: templates/main/account_settings.html:149
+#: templates/main/account_settings.html:162
 msgid "No languages selected"
 msgstr "未选择语言"
 
-#: templates/main/account_settings.html:158 templates/main/dashboard.html:97
+#: templates/main/account_settings.html:171 templates/main/dashboard.html:97
 msgid "Addon Installation"
 msgstr "插件安装"
 
-#: templates/main/account_settings.html:161
+#: templates/main/account_settings.html:174
 msgid "Need to install your addon in Stremio?"
 msgstr "需要在Stremio安装您的插件？"
 
-#: templates/main/account_settings.html:168
+#: templates/main/account_settings.html:181
 msgid "Security"
 msgstr "账户安全"
 
-#: templates/main/account_settings.html:171
+#: templates/main/account_settings.html:184
 msgid "Manage your account security settings:"
 msgstr "管理您的账户安全设置："
 
-#: templates/main/account_settings.html:181
+#: templates/main/account_settings.html:194
 msgid "Danger Zone"
 msgstr "危险操作"
 
-#: templates/main/account_settings.html:184
+#: templates/main/account_settings.html:197
 msgid "Warning:"
 msgstr "警告："
 
-#: templates/main/account_settings.html:184
+#: templates/main/account_settings.html:197
 msgid "This action cannot be undone."
 msgstr "此操作无法撤销。"
 
-#: templates/main/account_settings.html:185
+#: templates/main/account_settings.html:198
 msgid "Deleting your account will permanently remove all your data including uploaded subtitles, selections, and votes."
 msgstr "删除您的帐户将永久删除您的所有数据，包括上传的字幕、选择和投票。"
 
-#: templates/main/account_settings.html:187
-#: templates/main/account_settings.html:198
+#: templates/main/account_settings.html:200
+#: templates/main/account_settings.html:211
 msgid "Delete Account"
 msgstr "删除账户"
 
-#: templates/main/account_settings.html:202
+#: templates/main/account_settings.html:215
 msgid "Are you absolutely sure?"
 msgstr "您确定吗？"
 
-#: templates/main/account_settings.html:203
+#: templates/main/account_settings.html:216
 msgid "This will permanently delete your account and all associated data:"
 msgstr "这将永久删除您的帐户和所有相关数据："
 
-#: templates/main/account_settings.html:205
+#: templates/main/account_settings.html:218
 msgid "All uploaded subtitles"
 msgstr "所有上传的字幕"
 
-#: templates/main/account_settings.html:206
+#: templates/main/account_settings.html:219
 msgid "All subtitle selections"
 msgstr "所有字幕选择"
 
-#: templates/main/account_settings.html:207
+#: templates/main/account_settings.html:220
 msgid "All votes"
 msgstr "所有投票"
 
-#: templates/main/account_settings.html:208
+#: templates/main/account_settings.html:221
 msgid "Activity history"
 msgstr "活动历史"
 
-#: templates/main/account_settings.html:209
+#: templates/main/account_settings.html:222
 msgid "Provider connections"
 msgstr "提供方连接"
 
-#: templates/main/account_settings.html:211
+#: templates/main/account_settings.html:224
 msgid "This action cannot be undone!"
 msgstr "此操作无法撤销！"
 
-#: templates/main/account_settings.html:215
+#: templates/main/account_settings.html:228
 #, python-format
 msgid "Type your username %(username)s to confirm:"
 msgstr "输入您的用户名%(username)s以确认："
 
-#: templates/main/account_settings.html:223
+#: templates/main/account_settings.html:236
 msgid "Delete My Account"
 msgstr "删除我的账户"
 
@@ -1271,6 +1221,11 @@ msgstr "类型："
 
 #: templates/main/content_detail.html:30 templates/main/dashboard.html:63
 #: templates/main/upload_subtitle.html:121
+msgid "Movie"
+msgstr "电影"
+
+#: templates/main/content_detail.html:30 templates/main/dashboard.html:63
+#: templates/main/upload_subtitle.html:121
 msgid "Series"
 msgstr "系列"
 
@@ -1323,9 +1278,17 @@ msgstr "社区字幕"
 msgid "Reset All Selections"
 msgstr "重置所有选择"
 
+#: templates/main/content_detail.html:111
+msgid "Reset"
+msgstr ""
+
 #: templates/main/content_detail.html:115
 msgid "Upload New"
 msgstr "上传字幕"
+
+#: templates/main/content_detail.html:115
+msgid "Upload"
+msgstr ""
 
 #: templates/main/content_detail.html:130
 msgid "Currently Selected"
@@ -1436,51 +1399,55 @@ msgstr "投票次数"
 msgid "Stremio Community Subtitles Addon"
 msgstr "Stremio 社区字幕插件"
 
-#: templates/main/index.html:10
+#: templates/main/index.html:11
 msgid "Find, share, and vote on subtitles provided by the community for Stremio. Log in or register to get started and receive your personalized addon installation link."
 msgstr "查找、分享社区为Stremio提供的字幕并投票。 登录或注册以开始并接收您的个性化插件安装链接。"
 
-#: templates/main/index.html:24
+#: templates/main/index.html:13
+msgid "Find, share, and vote on subtitles provided by the community for Stremio. Log in to get started and receive your personalized addon installation link."
+msgstr ""
+
+#: templates/main/index.html:30
 msgid "Find Subtitles"
 msgstr "查找字幕"
 
-#: templates/main/index.html:25
+#: templates/main/index.html:31
 msgid "Easily find subtitles for your favorite movies and TV shows directly in Stremio."
 msgstr "直接在Stremio轻松找到您喜欢的电影和电视剧的字幕。"
 
-#: templates/main/index.html:33
+#: templates/main/index.html:39
 msgid "Share Subtitles"
 msgstr "分享字幕"
 
-#: templates/main/index.html:34
+#: templates/main/index.html:40
 msgid "Upload and share your subtitles with the community to help others enjoy content in their language."
 msgstr "上传并与社区分享您的字幕，帮助他人享受他们的语言内容。"
 
-#: templates/main/index.html:42
+#: templates/main/index.html:48
 msgid "Vote on Quality"
 msgstr "对质量投票"
 
-#: templates/main/index.html:43
+#: templates/main/index.html:49
 msgid "Vote on subtitles to help others find the best quality translations for their viewing experience."
 msgstr "对字幕进行投票，帮助他人找到最优质的翻译提升观看体验。"
 
-#: templates/main/index.html:51
+#: templates/main/index.html:57
 msgid "How It Works"
 msgstr "工作原理"
 
-#: templates/main/index.html:57
+#: templates/main/index.html:64
 msgid "Register for an account"
 msgstr "注册账户"
 
-#: templates/main/index.html:58
+#: templates/main/index.html:66
 msgid "Install the addon in Stremio using your personal link"
 msgstr "使用您的个人链接在Stremio安装插件"
 
-#: templates/main/index.html:59
+#: templates/main/index.html:67
 msgid "Start watching content with community subtitles"
 msgstr "开始使用社区字幕观看内容"
 
-#: templates/main/index.html:60
+#: templates/main/index.html:68
 msgid "Upload your own subtitles or vote on existing ones"
 msgstr "上传您自己的字幕或对现有字幕投票"
 
@@ -1548,6 +1515,11 @@ msgstr "尚未选择"
 #: templates/main/selected_subtitles.html:133
 msgid "You haven't selected any subtitles yet."
 msgstr "您尚未选择任何字幕。"
+
+#: templates/main/upload_subtitle.html:4 templates/main/upload_subtitle.html:11
+#: templates/main/upload_subtitle.html:21
+msgid "Upload Subtitle"
+msgstr "上传字幕"
 
 #: templates/main/upload_subtitle.html:12
 msgid "Advanced Users"
@@ -1752,9 +1724,17 @@ msgstr "您尚未对任何字幕进行投票。"
 msgid "is a Polish subtitle database. No authentication required - just click Connect to activate."
 msgstr "是一个波兰字幕数据库。无需验证 - 只需点击连接即可激活。"
 
+#: templates/providers/opensubtitles_form.html:3
+msgid "OpenSubtitles Username"
+msgstr "OpenSubtites 用户名"
+
 #: templates/providers/opensubtitles_form.html:5
 msgid "Your OpenSubtitles.com username"
 msgstr "您的 OpenSubtitles.com 用户名"
+
+#: templates/providers/opensubtitles_form.html:12
+msgid "OpenSubtitles Password"
+msgstr "OpenSubtitle 密码"
 
 #: templates/providers/opensubtitles_form.html:14
 msgid "Your OpenSubtitles.com password"
@@ -1784,7 +1764,7 @@ msgstr "SubDL API 密钥"
 msgid "Your SubDL API key"
 msgstr "您的 SubDL API 密钥"
 
-#: templates/providers/subdl_form.html:7
+#: templates/providers/subdl_form.html:7 templates/providers/subsro_form.html:7
 msgid "Get your API key from"
 msgstr "获取您的 API 密钥"
 
@@ -1824,4 +1804,24 @@ msgstr "SubSource 返回可能包含 ASS 格式的ZIP 文件。 此选项将始�
 #: templates/providers/subsource_form.html:23
 msgid "SubSource offers API access for subtitle downloads. Check their website for current limits."
 msgstr "子源提供字幕下载的 API 访问权限。查看他们的网站确认是否有当前限制。"
+
+#: templates/providers/subsro_form.html:3
+msgid "Subs.ro API Key"
+msgstr ""
+
+#: templates/providers/subsro_form.html:5
+msgid "Your Subs.ro API key"
+msgstr ""
+
+#: templates/providers/subsro_form.html:13
+msgid "is a Romanian subtitle database. It primarily offers Romanian subtitles, but also supports English, Italian, French, German, Hungarian, Greek, Portuguese and Spanish."
+msgstr ""
+
+#: templates/providers/subtitledb_form.html:4
+msgid "is a free subtitle database. No authentication required — just click Connect to activate."
+msgstr ""
+
+#: templates/providers/subtitledb_form.html:7
+msgid "Rate limit: 150 downloads/hour. Subtitles are fetched directly by your player."
+msgstr ""
 
