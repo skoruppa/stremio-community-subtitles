@@ -2,8 +2,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: stremio-community-subtitles\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-08-26 23:00+0200\n"
-"PO-Revision-Date: 2026-09-23 02:58\n"
+"POT-Creation-Date: 2026-12-19 01:57+0100\n"
+"PO-Revision-Date: 2026-12-20 03:20\n"
 "Last-Translator: \n"
 "Language-Team: Polish\n"
 "MIME-Version: 1.0\n"
@@ -26,180 +26,6 @@ msgstr "Stremio Community Subtitles - Potwierdź swój adres email"
 msgid "Stremio Community Subtitles - Reset Your Password"
 msgstr "Stremio Community Subtitles - Zresetuj swoje hasło"
 
-#: app/forms.py:12 app/forms.py:20 app/forms.py:134
-msgid "Email"
-msgstr "Email"
-
-#: app/forms.py:13 app/forms.py:21
-msgid "Password"
-msgstr "Hasło"
-
-#: app/forms.py:14
-msgid "Remember Me"
-msgstr "Zapamiętaj mnie"
-
-#: app/forms.py:15
-msgid "Sign In"
-msgstr "Zaloguj się"
-
-#: app/forms.py:19
-msgid "Username"
-msgstr "Nazwa użytkownika"
-
-#: app/forms.py:22 app/forms.py:140
-msgid "Confirm Password"
-msgstr "Potwierdź hasło"
-
-#: app/forms.py:23 app/forms.py:145
-msgid "Preferred Subtitle Languages"
-msgstr "Preferowane języki napisów"
-
-#: app/forms.py:24 templates/base.html:96 templates/main/index.html:14
-msgid "Register"
-msgstr "Zarejestruj"
-
-#: app/forms.py:49
-msgid "Subtitle File (.srt, .sub, .txt, .ass, .ssa)"
-msgstr "Plik napisów (.srt, .sub, .txt, .ass, .ssa)"
-
-#: app/forms.py:51
-msgid "Only .srt, .sub, .txt, .ass, .ssa files allowed!"
-msgstr "Dozwolone tylko pliki .srt, .sub, .txt, .ass, .ssa!"
-
-#: app/forms.py:53
-msgid "Subtitle Language"
-msgstr "Język napisów"
-
-#: app/forms.py:54
-msgid "Encoding"
-msgstr "Kodowanie"
-
-#: app/forms.py:55
-msgid "FPS (Frames Per Second)"
-msgstr "FPS (klatki na sekundę)"
-
-#: app/forms.py:56
-msgid "Auto"
-msgstr "Auto"
-
-#: app/forms.py:59
-msgid "Author (Optional)"
-msgstr "Autor (opcjonalnie)"
-
-#: app/forms.py:60
-msgid "Version/Sync Info (Optional)"
-msgstr "Informacje o wersji/synchronizacji (opcjonalnie)"
-
-#: app/forms.py:61 templates/_provider_subtitle_list_item.html:43
-#: templates/_subtitle_list_item.html:51
-msgid "Forced/Foreign Parts Only"
-msgstr "Wymuszone/Tylko obce fragmenty"
-
-#: app/forms.py:64
-msgid "Content ID"
-msgstr "ID treści"
-
-#: app/forms.py:66
-msgid "IMDB ID (e.g., tt1234567) or Kitsu ID (e.g., kitsu:12345)"
-msgstr "Wprowadź IMDB ID (tt1234567) lub Kitsu ID (kitsu:12345)"
-
-#: app/forms.py:67
-msgid "Content Type"
-msgstr "Typ treści"
-
-#: app/forms.py:68 templates/main/content_detail.html:30
-#: templates/main/dashboard.html:63 templates/main/upload_subtitle.html:121
-msgid "Movie"
-msgstr "Film"
-
-#: app/forms.py:68
-msgid "TV Series"
-msgstr "Serial"
-
-#: app/forms.py:70
-msgid "Season Number"
-msgstr "Numer sezonu"
-
-#: app/forms.py:72
-msgid "Required for TV series (default: 1)"
-msgstr "Wymagane dla seriali TV (domyślnie: 1)"
-
-#: app/forms.py:73
-msgid "Episode Number"
-msgstr "Numer odcinka"
-
-#: app/forms.py:75
-msgid "Required for TV series"
-msgstr "Wymagane dla seriali TV"
-
-#: app/forms.py:77 templates/main/upload_subtitle.html:4
-#: templates/main/upload_subtitle.html:11
-#: templates/main/upload_subtitle.html:21
-msgid "Upload Subtitle"
-msgstr "Prześlij napisy"
-
-#: app/forms.py:117
-msgid "Content ID must be either IMDB ID (starting with \"tt\") or Kitsu ID (format \"kitsu:12345\")"
-msgstr "ID treści musi być albo IMDB ID (zaczynające się od \"tt\") albo Kitsu ID (format \"kitsu:12345\")"
-
-#: app/forms.py:123
-msgid "Episode number is required for TV series"
-msgstr "Numer odcinka jest wymagany dla seriali"
-
-#: app/forms.py:127
-msgid "Current Password"
-msgstr "Obecne hasło"
-
-#: app/forms.py:128 app/forms.py:139
-msgid "New Password"
-msgstr "Nowe hasło"
-
-#: app/forms.py:129
-msgid "Confirm New Password"
-msgstr "Potwierdź nowe hasło"
-
-#: app/forms.py:130 templates/auth/change_password.html:11
-#: templates/main/account_settings.html:174
-msgid "Change Password"
-msgstr "Zmień hasło"
-
-#: app/forms.py:135
-msgid "Request Password Reset"
-msgstr "Zresetuj hasło - wyślij link"
-
-#: app/forms.py:141 templates/auth/reset_password_request.html:11
-#: templates/email/reset_password.html:54
-msgid "Reset Password"
-msgstr "Zresetuj hasło"
-
-#: app/forms.py:146
-msgid "Update Preference"
-msgstr "Zaktualizuj preferencje"
-
-#: app/forms.py:150
-msgid "Use OpenSubtitles Integration"
-msgstr "Użyj integracji OpenSubtitles"
-
-#: app/forms.py:152 templates/providers/opensubtitles_form.html:3
-msgid "OpenSubtitles Username"
-msgstr "Nazwa użytkownika OpenSubtitles"
-
-#: app/forms.py:154
-msgid "Your OpenSubtitles.com Username"
-msgstr "Nazwa użytkownika OpenSubtitles.com"
-
-#: app/forms.py:158 templates/providers/opensubtitles_form.html:12
-msgid "OpenSubtitles Password"
-msgstr "Hasło OpenSubtitles"
-
-#: app/forms.py:160
-msgid "Your OpenSubtitles.com Password"
-msgstr "Hasło OpenSubtitles.com"
-
-#: app/forms.py:163
-msgid "Save OpenSubtitles Settings"
-msgstr "Zapisz ustawienia OpenSubtitles"
-
 #: app/routes/auth.py:33
 msgid "Invalid email or password"
 msgstr "Nieprawidłowy email lub hasło"
@@ -208,87 +34,91 @@ msgstr "Nieprawidłowy email lub hasło"
 msgid "Please confirm your email address before logging in."
 msgstr "Proszę potwierdzić swój adres email przed zalogowaniem."
 
-#: app/routes/auth.py:152
+#: app/routes/auth.py:82
+msgid "Registration is currently disabled."
+msgstr ""
+
+#: app/routes/auth.py:156
 msgid "A confirmation email has been sent."
 msgstr "Email potwierdzający został wysłany."
 
-#: app/routes/auth.py:155
+#: app/routes/auth.py:159
 msgid "Registration successful, but failed to send confirmation email. Please contact support."
 msgstr "Rejestracja zakończona sukcesem, ale nie udało się wysłać emaila potwierdzającego. Skontaktuj się z pomocą techniczną."
 
-#: app/routes/auth.py:157
+#: app/routes/auth.py:161
 msgid "Registration successful! You can now log in."
 msgstr "Rejestracja zakończona sukcesem! Możesz się teraz zalogować."
 
-#: app/routes/auth.py:164
+#: app/routes/auth.py:168
 msgid "An error occurred during registration."
 msgstr "Wystąpił błąd podczas rejestracji."
 
-#: app/routes/auth.py:170
+#: app/routes/auth.py:174
 msgid "An unexpected error occurred."
 msgstr "Wystąpił nieoczekiwany błąd."
 
-#: app/routes/auth.py:185
+#: app/routes/auth.py:189
 msgid "Current password is incorrect"
 msgstr "Obecne hasło jest nieprawidłowe"
 
-#: app/routes/auth.py:191
+#: app/routes/auth.py:195
 msgid "Your password has been updated"
 msgstr "Twoje hasło zostało zaktualizowane"
 
-#: app/routes/auth.py:211
+#: app/routes/auth.py:215
 msgid "Check your email for instructions"
 msgstr "Sprawdź swoją skrzynkę email w celu uzyskania instrukcji"
 
-#: app/routes/auth.py:214
+#: app/routes/auth.py:218
 msgid "Failed to send reset email. Please try again later."
 msgstr "Nie udało się wysłać emaila resetującego. Spróbuj ponownie później."
 
-#: app/routes/auth.py:216
+#: app/routes/auth.py:220
 msgid "If that email is in our database, we sent a reset link"
 msgstr "Jeśli ten email znajduje się w naszej bazie danych, wysłaliśmy link resetujący"
 
-#: app/routes/auth.py:237
+#: app/routes/auth.py:241
 msgid "Email is required."
 msgstr "Email jest wymagany."
 
-#: app/routes/auth.py:247
+#: app/routes/auth.py:251
 msgid "A new confirmation email has been sent."
 msgstr "Nowy email potwierdzający został wysłany."
 
-#: app/routes/auth.py:250
+#: app/routes/auth.py:254
 msgid "Failed to send confirmation email. Please try again later."
 msgstr "Nie udało się wysłać emaila potwierdzającego. Spróbuj ponownie później."
 
-#: app/routes/auth.py:252
+#: app/routes/auth.py:256
 msgid "If that email is in our database and not confirmed, we sent a link."
 msgstr "Jeśli ten email jest w naszej bazie i nie jest potwierdzony, wysłaliśmy link."
 
-#: app/routes/auth.py:264
+#: app/routes/auth.py:268
 msgid "The confirmation link is invalid or has expired."
 msgstr "Link potwierdzający jest nieprawidłowy lub wygasł."
 
-#: app/routes/auth.py:270 app/routes/auth.py:299
+#: app/routes/auth.py:274 app/routes/auth.py:303
 msgid "User not found."
 msgstr "Użytkownik nie został znaleziony."
 
-#: app/routes/auth.py:274
+#: app/routes/auth.py:278
 msgid "Your email has already been confirmed."
 msgstr "Twój email został już potwierdzony."
 
-#: app/routes/auth.py:282
+#: app/routes/auth.py:286
 msgid "Your email has been confirmed. You can now log in."
 msgstr "Twój email został potwierdzony. Możesz się teraz zalogować."
 
-#: app/routes/auth.py:293
+#: app/routes/auth.py:297
 msgid "The reset link is invalid or has expired."
 msgstr "Link resetujący jest nieprawidłowy lub wygasł."
 
-#: app/routes/auth.py:306
+#: app/routes/auth.py:310
 msgid "Your password has been reset."
 msgstr "Twoje hasło zostało zresetowane."
 
-#: app/routes/content.py:229
+#: app/routes/content.py:234
 msgid "An error occurred while searching for subtitles."
 msgstr "Wystąpił błąd podczas wyszukiwania napisów."
 
@@ -296,287 +126,318 @@ msgstr "Wystąpił błąd podczas wyszukiwania napisów."
 msgid "Please log in to access this page."
 msgstr "Zaloguj się, aby uzyskać dostęp do tej strony."
 
-#: app/routes/main.py:185
+#: app/routes/main.py:195
 msgid "Preferred languages updated successfully!"
 msgstr "Preferowane języki zostały pomyślnie zaktualizowane!"
 
-#: app/routes/main.py:190
+#: app/routes/main.py:200
 msgid "Failed to update language."
 msgstr "Nie udało się zaktualizować języka."
 
-#: app/routes/main.py:222
+#: app/routes/main.py:232
 msgid "Activity record not found."
 msgstr "Rekord aktywności nie został znaleziony."
 
-#: app/routes/main.py:232
+#: app/routes/main.py:242
 msgid "You do not have permission to delete this activity record."
 msgstr "Nie masz uprawnień do usunięcia tego rekordu aktywności."
 
-#: app/routes/main.py:238
+#: app/routes/main.py:248
 msgid "Activity record deleted successfully."
 msgstr "Rekord aktywności został pomyślnie usunięty."
 
-#: app/routes/main.py:242
+#: app/routes/main.py:252
 msgid "Error deleting activity record. Please try again."
 msgstr "Błąd podczas usuwania rekordu aktywności. Spróbuj ponownie."
 
-#: app/routes/main.py:260
+#: app/routes/main.py:270
 msgid "Username confirmation does not match. Account not deleted."
 msgstr "Potwierdzenie nazwy użytkownika nie pasuje. Konto nie zostało usunięte."
 
-#: app/routes/main.py:281
+#: app/routes/main.py:291
 msgid "Your account has been permanently deleted."
 msgstr "Twoje konto zostało trwale usunięte."
 
-#: app/routes/main.py:287
+#: app/routes/main.py:297
 msgid "Error deleting account. Please try again or contact support."
 msgstr "Błąd podczas usuwania konta. Spróbuj ponownie lub skontaktuj się z pomocą techniczną."
 
-#: app/routes/providers.py:22 app/routes/providers.py:75
+#: app/routes/providers.py:22 app/routes/providers.py:77
+#: app/routes/providers.py:107
 #, python-format
 msgid "Provider %(name)s not found"
 msgstr "Dostawca %(name)s nie został znaleziony"
 
-#: app/routes/providers.py:49
+#: app/routes/providers.py:50
 #, python-format
 msgid "%(name)s settings updated!"
 msgstr "Ustawienia %(name)s zostały zaktualizowane!"
 
-#: app/routes/providers.py:60
+#: app/routes/providers.py:62
 #, python-format
 msgid "Successfully connected to %(name)s!"
 msgstr "Pomyślnie połączono z %(name)s!"
 
-#: app/routes/providers.py:62
+#: app/routes/providers.py:64
 #, python-format
 msgid "Authentication failed: %(error)s"
 msgstr "Uwierzytelnianie nie powiodło się: %(error)s"
 
-#: app/routes/providers.py:64
+#: app/routes/providers.py:66
 #, python-format
 msgid "Error connecting to %(name)s: %(error)s"
 msgstr "Błąd podczas łączenia z %(name)s: %(error)s"
 
-#: app/routes/providers.py:91
+#: app/routes/providers.py:94
 #, python-format
 msgid "Disconnected from %(name)s"
 msgstr "Rozłączono z %(name)s"
 
-#: app/routes/providers.py:93
+#: app/routes/providers.py:96
 #, python-format
 msgid "Error disconnecting: %(error)s"
 msgstr "Błąd podczas rozłączania: %(error)s"
 
-#: app/routes/providers.py:119 app/routes/providers.py:202
+#: app/routes/providers.py:119
+#, python-format
+msgid "%(name)s is not connected"
+msgstr "%(name)s nie jest połączony"
+
+#: app/routes/providers.py:129
+#, python-format
+msgid "%(name)s paused"
+msgstr "Wstrzymano %(name)s"
+
+#: app/routes/providers.py:131
+#, python-format
+msgid "%(name)s resumed"
+msgstr "Wznowiono %(name)s"
+
+#: app/routes/providers.py:133
+#, python-format
+msgid "Error updating %(name)s: %(error)s"
+msgstr "Błąd aktualizacji %(name)s: %(error)s"
+
+#: app/routes/providers.py:159 app/routes/providers.py:242
 msgid "Missing required parameters"
 msgstr "Brakuje wymaganych parametrów"
 
-#: app/routes/providers.py:164
+#: app/routes/providers.py:204
 msgid "Subtitle selected successfully!"
 msgstr "Napisy zostały pomyślnie wybrane!"
 
-#: app/routes/providers.py:167
+#: app/routes/providers.py:207
 #, python-format
 msgid "Error selecting subtitle: %(error)s"
 msgstr "Błąd podczas wybierania napisów: %(error)s"
 
-#: app/routes/providers.py:189
+#: app/routes/providers.py:229
 msgid "Cannot link subtitle: video has no hash"
 msgstr "Nie można powiązać napisów: wideo nie ma hasza"
 
-#: app/routes/providers.py:225
+#: app/routes/providers.py:265
 msgid "This subtitle is already linked to this video version"
 msgstr "Te napisy są już powiązane z tą wersją wideo"
 
-#: app/routes/providers.py:312
+#: app/routes/providers.py:352
 msgid "Subtitle successfully linked to this video version!"
 msgstr "Napisy zostały pomyślnie powiązane z tą wersją wideo!"
 
-#: app/routes/providers.py:316 app/routes/subtitles.py:1169
+#: app/routes/providers.py:356 app/routes/subtitles.py:1445
 msgid "Error linking subtitle"
 msgstr "Błąd podczas powiązywania napisów"
 
-#: app/routes/subtitles.py:815
+#: app/routes/subtitles.py:1091
 msgid "Content ID must be either IMDB ID (starting with \"tt\") or Kitsu ID (format \"kitsu:12345\") or MAL ID (format \"mal:12345\")"
 msgstr "ID treści musi być albo IMDB ID (zaczynające się od \"tt\") albo Kitsu ID (format \"kitsu:12345\") albo MAL ID (format \"mal:12345\")"
 
-#: app/routes/subtitles.py:825
+#: app/routes/subtitles.py:1101
 msgid "Episode number is required for series"
 msgstr "Numer odcinka jest wymagany dla seriali"
 
-#: app/routes/subtitles.py:916
+#: app/routes/subtitles.py:1192
 msgid "These subtitles already exist for this content and video version."
 msgstr "Te napisy już istnieją dla tej treści i wersji wideo."
 
-#: app/routes/subtitles.py:947
+#: app/routes/subtitles.py:1223
 msgid "Server error: Cloudinary storage is not properly configured."
 msgstr "Błąd serwera: Magazyn Cloudinary nie jest prawidłowo skonfigurowany."
 
-#: app/routes/subtitles.py:973
+#: app/routes/subtitles.py:1249
 #, python-format
 msgid "Error processing/uploading subtitle: %(error)s"
 msgstr "Błąd podczas przetwarzania/przesyłania napisów: %(error)s"
 
-#: app/routes/subtitles.py:982
+#: app/routes/subtitles.py:1258
 msgid "Internal error: Subtitle path not determined."
 msgstr "Błąd wewnętrzny: Ścieżka napisów nie została określona."
 
-#: app/routes/subtitles.py:1041
+#: app/routes/subtitles.py:1317
 msgid "Subtitle uploaded and selected successfully!"
 msgstr "Napisy zostały przesłane i wybrane pomyślnie!"
 
-#: app/routes/subtitles.py:1045
+#: app/routes/subtitles.py:1321
 msgid "Subtitle uploaded, but failed to auto-select."
 msgstr "Napisy zostały przesłane, ale automatyczne wybieranie nie powiodło się."
 
-#: app/routes/subtitles.py:1057
+#: app/routes/subtitles.py:1333
 msgid "Error uploading subtitle. Please try again."
 msgstr "Błąd podczas przesyłania napisów. Spróbuj ponownie."
 
-#: app/routes/subtitles.py:1078
+#: app/routes/subtitles.py:1354
 msgid "Cannot link: your video has no hash (try playing it first)"
 msgstr "Nie można połączyć: Twój film nie ma haszu (spróbuj najpierw odtwarzać)"
 
-#: app/routes/subtitles.py:1092
+#: app/routes/subtitles.py:1368
 msgid "Subtitle does not match this content"
 msgstr "Napisy nie pasują do tej treści"
 
-#: app/routes/subtitles.py:1105
+#: app/routes/subtitles.py:1381
 msgid "This subtitle is already linked to your video version"
 msgstr "Ten tytuł jest już połączony z twoją wersją wideo"
 
-#: app/routes/subtitles.py:1163
+#: app/routes/subtitles.py:1439
 msgid "Subtitle linked to your video version. It will now auto-select for others with the same file."
 msgstr "Napisy powiązane z twoją wersją wideo. Teraz zostaną automatycznie wybrane dla innych z tym samym plikiem."
 
-#: app/routes/subtitles.py:1221
+#: app/routes/subtitles.py:1497
 msgid "Subtitle selection updated."
 msgstr "Wybór napisów został zaktualizowany."
 
-#: app/routes/subtitles.py:1225
+#: app/routes/subtitles.py:1501
 msgid "Error updating subtitle selection."
 msgstr "Błąd podczas aktualizowania wyboru napisów."
 
-#: app/routes/subtitles.py:1247
+#: app/routes/subtitles.py:1523
 msgid "Voting is not available for this type of subtitle."
 msgstr "Głosowanie nie jest dostępne dla tego typu napisów."
 
-#: app/routes/subtitles.py:1262 templates/main/content_detail.html:328
+#: app/routes/subtitles.py:1538 templates/main/content_detail.html:328
 #: templates/main/my_subtitles.html:142
 #: templates/main/selected_subtitles.html:168
 #: templates/main/voted_subtitles.html:140
 msgid "Vote removed."
 msgstr "Głos został usunięty."
 
-#: app/routes/subtitles.py:1267 templates/main/content_detail.html:330
+#: app/routes/subtitles.py:1543 templates/main/content_detail.html:330
 #: templates/main/my_subtitles.html:144
 #: templates/main/selected_subtitles.html:170
 #: templates/main/voted_subtitles.html:142
 msgid "Vote updated."
 msgstr "Głos został zaktualizowany."
 
-#: app/routes/subtitles.py:1273 templates/main/content_detail.html:329
+#: app/routes/subtitles.py:1549 templates/main/content_detail.html:329
 #: templates/main/my_subtitles.html:143
 #: templates/main/selected_subtitles.html:169
 #: templates/main/voted_subtitles.html:141
 msgid "Vote recorded."
 msgstr "Głos został zapisany."
 
-#: app/routes/subtitles.py:1284 templates/main/content_detail.html:331
+#: app/routes/subtitles.py:1560 templates/main/content_detail.html:331
 #: templates/main/my_subtitles.html:145
 #: templates/main/selected_subtitles.html:171
 #: templates/main/voted_subtitles.html:143
 msgid "Error processing vote."
 msgstr "Błąd podczas przetwarzania głosu."
 
-#: app/routes/subtitles.py:1302
+#: app/routes/subtitles.py:1578
 msgid "You do not have permission to delete this selection."
 msgstr "Nie masz uprawnień do usunięcia tego wyboru."
 
-#: app/routes/subtitles.py:1308
+#: app/routes/subtitles.py:1584
 msgid "Selection deleted successfully."
 msgstr "Wybór został pomyślnie usunięty."
 
-#: app/routes/subtitles.py:1312
+#: app/routes/subtitles.py:1588
 msgid "Error deleting selection."
 msgstr "Błąd podczas usuwania wyboru."
 
-#: app/routes/subtitles.py:1345
+#: app/routes/subtitles.py:1634
 msgid "All subtitle selections for this content have been reset."
 msgstr "Wszystkie wybory napisów dla tej treści zostały zresetowane."
 
-#: app/routes/subtitles.py:1351
+#: app/routes/subtitles.py:1640
 msgid "No selections to reset for this content."
 msgstr "Brak wyborów do zresetowania dla tej treści."
 
-#: app/routes/subtitles.py:1580
+#: app/routes/subtitles.py:1869
 msgid "You do not have permission to delete this subtitle."
 msgstr "Nie masz uprawnień do usunięcia tych napisów."
 
-#: app/routes/subtitles.py:1644
+#: app/routes/subtitles.py:1933
 msgid "Subtitle deleted successfully."
 msgstr "Napisy zostały pomyślnie usunięte."
 
-#: app/routes/subtitles.py:1648
+#: app/routes/subtitles.py:1937
 msgid "Error deleting subtitle."
 msgstr "Błąd podczas usuwania napisów."
 
-#: app/routes/subtitles.py:1676
-msgid "You do not have permission to download this subtitle."
-msgstr "Nie masz uprawnień do pobrania tych napisów."
-
-#: app/routes/subtitles.py:1701
+#: app/routes/subtitles.py:1979
 #, python-format
 msgid "Admin's %(provider)s account is not configured/active; cannot download this linked subtitle."
 msgstr "Konto administratora %(provider)s nie jest skonfigurowane/aktywne; nie można pobrać tego powiązanego napisu."
 
-#: app/routes/subtitles.py:1716 app/routes/subtitles.py:1726
+#: app/routes/subtitles.py:1994 app/routes/subtitles.py:2004
+#: app/routes/subtitles.py:2098
 #, python-format
 msgid "Error downloading from %(provider)s: %(error)s"
 msgstr "Błąd podczas pobierania z %(provider)s: %(error)s"
 
-#: app/routes/subtitles.py:1723
+#: app/routes/subtitles.py:2001
 #, python-format
 msgid "%(provider)s authentication expired. Please log in again in account settings."
 msgstr "Uwierzytelnienie %(provider)s wygasło. Zaloguj się ponownie w ustawieniach konta."
 
-#: app/routes/subtitles.py:1752
+#: app/routes/subtitles.py:2049
+msgid "Provider not found."
+msgstr ""
+
+#: app/routes/subtitles.py:2057
+#, python-format
+msgid "%(provider)s is not connected. Please connect in account settings."
+msgstr ""
+
+#: app/routes/subtitles.py:2101 app/routes/subtitles.py:2105
+msgid "Error downloading subtitle."
+msgstr ""
+
+#: app/routes/subtitles.py:2117
 msgid "Target video hash is missing."
 msgstr "Brakuje hasza docelowego wideo."
 
-#: app/routes/subtitles.py:1755
+#: app/routes/subtitles.py:2120
 msgid "Activity ID is missing."
 msgstr "Brakuje ID aktywności."
 
-#: app/routes/subtitles.py:1761
+#: app/routes/subtitles.py:2126
 msgid "Invalid Activity ID format."
 msgstr "Nieprawidłowy format ID aktywności."
 
-#: app/routes/subtitles.py:1780
+#: app/routes/subtitles.py:2145
 msgid "Content ID mismatch between subtitle and activity."
 msgstr "Niezgodność ID treści między napisami a aktywnością."
 
-#: app/routes/subtitles.py:1784
+#: app/routes/subtitles.py:2149
 msgid "This operation is not applicable to provider-linked entries in this manner."
 msgstr "Ta operacja nie ma zastosowania do wpisów powiązanych z dostawcą w ten sposób."
 
-#: app/routes/subtitles.py:1787
+#: app/routes/subtitles.py:2152
 msgid "Original subtitle does not have a file path, cannot mark as compatible."
 msgstr "Oryginalne napisy nie mają ścieżki pliku, nie można oznaczyć jako kompatybilne."
 
-#: app/routes/subtitles.py:1805
+#: app/routes/subtitles.py:2170
 msgid "A compatible subtitle entry for this hash already exists. Selecting it."
 msgstr "Kompatybilny wpis napisów dla tego hasza już istnieje. Wybieranie go."
 
-#: app/routes/subtitles.py:1824
+#: app/routes/subtitles.py:2189
 msgid "Subtitle marked as compatible with the current video version."
 msgstr "Napisy zostały oznaczone jako kompatybilne z obecną wersją wideo."
 
-#: app/routes/subtitles.py:1865
+#: app/routes/subtitles.py:2230
 msgid "An error occurred."
 msgstr "Wystąpił błąd."
 
-#: app/routes/utils.py:1067
+#: app/routes/utils.py:1180
 msgid "OpenSubtitles authentication expired. Please log in again in account settings."
 msgstr "Uwierzytelnienie OpenSubtitles wygasło. Zaloguj się ponownie w ustawieniach konta."
 
@@ -589,63 +450,83 @@ msgid "Next"
 msgstr "Następna"
 
 #: templates/_provider_status.html:16
+msgid "Paused"
+msgstr "Wstrzymany"
+
+#: templates/_provider_status.html:20
 msgid "Connected"
 msgstr "Połączono"
 
-#: templates/_provider_status.html:20
+#: templates/_provider_status.html:24
 msgid "Not Connected"
 msgstr "Nie połączono"
 
-#: templates/_provider_status.html:24
+#: templates/_provider_status.html:28
 msgid "Hash Matching"
 msgstr "Dopasowanie hash"
 
-#: templates/_provider_status.html:34
+#: templates/_provider_status.html:38
 msgid "Settings"
 msgstr "Ustawienia"
 
-#: templates/_provider_status.html:39
+#: templates/_provider_status.html:45
+msgid "Search this provider again"
+msgstr "Znów przeszukuj tego dostawcę"
+
+#: templates/_provider_status.html:46
+msgid "Resume"
+msgstr "Wznów"
+
+#: templates/_provider_status.html:50
+msgid "Stop searching this provider, keeping the connection"
+msgstr "Przestań przeszukiwać tego dostawcę, zachowując połączenie"
+
+#: templates/_provider_status.html:51
+msgid "Pause"
+msgstr "Wstrzymaj"
+
+#: templates/_provider_status.html:57
 #, python-format
 msgid "Disconnect from %(name)s?"
 msgstr "Rozłączyć z %(name)s?"
 
-#: templates/_provider_status.html:42
+#: templates/_provider_status.html:60
 msgid "Disconnect"
 msgstr "Rozłącz"
 
-#: templates/_provider_status.html:49 templates/_provider_status.html:73
+#: templates/_provider_status.html:67 templates/_provider_status.html:91
 msgid "Connect"
 msgstr "Połącz"
 
-#: templates/_provider_status.html:62
+#: templates/_provider_status.html:80
 #, python-format
 msgid "Connect to %(name)s"
 msgstr "Połącz z %(name)s"
 
-#: templates/_provider_status.html:71 templates/_provider_status.html:119
-#: templates/main/account_settings.html:221
+#: templates/_provider_status.html:89 templates/_provider_status.html:137
+#: templates/main/account_settings.html:234
 msgid "Cancel"
 msgstr "Anuluj"
 
-#: templates/_provider_status.html:87
+#: templates/_provider_status.html:105
 #, python-format
 msgid "%(name)s Settings"
 msgstr "Ustawienia %(name)s"
 
-#: templates/_provider_status.html:104 templates/providers/subdl_form.html:15
+#: templates/_provider_status.html:122 templates/providers/subdl_form.html:15
 #: templates/providers/subsource_form.html:14
 msgid "Try to provide ASS/SSA format"
 msgstr "Spróbuj dostarczyć format ASS/SSA"
 
-#: templates/_provider_status.html:107
+#: templates/_provider_status.html:125
 msgid "Enable this to always offer ASS format option for this provider."
 msgstr "Włącz to, aby zawsze oferować opcję formatu ASS dla tego dostawcy."
 
-#: templates/_provider_status.html:114
+#: templates/_provider_status.html:132
 msgid "No additional settings available for this provider."
 msgstr "Brak dodatkowych ustawień dla tego dostawcy."
 
-#: templates/_provider_status.html:121
+#: templates/_provider_status.html:139
 msgid "Save"
 msgstr "Zapisz"
 
@@ -678,22 +559,32 @@ msgstr "Tłumaczenie AI"
 msgid "Hearing Impaired"
 msgstr "Dla niedosłyszących"
 
+#: templates/_provider_subtitle_list_item.html:43
+#: templates/_subtitle_list_item.html:51
+msgid "Forced/Foreign Parts Only"
+msgstr "Wymuszone/Tylko obce fragmenty"
+
 #: templates/_provider_subtitle_list_item.html:50
 #: templates/_subtitle_list_item.html:72
 msgid "Selected"
 msgstr "Wybrane"
 
-#: templates/_provider_subtitle_list_item.html:62
+#: templates/_provider_subtitle_list_item.html:53
+#: templates/_subtitle_list_item.html:106
+msgid "Download Subtitle"
+msgstr ""
+
+#: templates/_provider_subtitle_list_item.html:66
 #: templates/_subtitle_list_item.html:98
 msgid "Link this subtitle to the current video version for the community"
 msgstr "Połącz ten napis z obecną wersją wideo dla społeczności"
 
-#: templates/_provider_subtitle_list_item.html:63
+#: templates/_provider_subtitle_list_item.html:67
 #: templates/_subtitle_list_item.html:89 templates/_subtitle_list_item.html:99
 msgid "Link"
 msgstr "Powiąż"
 
-#: templates/_provider_subtitle_list_item.html:78
+#: templates/_provider_subtitle_list_item.html:82
 #: templates/_subtitle_list_item.html:77
 msgid "Select"
 msgstr "Wybierz"
@@ -752,46 +643,81 @@ msgstr "Czy na pewno chcesz usunąć te napisy? Tej akcji nie można cofnąć."
 msgid "Delete Subtitle"
 msgstr "Usuń napisy"
 
-#: templates/base.html:53 templates/main/dashboard.html:3
+#: templates/base.html:81 templates/base.html:136
+msgid "Choose appearance"
+msgstr "Wybierz wygląd"
+
+#: templates/base.html:81 templates/base.html:85 templates/base.html:136
+#: templates/base.html:140 templates/base.html:285
+msgid "Appearance"
+msgstr "Wygląd"
+
+#: templates/base.html:88 templates/base.html:143 templates/base.html:281
+msgid "Light"
+msgstr "Jasny"
+
+#: templates/base.html:93 templates/base.html:148 templates/base.html:282
+msgid "Dark"
+msgstr "Ciemny"
+
+#: templates/base.html:98 templates/base.html:153 templates/base.html:283
+msgid "System"
+msgstr "Systemowy"
+
+#: templates/base.html:104 templates/base.html:108 templates/base.html:159
+#: templates/base.html:163
+msgid "Language"
+msgstr "Język"
+
+#: templates/base.html:126 templates/main/dashboard.html:3
 #: templates/main/upload_subtitle.html:18
 msgid "Dashboard"
 msgstr "Panel główny"
 
-#: templates/base.html:56 templates/main/account_settings.html:162
+#: templates/base.html:129 templates/main/account_settings.html:175
 #: templates/main/dashboard.html:101
 msgid "Install Addon"
 msgstr "Zainstaluj dodatek"
 
-#: templates/base.html:76
+#: templates/base.html:174
 msgid "Upload Subtitles"
 msgstr "Prześlij napisy"
 
-#: templates/base.html:84 templates/main/my_subtitles.html:4
+#: templates/base.html:182 templates/main/my_subtitles.html:4
 #: templates/main/my_subtitles.html:9
 msgid "My Subtitles"
 msgstr "Moje napisy"
 
-#: templates/base.html:86 templates/main/account_settings.html:4
+#: templates/base.html:184 templates/main/account_settings.html:4
 #: templates/main/account_settings.html:9
 msgid "Account Settings"
 msgstr "Ustawienia konta"
 
-#: templates/base.html:88
+#: templates/base.html:186
 msgid "Logout"
 msgstr "Wyloguj"
 
-#: templates/auth/login.html:11 templates/base.html:93
-#: templates/main/index.html:13
+#: templates/auth/login.html:11 templates/base.html:191
+#: templates/main/index.html:17
 msgid "Login"
 msgstr "Zaloguj"
 
-#: templates/base.html:120
+#: templates/base.html:195 templates/main/index.html:19
+msgid "Register"
+msgstr "Zarejestruj"
+
+#: templates/base.html:207
 msgid "Like my addon? Consider"
 msgstr "Podoba Ci się mój dodatek? Rozważ"
 
-#: templates/base.html:120
+#: templates/base.html:207
 msgid "buying me a coffee"
 msgstr "postawienie mi kawy"
+
+#: templates/auth/change_password.html:11
+#: templates/main/account_settings.html:187
+msgid "Change Password"
+msgstr "Zmień hasło"
 
 #: templates/auth/change_password.html:26 templates/auth/reset_password.html:27
 msgid "Password Tips"
@@ -825,11 +751,11 @@ msgstr "Nie pamiętasz hasła?"
 msgid "Didn't receive confirmation email?"
 msgstr "Nie otrzymałeś emaila potwierdzającego?"
 
-#: templates/auth/login.html:32 templates/providers/opensubtitles_form.html:7
+#: templates/auth/login.html:33 templates/providers/opensubtitles_form.html:7
 msgid "Don't have an account?"
 msgstr "Nie masz konta?"
 
-#: templates/auth/login.html:32 templates/providers/opensubtitles_form.html:7
+#: templates/auth/login.html:33 templates/providers/opensubtitles_form.html:7
 msgid "Register here"
 msgstr "Zarejestruj"
 
@@ -894,6 +820,11 @@ msgstr "Zresetuj hasło"
 #: templates/auth/reset_password.html:14
 msgid "Please enter your new password."
 msgstr "Podaj swoje nowe hasło."
+
+#: templates/auth/reset_password_request.html:11
+#: templates/email/reset_password.html:54
+msgid "Reset Password"
+msgstr "Zresetuj hasło"
 
 #: templates/auth/reset_password_request.html:14
 msgid "Enter your email address and we'll send you instructions to reset your password."
@@ -972,6 +903,14 @@ msgstr "Jeśli nie prosiłeś o reset hasła, zignoruj ten email, a Twoje hasło
 msgid "You have requested to reset your password. Please click the link below to set a new password:"
 msgstr "Poprosiłeś o reset hasła. Kliknij poniższy link, aby ustawić nowe hasło:"
 
+#: templates/errors/error.html:12
+msgid "Home"
+msgstr ""
+
+#: templates/errors/error.html:16
+msgid "Go Back"
+msgstr ""
+
 #: templates/main/account_settings.html:11
 msgid "Manage your account preferences and settings."
 msgstr "Zarządzaj preferencjami i ustawieniami konta."
@@ -999,21 +938,24 @@ msgstr "Gdy włączone, wpis napisów zawsze pojawi się w Stremio, nawet jeśli
 #: templates/main/account_settings.html:51
 #: templates/main/account_settings.html:66
 #: templates/main/account_settings.html:81
-#: templates/main/account_settings.html:98
+#: templates/main/account_settings.html:96
+#: templates/main/account_settings.html:111
 msgid "Setting updated successfully"
 msgstr "Ustawienie zaktualizowane pomyślnie"
 
 #: templates/main/account_settings.html:52
 #: templates/main/account_settings.html:67
 #: templates/main/account_settings.html:82
-#: templates/main/account_settings.html:99
+#: templates/main/account_settings.html:97
+#: templates/main/account_settings.html:112
 msgid "Failed to update setting"
 msgstr "Nie udało się zaktualizować ustawienia"
 
 #: templates/main/account_settings.html:53
 #: templates/main/account_settings.html:68
 #: templates/main/account_settings.html:83
-#: templates/main/account_settings.html:100
+#: templates/main/account_settings.html:98
+#: templates/main/account_settings.html:113
 msgid "Error updating setting"
 msgstr "Błąd podczas aktualizacji ustawienia"
 
@@ -1033,121 +975,129 @@ msgstr "Priorytetyzuj napisy wymuszone"
 msgid "When enabled, forced/foreign parts subtitles will be prioritized"
 msgstr "Gdy włączone, napisy wymuszone/obce fragmenty będą priorytetyzowane"
 
-#: templates/main/account_settings.html:92
+#: templates/main/account_settings.html:90
 msgid "Ignore AI-translated subtitles"
 msgstr "Ignoruj napisy przetłumaczone przez AI"
 
-#: templates/main/account_settings.html:93
+#: templates/main/account_settings.html:91
 msgid "When enabled, AI/machine translated subtitles will be completely excluded from auto-selection"
 msgstr "Po włączeniu napisy przetłumaczone przez AI/maszynowo będą całkowicie wykluczone z automatycznego wyboru"
 
-#: templates/main/account_settings.html:111
+#: templates/main/account_settings.html:105
+msgid "Return all results"
+msgstr "Zwróć wszystkie wyniki"
+
+#: templates/main/account_settings.html:106
+msgid "When enabled, all found subtitles will be returned instead of just the best match. Your auto/manual selection stays as #1, additional results appear as separate entries."
+msgstr "Po włączeniu wszystkie znalezione napisy będą zwracane zamiast tylko najlepszego dopasowania. Twój automatyczny/ręczny wybór pozostaje jako #1, dodatkowe wyniki pojawiają się jako osobne wpisy."
+
+#: templates/main/account_settings.html:124
 msgid "Subtitle Providers"
 msgstr "Dostawcy napisów"
 
-#: templates/main/account_settings.html:114
+#: templates/main/account_settings.html:127
 msgid "Connect to external subtitle providers for enhanced search capabilities."
 msgstr "Połącz się z zewnętrznymi dostawcami napisów, aby rozszerzyć możliwości wyszukiwania."
 
-#: templates/main/account_settings.html:129
+#: templates/main/account_settings.html:142
 msgid "Account Information"
 msgstr "Informacje o koncie"
 
-#: templates/main/account_settings.html:134
+#: templates/main/account_settings.html:147
 msgid "Username:"
 msgstr "Nazwa użytkownika:"
 
-#: templates/main/account_settings.html:137
+#: templates/main/account_settings.html:150
 msgid "Email:"
 msgstr "Email:"
 
-#: templates/main/account_settings.html:140
+#: templates/main/account_settings.html:153
 msgid "Member Since:"
 msgstr "Członek od:"
 
-#: templates/main/account_settings.html:143
+#: templates/main/account_settings.html:156
 msgid "Current Languages:"
 msgstr "Bieżące języki:"
 
-#: templates/main/account_settings.html:149
+#: templates/main/account_settings.html:162
 msgid "No languages selected"
 msgstr "Nie wybrano języków"
 
-#: templates/main/account_settings.html:158 templates/main/dashboard.html:97
+#: templates/main/account_settings.html:171 templates/main/dashboard.html:97
 msgid "Addon Installation"
 msgstr "Zainstaluj dodatek"
 
-#: templates/main/account_settings.html:161
+#: templates/main/account_settings.html:174
 msgid "Need to install your addon in Stremio?"
 msgstr "Musisz zainstalować addon w Stremio?"
 
-#: templates/main/account_settings.html:168
+#: templates/main/account_settings.html:181
 msgid "Security"
 msgstr "Bezpieczeństwo"
 
-#: templates/main/account_settings.html:171
+#: templates/main/account_settings.html:184
 msgid "Manage your account security settings:"
 msgstr "Zarządzaj ustawieniami bezpieczeństwa konta:"
 
-#: templates/main/account_settings.html:181
+#: templates/main/account_settings.html:194
 msgid "Danger Zone"
 msgstr "Strefa niebezpieczna"
 
-#: templates/main/account_settings.html:184
+#: templates/main/account_settings.html:197
 msgid "Warning:"
 msgstr "Ostrzeżenie:"
 
-#: templates/main/account_settings.html:184
+#: templates/main/account_settings.html:197
 msgid "This action cannot be undone."
 msgstr "Tej akcji nie można cofnąć."
 
-#: templates/main/account_settings.html:185
+#: templates/main/account_settings.html:198
 msgid "Deleting your account will permanently remove all your data including uploaded subtitles, selections, and votes."
 msgstr "Usunięcie konta trwale usunie wszystkie Twoje dane, w tym przesłane napisy, wybory i głosy."
 
-#: templates/main/account_settings.html:187
-#: templates/main/account_settings.html:198
+#: templates/main/account_settings.html:200
+#: templates/main/account_settings.html:211
 msgid "Delete Account"
 msgstr "Usuń konto"
 
-#: templates/main/account_settings.html:202
+#: templates/main/account_settings.html:215
 msgid "Are you absolutely sure?"
 msgstr "Czy jesteś absolutnie pewien?"
 
-#: templates/main/account_settings.html:203
+#: templates/main/account_settings.html:216
 msgid "This will permanently delete your account and all associated data:"
 msgstr "To trwale usunie Twoje konto i wszystkie powiązane dane:"
 
-#: templates/main/account_settings.html:205
+#: templates/main/account_settings.html:218
 msgid "All uploaded subtitles"
 msgstr "Wszystkie przesłane napisy"
 
-#: templates/main/account_settings.html:206
+#: templates/main/account_settings.html:219
 msgid "All subtitle selections"
 msgstr "Wszystkie wybory napisów"
 
-#: templates/main/account_settings.html:207
+#: templates/main/account_settings.html:220
 msgid "All votes"
 msgstr "Wszystkie głosy"
 
-#: templates/main/account_settings.html:208
+#: templates/main/account_settings.html:221
 msgid "Activity history"
 msgstr "Historia aktywności"
 
-#: templates/main/account_settings.html:209
+#: templates/main/account_settings.html:222
 msgid "Provider connections"
 msgstr "Połączenia z dostawcami"
 
-#: templates/main/account_settings.html:211
+#: templates/main/account_settings.html:224
 msgid "This action cannot be undone!"
 msgstr "Tej akcji nie można cofnąć!"
 
-#: templates/main/account_settings.html:215
+#: templates/main/account_settings.html:228
 #, python-format
 msgid "Type your username %(username)s to confirm:"
 msgstr "Wpisz swoją nazwę użytkownika %(username)s, aby potwierdzić:"
 
-#: templates/main/account_settings.html:223
+#: templates/main/account_settings.html:236
 msgid "Delete My Account"
 msgstr "Usuń moje konto"
 
@@ -1271,6 +1221,11 @@ msgstr "Typ:"
 
 #: templates/main/content_detail.html:30 templates/main/dashboard.html:63
 #: templates/main/upload_subtitle.html:121
+msgid "Movie"
+msgstr "Film"
+
+#: templates/main/content_detail.html:30 templates/main/dashboard.html:63
+#: templates/main/upload_subtitle.html:121
 msgid "Series"
 msgstr "Serial"
 
@@ -1323,9 +1278,17 @@ msgstr "Napisy społeczności"
 msgid "Reset All Selections"
 msgstr "Wszystkie wybory napisów"
 
+#: templates/main/content_detail.html:111
+msgid "Reset"
+msgstr ""
+
 #: templates/main/content_detail.html:115
 msgid "Upload New"
 msgstr "Prześlij napisy"
+
+#: templates/main/content_detail.html:115
+msgid "Upload"
+msgstr ""
 
 #: templates/main/content_detail.html:130
 msgid "Currently Selected"
@@ -1436,51 +1399,55 @@ msgstr "Oddane głosy"
 msgid "Stremio Community Subtitles Addon"
 msgstr "Dodatek Stremio Community Subtitles"
 
-#: templates/main/index.html:10
+#: templates/main/index.html:11
 msgid "Find, share, and vote on subtitles provided by the community for Stremio. Log in or register to get started and receive your personalized addon installation link."
 msgstr "Znajdź, udostępniaj i głosuj na napisy dostarczone przez społeczność dla Stremio. Zaloguj się lub zarejestruj, aby rozpocząć i otrzymać spersonalizowany link instalacyjny addonu."
 
-#: templates/main/index.html:24
+#: templates/main/index.html:13
+msgid "Find, share, and vote on subtitles provided by the community for Stremio. Log in to get started and receive your personalized addon installation link."
+msgstr ""
+
+#: templates/main/index.html:30
 msgid "Find Subtitles"
 msgstr "Znajdź napisy"
 
-#: templates/main/index.html:25
+#: templates/main/index.html:31
 msgid "Easily find subtitles for your favorite movies and TV shows directly in Stremio."
 msgstr "Łatwo znajdź napisy do swoich ulubionych filmów i seriali bezpośrednio w Stremio."
 
-#: templates/main/index.html:33
+#: templates/main/index.html:39
 msgid "Share Subtitles"
 msgstr "Udostępnij napisy"
 
-#: templates/main/index.html:34
+#: templates/main/index.html:40
 msgid "Upload and share your subtitles with the community to help others enjoy content in their language."
 msgstr "Prześlij i udostępnij swoje napisy społeczności, aby pomóc innym cieszyć się treściami w ich języku."
 
-#: templates/main/index.html:42
+#: templates/main/index.html:48
 msgid "Vote on Quality"
 msgstr "Głosuj na jakość"
 
-#: templates/main/index.html:43
+#: templates/main/index.html:49
 msgid "Vote on subtitles to help others find the best quality translations for their viewing experience."
 msgstr "Głosuj na napisy, aby pomóc innym znaleźć najlepsze tłumaczenia dla ich doświadczenia oglądania."
 
-#: templates/main/index.html:51
+#: templates/main/index.html:57
 msgid "How It Works"
 msgstr "Jak to działa"
 
-#: templates/main/index.html:57
+#: templates/main/index.html:64
 msgid "Register for an account"
 msgstr "Zarejestruj konto"
 
-#: templates/main/index.html:58
+#: templates/main/index.html:66
 msgid "Install the addon in Stremio using your personal link"
 msgstr "Zainstaluj dodatek w Stremio używając swojego osobistego linku"
 
-#: templates/main/index.html:59
+#: templates/main/index.html:67
 msgid "Start watching content with community subtitles"
 msgstr "Zacznij oglądać treści z napisami społeczności"
 
-#: templates/main/index.html:60
+#: templates/main/index.html:68
 msgid "Upload your own subtitles or vote on existing ones"
 msgstr "Prześlij własne napisy lub głosuj na istniejące"
 
@@ -1548,6 +1515,11 @@ msgstr "Brak wyborów"
 #: templates/main/selected_subtitles.html:133
 msgid "You haven't selected any subtitles yet."
 msgstr "Nie wybrałeś jeszcze żadnych napisów."
+
+#: templates/main/upload_subtitle.html:4 templates/main/upload_subtitle.html:11
+#: templates/main/upload_subtitle.html:21
+msgid "Upload Subtitle"
+msgstr "Prześlij napisy"
 
 #: templates/main/upload_subtitle.html:12
 msgid "Advanced Users"
@@ -1752,9 +1724,17 @@ msgstr "Nie głosowałeś jeszcze na żadne napisy."
 msgid "is a Polish subtitle database. No authentication required - just click Connect to activate."
 msgstr "jest polską bazą napisów. Nie jest wymagane uwierzytelnianie - po prostu kliknij przycisk Połącz aby aktywować."
 
+#: templates/providers/opensubtitles_form.html:3
+msgid "OpenSubtitles Username"
+msgstr "Nazwa użytkownika OpenSubtitles"
+
 #: templates/providers/opensubtitles_form.html:5
 msgid "Your OpenSubtitles.com username"
 msgstr "Twoja nazwa użytkownika OpenSubtitles.com"
+
+#: templates/providers/opensubtitles_form.html:12
+msgid "OpenSubtitles Password"
+msgstr "Hasło OpenSubtitles"
 
 #: templates/providers/opensubtitles_form.html:14
 msgid "Your OpenSubtitles.com password"
@@ -1784,7 +1764,7 @@ msgstr "Klucz API SubDL"
 msgid "Your SubDL API key"
 msgstr "Twój klucz API SubSource"
 
-#: templates/providers/subdl_form.html:7
+#: templates/providers/subdl_form.html:7 templates/providers/subsro_form.html:7
 msgid "Get your API key from"
 msgstr "Pobierz klucz API z"
 
@@ -1825,66 +1805,23 @@ msgstr "SubSource zwraca pliki ZIP, które mogą zawierać format ASS. Ta opcja 
 msgid "SubSource offers API access for subtitle downloads. Check their website for current limits."
 msgstr "SubSource oferuje dostęp do API do pobierania napisów. Sprawdź ich stronę, aby poznać aktualne limity."
 
+#: templates/providers/subsro_form.html:3
+msgid "Subs.ro API Key"
+msgstr ""
 
-#: templates/providers/subtitledb_form.html
-msgid "When enabled, ASS subtitles from TheSubtitleDB will be preferred over SRT when available."
-msgstr "Po włączeniu napisy ASS z TheSubtitleDB będą preferowane nad SRT, gdy są dostępne."
+#: templates/providers/subsro_form.html:5
+msgid "Your Subs.ro API key"
+msgstr ""
 
-#: templates/base.html
-msgid "Appearance"
-msgstr "Wygląd"
+#: templates/providers/subsro_form.html:13
+msgid "is a Romanian subtitle database. It primarily offers Romanian subtitles, but also supports English, Italian, French, German, Hungarian, Greek, Portuguese and Spanish."
+msgstr ""
 
-#: templates/base.html
-msgid "Choose appearance"
-msgstr "Wybierz wygląd"
+#: templates/providers/subtitledb_form.html:4
+msgid "is a free subtitle database. No authentication required — just click Connect to activate."
+msgstr ""
 
-#: templates/base.html
-msgid "Light"
-msgstr "Jasny"
+#: templates/providers/subtitledb_form.html:7
+msgid "Rate limit: 150 downloads/hour. Subtitles are fetched directly by your player."
+msgstr ""
 
-#: templates/base.html
-msgid "Dark"
-msgstr "Ciemny"
-
-#: templates/base.html
-msgid "System"
-msgstr "Systemowy"
-
-#: templates/base.html
-msgid "Language"
-msgstr "Język"
-
-#: templates/main/account_settings.html
-msgid "Return all results"
-msgstr "Zwróć wszystkie wyniki"
-
-#: templates/main/account_settings.html
-msgid "When enabled, all found subtitles will be returned instead of just the best match. Your auto/manual selection stays as #1, additional results appear as separate entries."
-msgstr "Po włączeniu wszystkie znalezione napisy będą zwracane zamiast tylko najlepszego dopasowania. Twój automatyczny/ręczny wybór pozostaje jako #1, dodatkowe wyniki pojawiają się jako osobne wpisy."
-
-msgid "%(name)s is not connected"
-msgstr "%(name)s nie jest połączony"
-
-msgid "%(name)s paused"
-msgstr "Wstrzymano %(name)s"
-
-msgid "%(name)s resumed"
-msgstr "Wznowiono %(name)s"
-
-msgid "Error updating %(name)s: %(error)s"
-msgstr "Błąd aktualizacji %(name)s: %(error)s"
-
-msgid "Paused"
-msgstr "Wstrzymany"
-
-msgid "Search this provider again"
-msgstr "Znów przeszukuj tego dostawcę"
-
-msgid "Resume"
-msgstr "Wznów"
-
-msgid "Stop searching this provider, keeping the connection"
-msgstr "Przestań przeszukiwać tego dostawcę, zachowując połączenie"
-
-msgid "Pause"
-msgstr "Wstrzymaj"
