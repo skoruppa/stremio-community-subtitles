@@ -35,6 +35,7 @@ LANGUAGES = [
     ('ukr', 'Українська'),
     ('srp', 'Српски'),
     ('hrv', 'Hrvatski'),
+    ('bos', 'Bosanski'),
     ('slv', 'Slovenščina'),
     ('est', 'Eesti'),
     ('lav', 'Latviešu'),
@@ -49,6 +50,7 @@ LANGUAGES = [
     ('epo', 'Esperanto'),
     ('mkd', 'Македонски'),
     ('tel', 'తెలుగు'), 
+    ('mal', 'മലയാളം'),
     ('sqi', 'Shqip'),
     ('sin', 'සිංහල'),  # Sinhala (Sri Lanka)
     ('mon', 'Монгол')  # Mongolian
@@ -69,6 +71,7 @@ LANGUAGE_FLAGS = {
     'est': '🇪🇪', 'lav': '🇱🇻', 'lit': '🇱🇹', 'fas': '🇮🇷', 'pus': '🇦🇫',
     'urd': '🇵🇰', 'ben': '🇧🇩', 'mya': '🇲🇲', 'cat': '🇪🇸', 'eus': '🇪🇸',
     'mkd': '🇲🇰', 'tel': '🇮🇳', 'sqi': '🇦🇱', 'sin': '🇱🇰', 'mon': '🇲🇳',
+    'bos': '🇧🇦', 'mal': '🇮🇳',
 }
 
 

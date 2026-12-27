@@ -1,3 +1,5 @@
+import asyncio
+import aiohttp
 from typing import List, Optional
 from quart import current_app
 from ..base import BaseSubtitleProvider, SubtitleResult, ProviderAuthError, ProviderDownloadError
@@ -9,28 +11,56 @@ LANGUAGE_MAP = {
     'eng': 'english',
     'pol': 'polish',
     'spa': 'spanish',
-    'fre': 'french',
-    'ger': 'german',
+    'fra': 'french',
+    'deu': 'german',
     'ita': 'italian',
     'por': 'portuguese',
+    'pob': 'brazilian_portuguese',
     'rus': 'russian',
-    'ara': 'arabic',
-    'chi': 'chinese',
     'jpn': 'japanese',
+    'zho': 'chinese',
     'kor': 'korean',
+    'ara': 'arabic',
+    'hin': 'hindi',
     'tur': 'turkish',
-    'dut': 'dutch',
+    'nld': 'dutch',
     'swe': 'swedish',
     'nor': 'norwegian',
     'dan': 'danish',
     'fin': 'finnish',
-    'cze': 'czech',
+    'ces': 'czech',
+    'slk': 'slovak',
     'hun': 'hungarian',
-    'rum': 'romanian',
-    'gre': 'greek',
+    'ron': 'romanian',
+    'bul': 'bulgarian',
+    'ell': 'greek',
     'heb': 'hebrew',
     'tha': 'thai',
     'vie': 'vietnamese',
+    'ind': 'indonesian',
+    'msa': 'malay',
+    'ukr': 'ukrainian',
+    'srp': 'serbian',
+    'hrv': 'croatian',
+    'bos': 'bosnian',
+    'slv': 'slovenian',
+    'est': 'estonian',
+    'lav': 'latvian',
+    'lit': 'lithuanian',
+    'fas': 'farsi_persian',
+    'pus': 'pashto',
+    'urd': 'urdu',
+    'ben': 'bengali',
+    'mya': 'burmese',
+    'cat': 'catalan',
+    'eus': 'basque',
+    'epo': 'espranto',
+    'mkd': 'macedonian',
+    'tel': 'telugu',
+    'mal': 'malayalam',
+    'sqi': 'albanian',
+    'sin': 'sinhala',
+    'mon': 'mongolian',
 }
 
 
@@ -60,15 +90,18 @@ class SubSourceProvider(BaseSubtitleProvider):
             test_id = random.choice(test_ids)
             
             client = SubSourceClient(api_key)
-            client.search_movie(test_id)
-            
-            return {
-                'api_key': api_key,
-                'active': True
-            }
-        except Exception as e:
-            current_app.logger.error(f"SubSource auth failed: {e}")
-            raise ProviderAuthError(f"Invalid API key: {str(e)}")
+            await client.search_movie(test_id)
+        except aiohttp.ClientResponseError as e:
+            if e.status in (401, 403):
+                raise ProviderAuthError("Invalid API key")
+            current_app.logger.warning(f"SubSource API key check skipped, API returned {e.status}")
+        except (aiohttp.ClientError, asyncio.TimeoutError) as e:
+            current_app.logger.warning(f"SubSource API key check skipped: {type(e).__name__}")
+        
+        return {
+            'api_key': api_key,
+            'active': True
+        }
     
     async def logout(self, user) -> None:
         """Logout from SubSource"""
@@ -76,7 +109,7 @@ class SubSourceProvider(BaseSubtitleProvider):
         if creds:
             creds['active'] = False
             creds['api_key'] = None
-            self.save_credentials(user, creds)
+            await self.save_credentials(user, creds)
     
     async def is_authenticated(self, user) -> bool:
         """Check if user is authenticated"""
@@ -102,13 +135,13 @@ class SubSourceProvider(BaseSubtitleProvider):
                 return []
             
             movie_id = movie['movieId']
-            results = []
             
             # Get subtitles for each language with pagination
-            for lang_code in (languages or ['eng']):
+            async def search_language(lang_code):
+                results = []
                 subsource_lang = LANGUAGE_MAP.get(lang_code)
                 if not subsource_lang:
-                    continue
+                    return results
                 
                 page = 1
                 max_pages = 3  # Limit to first 3 pages
@@ -129,7 +162,10 @@ class SubSourceProvider(BaseSubtitleProvider):
                             text_to_check = f"{release_info} {commentary}".lower()
                             
                             # Check for exact episode match with word boundaries
+                            season_pattern = f'0*{season}' if season else r'\d{1,2}'
                             episode_patterns = [
+                                rf'(?<![a-z0-9])s{season_pattern}[ ._-]?e0*{episode}(?!\d)',  # S01E05
+                                rf'(?<![a-z0-9]){season_pattern}x0*{episode}(?!\d)',  # 1x05
                                 rf'\bep{episode:03d}\b',  # Ep101
                                 rf'\bep{episode:02d}\b',  # Ep01
                                 rf'\bep{episode}\b',  # Ep1
@@ -144,7 +180,7 @@ class SubSourceProvider(BaseSubtitleProvider):
                             if not exact_match:
                                 # Check if it's in a range (e.g., "Ep1-100", "101-148")
                                 range_patterns = [
-                                    r'ep?(\d+)-(\d+)',  # Ep1-100, 1-100
+                                    r'ep?(\d+)\s*-\s*e?p?(\d+)',  # Ep1-100, E01-E10
                                     r'(\d+)\s*-\s*(\d+)',  # "101 - 148"
                                 ]
                                 in_range = False
@@ -199,8 +235,11 @@ class SubSourceProvider(BaseSubtitleProvider):
                         break
                     
                     page += 1
+                
+                return results
             
-            return results
+            by_language = await asyncio.gather(*[search_language(code) for code in (languages or ['eng'])])
+            return [result for results in by_language for result in results]
             
         except Exception as e:
             error_msg = str(e) or type(e).__name__

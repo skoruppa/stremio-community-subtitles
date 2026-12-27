@@ -147,7 +147,7 @@ class SubDLProvider(BaseSubtitleProvider):
         """Convert ISO 639-3 to SubDL format"""
         subdl_map = {
             'ara': 'ar', 'pob': 'br_pt', 'dan': 'da', 'nld': 'nl', 'eng': 'en',
-            'fas': 'fa', 'fin': 'fi', 'fre': 'fr', 'ind': 'id', 'ita': 'it',
+            'fas': 'fa', 'fin': 'fi', 'fra': 'fr', 'ind': 'id', 'ita': 'it',
             'nor': 'no', 'ron': 'ro', 'spa': 'es', 'swe': 'sv', 'vie': 'vi',
             'sqi': 'sq', 'ben': 'bn', 'bul': 'bg', 'mya': 'my', 'cat': 'ca',
             'zho': 'zh', 'hrv': 'hr', 'ces': 'cs', 'epo': 'eo', 'est': 'et',
@@ -155,7 +155,8 @@ class SubDLProvider(BaseSubtitleProvider):
             'isl': 'is', 'jpn': 'ja', 'kor': 'ko', 'lav': 'lv', 'lit': 'lt',
             'mkd': 'mk', 'msa': 'ms', 'pol': 'pl', 'por': 'pt', 'rus': 'ru',
             'srp': 'sr', 'slk': 'sk', 'slv': 'sl', 'tha': 'th', 'tur': 'tr',
-            'ukr': 'uk', 'urd': 'ur'
+            'ukr': 'uk', 'urd': 'ur', 'bos': 'bs', 'mal': 'ml',
+            'pus': 'ps', 'eus': 'eu', 'tel': 'te', 'sin': 'si', 'mon': 'mn'
         }
         return [subdl_map.get(lang, lang[:2] if len(lang) >= 2 else lang) for lang in languages]
     
@@ -163,7 +164,7 @@ class SubDLProvider(BaseSubtitleProvider):
         """Convert SubDL format to ISO 639-3"""
         reverse_map = {
             'ar': 'ara', 'br_pt': 'pob', 'da': 'dan', 'nl': 'nld', 'en': 'eng',
-            'fa': 'fas', 'fi': 'fin', 'fr': 'fre', 'id': 'ind', 'it': 'ita',
+            'fa': 'fas', 'fi': 'fin', 'fr': 'fra', 'id': 'ind', 'it': 'ita',
             'no': 'nor', 'ro': 'ron', 'es': 'spa', 'sv': 'swe', 'vi': 'vie',
             'sq': 'sqi', 'bn': 'ben', 'bg': 'bul', 'my': 'mya', 'ca': 'cat',
             'zh': 'zho', 'hr': 'hrv', 'cs': 'ces', 'eo': 'epo', 'et': 'est',
@@ -171,7 +172,8 @@ class SubDLProvider(BaseSubtitleProvider):
             'is': 'isl', 'ja': 'jpn', 'ko': 'kor', 'lv': 'lav', 'lt': 'lit',
             'mk': 'mkd', 'ms': 'msa', 'pl': 'pol', 'pt': 'por', 'ru': 'rus',
             'sr': 'srp', 'sk': 'slk', 'sl': 'slv', 'th': 'tha', 'tr': 'tur',
-            'uk': 'ukr', 'ur': 'urd'
+            'uk': 'ukr', 'ur': 'urd', 'bs': 'bos', 'ml': 'mal',
+            'ps': 'pus', 'eu': 'eus', 'te': 'tel', 'si': 'sin', 'mn': 'mon'
         }
         return reverse_map.get(lang_code.lower(), lang_code)
     
