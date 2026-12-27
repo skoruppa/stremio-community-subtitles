@@ -10,7 +10,13 @@ _SEPARATORS = re.compile(r'[._]+')
 _RESOLUTION = re.compile(r'(?<![a-z0-9])(?:\d{3,4}[pi]|\d{3,4}x\d{3,4}|[248]k)(?![a-z0-9])')
 _SEASON_EPISODE = re.compile(r'(?<![a-z0-9])s(\d{1,2})\s*e(\d{1,4})(?:\s*(?:-|~|e)\s*e?(\d{1,4}))?(?![0-9])')
 _CROSS_EPISODE = re.compile(r'(?<![a-z0-9])(\d{1,2})x(\d{2,3})(?![a-z0-9])')
-_SEASON_WORD = re.compile(r'(?<![a-z])(?:season|saison|sezon|series|part|cour|vol(?:ume)?)\s*\d+')
+_NEXT_SEASON = r'\s*\d{1,2}(?!\d|\s*(?:de\s+)?ep)'
+_SEASON_RANGE = rf'\d{{1,2}}(?!\d)(?:\s*[-~]{_NEXT_SEASON})?'
+_SEASON_LIST = rf'\d{{1,2}}(?!\d)(?:\s*(?:[-~,&+]|si|și|and){_NEXT_SEASON})*'
+_NAMED_SEASONS = re.compile(rf'(?<![a-z])(?:(?:sezoanele|seasons)\s*({_SEASON_LIST})|(?:sezonul|sezon|season)\s*({_SEASON_RANGE}))')
+_SHORT_SEASONS = re.compile(r'(?<![a-z0-9])s(\d{1,2})(?!\d)(?:\s*[-~]\s*s(\d{1,2})(?!\d))?')
+_FULL_SEASON = re.compile(rf'(?<![a-z])(?:sezoanele|sezonul|sezon)\s*{_SEASON_LIST}\s*complete?(?![a-z])')
+_SEASON_WORD = re.compile(rf'(?<![a-z])(?:sezoanele\s*{_SEASON_LIST}|(?:season|saison|sezonul|sezon|series|part|cour|vol(?:ume)?)\s*\d+)')
 _EPISODE_MARKER = re.compile(r'(?<![a-z])(?:(?:episode|episodio|odcinek|odc|folge|ep)\s*|e|#)(\d{1,4})(?![0-9])')
 _RANGE = re.compile(r'(?<![a-z0-9])(\d{1,4})\s*[-~]\s*(\d{1,4})(?![a-z0-9])')
 _NUMBER = re.compile(r'(?<![a-z0-9])(\d{1,4})(?![a-z0-9])')
@@ -37,6 +43,20 @@ def _season_episodes(name):
     for season, episode in _CROSS_EPISODE.findall(name):
         episodes.append((int(season), int(episode), int(episode)))
     return episodes
+
+
+def release_seasons(name):
+    if not name:
+        return set()
+    name = _normalize(name)
+    seasons = {season for season, _, _ in _season_episodes(name)}
+    for first, last in _SHORT_SEASONS.findall(name):
+        seasons.update(range(int(first), int(last or first) + 1))
+    for season_list, season_range in _NAMED_SEASONS.findall(name):
+        for part in re.split(r'[,&+]|si|și|and', season_list or season_range):
+            first, *rest = [int(n) for n in re.findall(r'\d+', part)]
+            seasons.update(range(first, (rest[-1] if rest else first) + 1))
+    return seasons
 
 
 def _bare_episode_numbers(name):
@@ -81,7 +101,7 @@ def _segment_matches(segment, season, episode, ignored_numbers, alternate_episod
     ]
     if comparable:
         return any(first <= episode <= last for first, last in comparable)
-    if labelled or season not in (None, 1):
+    if labelled or season not in (None, 1) or _FULL_SEASON.search(name):
         return True
 
     numbers, ranges = _bare_episode_numbers(name)

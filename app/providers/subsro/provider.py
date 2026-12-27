@@ -11,6 +11,7 @@ from ..base import (
     ProviderAuthError, ProviderSearchError, ProviderDownloadError,
 )
 from . import client
+from ...lib.release_episode import release_seasons
 
 
 # Subs.ro language codes → ISO 639-3
@@ -174,6 +175,10 @@ class SubsRoProvider(BaseSubtitleProvider):
                 codes.append(code)
         return codes if codes else []
 
+    def _matches_season(self, item: dict, season: int) -> bool:
+        seasons = release_seasons(item.get("title")) or release_seasons(item.get("description"))
+        return not seasons or season in seasons
+
     def _parse_results(
         self, items: list, season: Optional[int] = None, episode: Optional[int] = None
     ) -> List[SubtitleResult]:
@@ -181,6 +186,8 @@ class SubsRoProvider(BaseSubtitleProvider):
         for item in items:
             sid = item.get("id")
             if not sid:
+                continue
+            if season and not self._matches_season(item, season):
                 continue
 
             lang_raw = item.get("language", "ro")
