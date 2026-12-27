@@ -35,9 +35,9 @@
 
                                     <div class="me-3">
                                         <div class="poster-wrapper"
-                                             data-poster="{% if activity.id in metadata_map and metadata_map[activity.id].poster_url %}{{ metadata_map[activity.id].poster_url }}{% endif %}"
+                                             data-poster="{% if activity.id in metadata_map and metadata_map[activity.id].poster_url %}{{ metadata_map[activity.id].poster_url|poster('w154') }}{% endif %}"
                                              style="height: 80px; width: 57px;">
-                                            <img class="poster-image img-thumbnail"
+                                            <img class="poster-image img-thumbnail" loading="lazy" decoding="async"
                                                  style="height: 80px; width: auto; max-width: fit-content;">
                                             <div class="poster-fallback">
                                                 <i class="fa fa-film"></i>

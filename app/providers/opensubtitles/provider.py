@@ -6,6 +6,8 @@ from iso639 import Lang
 from ..base import BaseSubtitleProvider, SubtitleResult, ProviderAuthError, ProviderSearchError, ProviderDownloadError
 from . import client as opensubtitles_client
 
+_DOWNLOAD_LINK_TTL = 900
+
 
 class OpenSubtitlesProvider(BaseSubtitleProvider):
     """OpenSubtitles.com subtitle provider"""
@@ -288,6 +290,18 @@ class OpenSubtitlesProvider(BaseSubtitleProvider):
         if not await self.is_authenticated(user):
             raise ProviderDownloadError("Not authenticated", self.name)
         
+        from ...extensions import cache
+        cache_key = f"oslink:{user.id}:{subtitle_id}"
+        link = await cache.get(cache_key)
+        if link:
+            return link
+        
+        link = await self._request_download_link(user, subtitle_id)
+        if link:
+            await cache.set(cache_key, link, timeout=_DOWNLOAD_LINK_TTL)
+        return link
+    
+    async def _request_download_link(self, user, subtitle_id: str) -> str:
         # Ensure token is fresh before making API call (may do network refresh)
         if not await self.ensure_fresh_token(user):
             raise ProviderDownloadError("Token expired and refresh failed", self.name)

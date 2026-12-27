@@ -166,10 +166,22 @@ def create_app():
             return redirect(referrer)
         return redirect(url_for('main.index'))
 
+    @app.after_request
+    async def cache_versioned_static(response):
+        if request.path.startswith('/static/') and response.status_code in (200, 304):
+            if 'v' in request.args or request.path.startswith('/static/vendor/'):
+                response.headers['Cache-Control'] = 'public, max-age=31536000, immutable'
+        return response
+
+    from .lib.http import close_http_session
+    app.after_serving(close_http_session)
+
     os.makedirs(app.config['UPLOAD_FOLDER'], exist_ok=True)
 
     # Register custom Jinja filters
     from .routes.utils import sanitize_filename
+    from .lib.metadata import resize_poster
+    app.jinja_env.filters['poster'] = resize_poster
     app.jinja_env.filters['sanitize_filename'] = lambda s: sanitize_filename(s) or ''
     
     import base64

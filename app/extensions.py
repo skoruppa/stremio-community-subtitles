@@ -109,6 +109,7 @@ class AsyncCache:
     def __init__(self):
         self._local = {}          # key -> (value, expires_at)
         self._redis = None        # set by init_redis()
+        self._redis_raw = None
         self._redis_available = False
         self._set_counter = 0
 
@@ -119,19 +120,23 @@ class AsyncCache:
         """Connect to Redis. Safe to call multiple times."""
         try:
             import redis as _redis
-            self._redis = _redis.Redis.from_url(
-                redis_url,
-                decode_responses=True,
-                socket_connect_timeout=2,
-                socket_timeout=1,
-                retry_on_timeout=True,
-            )
-            self._redis.ping()
+            import redis.asyncio as _async_redis
+            options = {
+                'decode_responses': True,
+                'socket_connect_timeout': 2,
+                'socket_timeout': 1,
+                'retry_on_timeout': True,
+            }
+            with _redis.Redis.from_url(redis_url, **options) as probe:
+                probe.ping()
+            self._redis = _async_redis.Redis.from_url(redis_url, **options)
+            self._redis_raw = _async_redis.Redis.from_url(redis_url, **{**options, 'decode_responses': False})
             self._redis_available = True
             logger.info("Redis cache connected: %s", redis_url)
         except Exception as exc:
             logger.warning("Redis unavailable (%s) — falling back to local cache", exc)
             self._redis = None
+            self._redis_raw = None
             self._redis_available = False
 
     # ------------------------------------------------------------------
@@ -150,7 +155,7 @@ class AsyncCache:
         # L2 check
         if self._redis_available:
             try:
-                raw = self._redis.get(key)
+                raw = await self._redis.get(key)
                 if raw is not None:
                     value = _loads(raw)
                     # Populate L1
@@ -183,9 +188,9 @@ class AsyncCache:
             try:
                 raw = _dumps(value)
                 if timeout:
-                    self._redis.setex(key, int(timeout), raw)
+                    await self._redis.setex(key, int(timeout), raw)
                 else:
-                    self._redis.set(key, raw)
+                    await self._redis.set(key, raw)
             except Exception:
                 pass
 
@@ -193,9 +198,25 @@ class AsyncCache:
         self._local.pop(key, None)
         if self._redis_available:
             try:
-                self._redis.delete(key)
+                await self._redis.delete(key)
             except Exception:
                 pass
+
+    async def get_bytes(self, key: str):
+        if not self._redis_available:
+            return None
+        try:
+            return await self._redis_raw.get(key)
+        except Exception:
+            return None
+
+    async def set_bytes(self, key: str, value: bytes, timeout: int):
+        if not self._redis_available:
+            return
+        try:
+            await self._redis_raw.setex(key, int(timeout), value)
+        except Exception:
+            pass
 
     def _evict_expired(self):
         """Remove all expired entries from L1."""
@@ -215,11 +236,11 @@ class AsyncCache:
         for k in sorted_keys[:count]:
             del self._local[k]
 
-    def clear(self):
+    async def clear(self):
         self._local.clear()
         if self._redis_available:
             try:
-                self._redis.flushdb()
+                await self._redis.flushdb()
             except Exception:
                 pass
 

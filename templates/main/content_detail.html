@@ -10,7 +10,7 @@
     <div class="col-md-4">
         <div class="card shadow-sm mb-4">
             <div class="poster-wrapper poster-wrapper-card"
-                 data-poster="{{ metadata.poster_url or '' }}">
+                 data-poster="{{ (metadata.poster_url or '')|poster('w500') }}">
                 <img class="poster-image card-img-top poster-img">
                 <div class="poster-fallback poster-fallback-card">
                     <i class="fa fa-film"></i>

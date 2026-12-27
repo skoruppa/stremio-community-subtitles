@@ -3,6 +3,7 @@
 Free, no-auth subtitle provider. Rate limit: 150 downloads/hour per IP.
 Download URLs are returned as redirects — Stremio/Nuvio fetches directly.
 """
+import asyncio
 from typing import List, Dict, Optional, Any
 from quart import current_app
 from iso639 import Lang
@@ -76,12 +77,11 @@ class SubtitleDBProvider(BaseSubtitleProvider):
         if not imdb_id:
             return []
 
-        results = []
-
-        for lang_code in (languages or ['eng']):
+        async def search_language(lang_code):
+            results = []
             sdb_lang = self._to_provider_language(lang_code)
             if not sdb_lang:
-                continue
+                return results
 
             try:
                 # Try IMDb first
@@ -106,7 +106,7 @@ class SubtitleDBProvider(BaseSubtitleProvider):
                         )
 
                 if not data:
-                    continue
+                    return results
 
                 items = []
                 subtitles_block = data.get('subtitles')
@@ -138,12 +138,15 @@ class SubtitleDBProvider(BaseSubtitleProvider):
             except client.SubtitleDBError as e:
                 if e.status_code == 429:
                     current_app.logger.debug(f"SubtitleDB rate limited for {imdb_id}")
-                    break
+                    return results
                 current_app.logger.debug(f"SubtitleDB search error for {imdb_id}: {e}")
             except Exception as e:
                 current_app.logger.debug(f"SubtitleDB search failed: {e}")
 
-        return results
+            return results
+
+        by_language = await asyncio.gather(*[search_language(code) for code in (languages or ['eng'])])
+        return [result for results in by_language for result in results]
 
     async def get_download_url(self, user, subtitle_id: str) -> Optional[str]:
         """Return download URL — Stremio/Nuvio follows the redirect itself."""

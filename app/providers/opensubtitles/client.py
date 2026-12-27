@@ -4,6 +4,7 @@ import time
 from quart import current_app
 import functools # Import functools for lru_cache
 import datetime # Import datetime for cache expiration
+from ...lib.http import http_session
 from ...version import USER_AGENT
 
 # Global base URL for non-authenticated or initial calls like login
@@ -144,7 +145,7 @@ async def login(username, password, user=None):
     }
 
     async def make_request():
-        async with aiohttp.ClientSession() as session:
+        async with http_session() as session:
             async with session.post(f"{GLOBAL_OS_BASE_URL}/login", headers=headers, json=payload, timeout=aiohttp.ClientTimeout(total=15)) as response:
                 response.raise_for_status()
                 return await response.json()
@@ -208,7 +209,7 @@ async def logout(token, user):
     }
 
     async def make_request():
-        async with aiohttp.ClientSession() as session:
+        async with http_session() as session:
             async with session.delete(f"https://{user.opensubtitles_base_url}/api/v1/logout", headers=headers, timeout=aiohttp.ClientTimeout(total=15)) as response:
                 response.raise_for_status()
                 try:
@@ -281,7 +282,7 @@ async def search_subtitles(imdb_id=None, query=None, languages=None, moviehash=N
         raise OpenSubtitlesError("No search criteria provided for subtitle search.")
 
     async def make_request():
-        async with aiohttp.ClientSession() as session:
+        async with http_session() as session:
             async with session.get(f"https://{user.opensubtitles_base_url}/api/v1/subtitles", headers=headers, params=params, timeout=aiohttp.ClientTimeout(total=15)) as response:
                 response.raise_for_status()
                 return await response.json()
@@ -339,7 +340,7 @@ async def request_download_link(file_id, user=None):
     }
 
     async def make_request():
-        async with aiohttp.ClientSession() as session:
+        async with http_session() as session:
             async with session.post(f"https://{user.opensubtitles_base_url}/api/v1/download", headers=headers, json=payload, timeout=aiohttp.ClientTimeout(total=15)) as response:
                 response.raise_for_status()
                 return await response.json()
@@ -391,7 +392,7 @@ async def get_user_info(user):
     }
     
     try:
-        async with aiohttp.ClientSession() as session:
+        async with http_session() as session:
             async with session.get(
                 f"https://{user.opensubtitles_base_url}/api/v1/infos/user",
                 headers=headers,

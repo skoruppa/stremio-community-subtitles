@@ -6,6 +6,7 @@ Download endpoint returns a binary archive (ZIP/RAR).
 """
 import aiohttp
 from quart import current_app
+from ...lib.http import http_session
 from ...version import USER_AGENT
 
 BASE_URL = "https://api.subs.ro/v1.0"
@@ -36,7 +37,7 @@ async def search_by_imdb(api_key: str, imdb_id: str, language: str = None) -> li
         params["language"] = language
 
     try:
-        async with aiohttp.ClientSession() as session:
+        async with http_session() as session:
             async with session.get(
                 url, headers=_headers(api_key), params=params,
                 timeout=aiohttp.ClientTimeout(total=8),
@@ -64,7 +65,7 @@ async def search_by_title(api_key: str, title: str, language: str = None) -> lis
         params["language"] = language
 
     try:
-        async with aiohttp.ClientSession() as session:
+        async with http_session() as session:
             async with session.get(
                 url, headers=_headers(api_key), params=params,
                 timeout=aiohttp.ClientTimeout(total=8),
@@ -90,7 +91,7 @@ async def download_subtitle(api_key: str, subtitle_id: int) -> bytes:
     url = f"{BASE_URL}/subtitle/{subtitle_id}/download"
 
     try:
-        async with aiohttp.ClientSession() as session:
+        async with http_session() as session:
             async with session.get(
                 url, headers=_headers(api_key),
                 timeout=aiohttp.ClientTimeout(total=10),

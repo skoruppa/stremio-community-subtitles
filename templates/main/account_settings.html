@@ -3,6 +3,10 @@
 
 {% block title %}{{ _('Account Settings') }} - {{ super() }}{% endblock %}
 
+{% block extra_css %}
+<link rel="stylesheet" href="{{ url_for('static', filename='vendor/bootstrap-select-1.14.0-beta2/bootstrap-select.min.css') }}">
+{% endblock %}
+
 {% block content %}
 <div class="row mb-4">
     <div class="col">
@@ -242,6 +246,8 @@
 
 {% block scripts %}
 {{ super() }}
+<script src="{{ url_for('static', filename='vendor/jquery-3.6.0/jquery.min.js') }}"></script>
+<script src="{{ url_for('static', filename='vendor/bootstrap-select-1.14.0-beta2/bootstrap-select.min.js') }}"></script>
 <script src="{{ url_for('static', filename='js/utils.js') }}?v={{ js_versions['utils.js'] }}"></script>
 <script src="{{ url_for('static', filename='js/account_settings.js') }}?v={{ js_versions['account_settings.js'] }}"></script>
 <script>

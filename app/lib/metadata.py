@@ -2,6 +2,7 @@ import themoviedb
 from .kitsu import Client as KitsuClient
 from .kitsu.models import Title as KitsuTitle
 import asyncio
+import re
 from quart import current_app
 from pyMALv2.auth import Authorization
 from pyMALv2.services.anime_service.anime_service import AnimeService
@@ -263,7 +264,8 @@ async def _get_mal_metadata(content_id):
         auth.client_id = mal_client_id
         anime_service = AnimeService(auth)
         
-        anime = anime_service.get(
+        anime = await asyncio.to_thread(
+            anime_service.get,
             mal_anime_id,
             fields='id,title,main_picture,alternative_titles,start_date,end_date,synopsis,mean,num_episodes,start_season'
         )
@@ -300,11 +302,11 @@ async def _get_mal_metadata(content_id):
         return None
 
 
-@cache.memoize(timeout=86400)
+@cache.memoize(timeout=259200)
 async def get_metadata(content_id, content_type=None):
     """
     Public dispatcher function to fetch metadata from various sources.
-    Results are cached for 6 hours to avoid hammering external APIs.
+    Results are cached for 3 days to avoid hammering external APIs.
     """
     if not content_id:
         return None
@@ -335,3 +337,20 @@ async def get_metadata(content_id, content_type=None):
         await cache.set(cache_key, result, timeout=21600)
 
     return result
+
+
+async def get_metadata_batch(content_types):
+    results = await asyncio.gather(
+        *[get_metadata(content_id, content_type) for content_id, content_type in content_types.items()],
+        return_exceptions=True
+    )
+    return {
+        content_id: meta for content_id, meta in zip(content_types, results)
+        if meta and not isinstance(meta, BaseException)
+    }
+
+
+def resize_poster(url, size):
+    if not url:
+        return ''
+    return re.sub(r'(image\.tmdb\.org/t/p/)\w+/', rf'\g<1>{size}/', url)

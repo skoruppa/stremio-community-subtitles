@@ -1,4 +1,6 @@
 """Napisy24 provider implementation"""
+import asyncio
+import re
 from typing import List, Dict, Optional, Any
 
 from ..base import BaseSubtitleProvider, SubtitleResult, ProviderAuthError, ProviderSearchError, ProviderDownloadError
@@ -74,84 +76,66 @@ class Napisy24Provider(BaseSubtitleProvider):
         
         # Fallback to IMDb and title search
         if imdb_id or query:
-            seen_ids = set()
-            
-            # Try IMDb search
-            if imdb_id:
+            async def imdb_search():
+                if not imdb_id:
+                    return []
                 try:
-                    imdb_results = await client.search_by_imdb(
+                    return await client.search_by_imdb(
                         imdb_id=imdb_id,
                         season=season,
                         episode=episode,
                         filename=kwargs.get('video_filename')
                     )
-                    for item in imdb_results:
-                        if item['id'] not in seen_ids:
-                            seen_ids.add(item['id'])
-                            results.append(SubtitleResult(
-                                provider_name=self.name,
-                                subtitle_id=item['id'],
-                                language='pol',
-                                release_name=item['release'],
-                                uploader=item.get('author'),
-                                fps=item.get('fps'),
-                                rating=item.get('rating'),
-                                forced=False
-                            ))
                 except client.Napisy24Error:
-                    pass
+                    return []
             
-            # Try title search
-            search_title = query
-            year = None
-            if not search_title and imdb_id:
-                # Try to get title from metadata
+            async def title_search():
+                search_title = query
+                year = None
                 try:
-                    from ...lib.metadata import get_metadata
-                    # Reconstruct content_id
-                    content_id = imdb_id
-                    if season and episode:
-                        content_id = f"{imdb_id}:{season}:{episode}"
-                    elif episode:
-                        content_id = f"{imdb_id}:{episode}"
-                    
-                    metadata = await get_metadata(content_id, content_type)
-                    if metadata:
-                        if metadata.get('title'):
-                            search_title = metadata['title']
-                        if metadata.get('year'):
-                            year = int(metadata['year'])
-                except:
-                    pass
-            
-            if search_title:
-                try:
-                    import re
+                    if not search_title and imdb_id:
+                        # Try to get title from metadata
+                        from ...lib.metadata import get_metadata
+                        # Reconstruct content_id
+                        content_id = imdb_id
+                        if season and episode:
+                            content_id = f"{imdb_id}:{season}:{episode}"
+                        elif episode:
+                            content_id = f"{imdb_id}:{episode}"
+                        metadata = await get_metadata(content_id, content_type)
+                        if metadata:
+                            search_title = metadata.get('title')
+                            if metadata.get('year'):
+                                year = int(metadata['year'])
+                    if not search_title:
+                        return []
                     # Remove S01E01 pattern and everything after it
                     search_title = re.split(r'\s+S\d+E\d+', search_title, flags=re.IGNORECASE)[0].strip()
-                    
-                    title_results = await client.search_by_title(
+                    return await client.search_by_title(
                         title=search_title,
                         season=season,
                         episode=episode,
                         filename=kwargs.get('video_filename'),
                         year=year
                     )
-                    for item in title_results:
-                        if item['id'] not in seen_ids:
-                            seen_ids.add(item['id'])
-                            results.append(SubtitleResult(
-                                provider_name=self.name,
-                                subtitle_id=item['id'],
-                                language='pol',
-                                release_name=item['release'],
-                                uploader=item.get('author'),
-                                fps=item.get('fps'),
-                                rating=item.get('rating'),
-                                forced=False
-                            ))
-                except:
-                    pass
+                except Exception:
+                    return []
+            
+            seen_ids = set()
+            for items in await asyncio.gather(imdb_search(), title_search()):
+                for item in items:
+                    if item['id'] not in seen_ids:
+                        seen_ids.add(item['id'])
+                        results.append(SubtitleResult(
+                            provider_name=self.name,
+                            subtitle_id=item['id'],
+                            language='pol',
+                            release_name=item['release'],
+                            uploader=item.get('author'),
+                            fps=item.get('fps'),
+                            rating=item.get('rating'),
+                            forced=False
+                        ))
         
         return results
     

@@ -6,6 +6,7 @@ Docs: https://thesubtitledb.org
 """
 import aiohttp
 from quart import current_app
+from ...lib.http import http_session
 from ...version import USER_AGENT
 
 BASE_URL = "https://api.thesubtitledb.org/v1"
@@ -77,7 +78,7 @@ async def _request(path, language=None, limit=20, offset=0, fmt=None):
     headers = {'User-Agent': USER_AGENT}
 
     try:
-        async with aiohttp.ClientSession() as session:
+        async with http_session() as session:
             async with session.get(
                 url, params=params, headers=headers,
                 timeout=aiohttp.ClientTimeout(total=8)

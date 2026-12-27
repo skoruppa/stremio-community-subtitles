@@ -6,11 +6,11 @@ from sqlalchemy.orm import selectinload
 from ..models import Subtitle, SubtitleVote, UserSubtitleSelection
 from ..extensions import async_session_maker
 from ..lib.episode_match import parse_season_episode
+from ..lib.http import http_session
 import os
 import re
 import aiohttp
 import time
-import gc
 import zipfile
 import io
 import rarfile
@@ -246,14 +246,6 @@ def _calculate_single_filename_similarity(video_filename, subtitle_release_name,
     video_parts = extract_release_components(video_filename)
     subtitle_parts = extract_release_components(subtitle_release_name)
     
-def _calculate_single_filename_similarity(video_filename, subtitle_release_name, is_forced=False):
-    """Score a single video filename against a single subtitle release name."""
-    if not video_filename or not subtitle_release_name:
-        return 0.0
-
-    video_parts = extract_release_components(video_filename)
-    subtitle_parts = extract_release_components(subtitle_release_name)
-    
     if not video_parts['title'] or not subtitle_parts['title']:
         return 0.0
     
@@ -448,6 +440,18 @@ async def get_active_subtitle_details(user, content_id, video_hash=None, content
                 current_app.logger.debug(f"[TIMING] get_active_subtitle_details: {elapsed:.3f}s (local by hash)")
                 return result
         
+        if cached_provider_results is None and imdb_id and (video_hash or video_filename):
+            cached_provider_results = await _search_active_providers(user, {
+                'imdb_id': imdb_id,
+                'video_hash': video_hash,
+                'languages': _search_languages(user, lang),
+                'season': season,
+                'episode': episode,
+                'source_episode': source_episode,
+                'content_type': content_type,
+                'video_filename': video_filename
+            })
+        
         # 3. Providers by hash
         if video_hash:
             provider_result = await _search_providers_by_hash(user, imdb_id, video_hash, content_type, lang, season, episode, cached_provider_results, source_episode=source_episode)
@@ -480,6 +484,22 @@ async def get_active_subtitle_details(user, content_id, video_hash=None, content
     elapsed = time.time() - func_start
     current_app.logger.debug(f"[TIMING] get_active_subtitle_details: {elapsed:.3f}s (no match)")
     return result
+
+
+def _search_languages(user, lang):
+    preferred = user.preferred_languages or []
+    return preferred if lang in preferred else [lang]
+
+
+async def _search_active_providers(user, search_params):
+    from ..providers.registry import ProviderRegistry
+    from ..lib.provider_async import search_providers_parallel
+    try:
+        active_providers = await ProviderRegistry.get_active_for_user(user)
+        return await search_providers_parallel(user, active_providers, search_params, timeout=8)
+    except Exception as e:
+        current_app.logger.warning(f"Error searching providers: {e}")
+        return None
 
 
 async def _get_user_selection(user, content_id, video_hash, lang, session=None):
@@ -961,7 +981,7 @@ async def get_vtt_content(subtitle):
         if not cloudinary_url: 
             raise Exception("Cloudinary URL generation failed")
         
-        async with aiohttp.ClientSession() as session:
+        async with http_session() as session:
             async with session.get(cloudinary_url, timeout=aiohttp.ClientTimeout(total=10)) as r:
                 r.raise_for_status()
                 return await r.text()
@@ -1106,8 +1126,6 @@ def extract_subtitle_from_zip(zip_content: bytes, episode: int = None, video_fil
                 return result
         except rarfile.Error as e:
             raise ValueError(f"Invalid RAR file: {e}")
-        finally:
-            gc.collect()
     
     # Handle ZIP
     try:
@@ -1118,8 +1136,6 @@ def extract_subtitle_from_zip(zip_content: bytes, episode: int = None, video_fil
             return result
     except zipfile.BadZipFile:
         raise ValueError(f"Invalid ZIP file. First 20 bytes: {zip_content[:20].hex() if len(zip_content) >= 20 else zip_content.hex()}")
-    finally:
-        gc.collect()
 
 
 async def process_subtitle_content(content: bytes, extension: str, encoding=None):

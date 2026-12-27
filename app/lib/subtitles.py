@@ -1,3 +1,4 @@
+import codecs
 import zipfile
 import os
 import tempfile
@@ -10,9 +11,18 @@ from ..lib.ass_to_vtt import convert_ass_file_to_vtt_string, convert_ass_string_
 
 logger = logging.getLogger(__name__)
 
+_NOT_PLAIN_UTF8 = re.compile(rb'\x00|\x1b|~\{')
+
 
 def detect_encoding(raw_data):
     """Detect the encoding of subtitle data."""
+    if not _NOT_PLAIN_UTF8.search(raw_data):
+        try:
+            raw_data.decode('utf-8')
+            return 'utf-8-sig' if raw_data.startswith(codecs.BOM_UTF8) else 'utf-8'
+        except UnicodeDecodeError:
+            pass
+
     result = chardet.detect(raw_data)
     encoding = result['encoding']
     confidence = result['confidence']

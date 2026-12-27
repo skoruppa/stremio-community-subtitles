@@ -15,7 +15,9 @@ from iso639 import Lang
 
 from ..forms import SubtitleUploadForm
 from ..languages import LANGUAGES
-from ..lib.metadata import get_metadata
+from ..lib.metadata import get_metadata, get_metadata_batch
+from ..lib.http import http_session
+from ..lib.provider_async import get_provider_archive
 from ..pagination import paginate_query
 
 try:
@@ -268,7 +270,7 @@ async def addon_stream(manifest_token: str, content_type: str, content_id: str, 
                         'content_type': content_type,
                         'video_filename': video_filename
                     }
-                    cached_provider_results = await search_providers_parallel(user, active_providers, search_params, timeout=10)
+                    cached_provider_results = await search_providers_parallel(user, active_providers, search_params, timeout=10, soft_timeout=4)
                     current_app.logger.info(f"Pre-searched providers for {len(preferred_langs)} languages: {list(cached_provider_results.keys())}")
             except Exception as e:
                 current_app.logger.error(f"Error in provider pre-search: {e}", exc_info=True)
@@ -688,8 +690,7 @@ async def unified_download(manifest_token: str, download_identifier: str):
         # Standard flow: use the normal selection logic
         active_subtitle_info = await get_active_subtitle_details(user, content_id, video_hash, content_type, video_filename, lang, season, episode)
 
-    # TEMP DEBUG: log what get_active_subtitle_details returned for troubleshooting
-    current_app.logger.warning(f"[DOWNLOAD DEBUG] user={user.id}, content={content_id}, hash={video_hash}, lang={lang}, result_type={active_subtitle_info['type']}, provider={active_subtitle_info.get('provider_name')}")
+    current_app.logger.debug(f"[DOWNLOAD] user={user.id}, content={content_id}, hash={video_hash}, lang={lang}, result_type={active_subtitle_info['type']}, provider={active_subtitle_info.get('provider_name')}")
 
     local_subtitle_to_serve = None
     provider_subtitle_to_serve = None
@@ -734,7 +735,7 @@ async def unified_download(manifest_token: str, download_identifier: str):
                         cloudinary_url = generated_url_info[0] if isinstance(generated_url_info, tuple) else generated_url_info
                         if not cloudinary_url:
                             raise Exception("Cloudinary URL generation failed")
-                        async with aiohttp.ClientSession() as session:
+                        async with http_session() as session:
                             async with session.get(cloudinary_url, timeout=aiohttp.ClientTimeout(total=10)) as r:
                                 r.raise_for_status()
                                 ass_content = await r.text()
@@ -822,7 +823,8 @@ async def unified_download(manifest_token: str, download_identifier: str):
                         if provider_subtitle_url is None:
                             current_app.logger.info(f"{provider_name} requires direct download")
                             try:
-                                zip_content = await provider.download_subtitle(user, subtitle_id)
+                                zip_content = await get_provider_archive(
+                                    provider_name, subtitle_id, lambda: provider.download_subtitle(user, subtitle_id))
                                 from .utils import extract_subtitle_from_zip, process_subtitle_content
                                 
                                 subtitle_content, filename, extension = extract_subtitle_from_zip(zip_content, episode=zip_episode, video_filename=video_filename, alternate_episode=episode, season=season)
@@ -890,55 +892,59 @@ async def unified_download(manifest_token: str, download_identifier: str):
 
         # Regular URL download (provider returns ZIP or needs proxying)
         try:
-            async with aiohttp.ClientSession() as session:
-                async with session.get(provider_subtitle_url, timeout=aiohttp.ClientTimeout(total=5)) as r:
-                    r.raise_for_status()
-                    
-                    # Check if response is ZIP (SubDL returns ZIP files)
-                    content_type = r.headers.get('Content-Type', '')
-                    if 'zip' in content_type.lower() or provider_subtitle_url.endswith('.zip'):
-                        from .utils import extract_subtitle_from_zip, process_subtitle_content
-                        
-                        try:
-                            # Extract subtitle from ZIP
-                            zip_data = await r.read()
-                            current_app.logger.info(f"Downloaded ZIP from {provider_subtitle_url}, size={len(zip_data)}, first_bytes={zip_data[:20].hex() if len(zip_data) >= 20 else zip_data.hex()}")
-                            subtitle_content, filename, extension = extract_subtitle_from_zip(zip_data, episode=zip_episode, video_filename=video_filename, alternate_episode=episode, season=season)
-                            del zip_data  # Free memory
-                            
-                            # Process subtitle (convert to VTT, handle ASS)
-                            processed = await process_subtitle_content(subtitle_content, extension)
-                            del subtitle_content  # Free memory
-                            
-                            # If ASS requested and available, serve original
-                            if is_ass_request and processed['original']:
-                                current_app.logger.info(f"Serving ASS format from provider ZIP")
-                                result = NoCacheResponse(processed['original'], mimetype='text/x-ssa')
-                                return result
-                            elif is_ass_request:
-                                # ASS requested but not available - serve VTT instead
-                                current_app.logger.info(f"ASS requested but not in ZIP, serving VTT")
-                            
-                            vtt_content = processed['vtt']
-                        except ValueError as e:
-                            if "No subtitle file found in" in str(e):
-                                current_app.logger.warning(f"Provider archive contains no subtitle files (url={provider_subtitle_url}): {e}")
-                                message_key = 'provider_no_subtitle_in_archive'
-                            else:
-                                current_app.logger.error(f"Error processing ZIP subtitle (url={provider_subtitle_url}, content_type={content_type}, response_size={len(await r.read())}): {e}", exc_info=True)
-                                message_key = 'error'
-                        except Exception as e:
-                            current_app.logger.error(f"Error processing ZIP subtitle (url={provider_subtitle_url}, content_type={content_type}): {e}", exc_info=True)
-                            message_key = 'error'
+            content_type = ''
+
+            async def fetch_from_provider():
+                nonlocal content_type
+                async with http_session() as session:
+                    async with session.get(provider_subtitle_url, timeout=aiohttp.ClientTimeout(total=5)) as r:
+                        r.raise_for_status()
+                        content_type = r.headers.get('Content-Type', '')
+                        return await r.read()
+
+            raw_bytes = await get_provider_archive(provider_name, subtitle_id, fetch_from_provider)
+
+            # Check if response is ZIP (SubDL returns ZIP files)
+            if raw_bytes[:4] in (b'PK\x03\x04', b'Rar!') or 'zip' in content_type.lower() or provider_subtitle_url.endswith('.zip'):
+                from .utils import extract_subtitle_from_zip, process_subtitle_content
+
+                try:
+                    # Extract subtitle from ZIP
+                    current_app.logger.info(f"Got ZIP from {provider_subtitle_url}, size={len(raw_bytes)}, first_bytes={raw_bytes[:20].hex()}")
+                    subtitle_content, filename, extension = extract_subtitle_from_zip(raw_bytes, episode=zip_episode, video_filename=video_filename, alternate_episode=episode, season=season)
+
+                    # Process subtitle (convert to VTT, handle ASS)
+                    processed = await process_subtitle_content(subtitle_content, extension)
+                    del subtitle_content  # Free memory
+
+                    # If ASS requested and available, serve original
+                    if is_ass_request and processed['original']:
+                        current_app.logger.info(f"Serving ASS format from provider ZIP")
+                        result = NoCacheResponse(processed['original'], mimetype='text/x-ssa')
+                        return result
+                    elif is_ass_request:
+                        # ASS requested but not available - serve VTT instead
+                        current_app.logger.info(f"ASS requested but not in ZIP, serving VTT")
+
+                    vtt_content = processed['vtt']
+                except ValueError as e:
+                    if "No subtitle file found in" in str(e):
+                        current_app.logger.warning(f"Provider archive contains no subtitle files (url={provider_subtitle_url}): {e}")
+                        message_key = 'provider_no_subtitle_in_archive'
                     else:
-                        # Plain text subtitle (VTT/SRT)
-                        if is_ass_request:
-                            current_app.logger.info(f"ASS requested but provider returned plain text, serving as VTT")
-                        raw_bytes = await r.read()
-                        # Detect encoding instead of assuming UTF-8
-                        from ..lib.subtitles import detect_encoding
-                        encoding = detect_encoding(raw_bytes)
-                        vtt_content = raw_bytes.decode(encoding, errors='replace')
+                        current_app.logger.error(f"Error processing ZIP subtitle (url={provider_subtitle_url}, content_type={content_type}, response_size={len(raw_bytes)}): {e}", exc_info=True)
+                        message_key = 'error'
+                except Exception as e:
+                    current_app.logger.error(f"Error processing ZIP subtitle (url={provider_subtitle_url}, content_type={content_type}): {e}", exc_info=True)
+                    message_key = 'error'
+            else:
+                # Plain text subtitle (VTT/SRT)
+                if is_ass_request:
+                    current_app.logger.info(f"ASS requested but provider returned plain text, serving as VTT")
+                # Detect encoding instead of assuming UTF-8
+                from ..lib.subtitles import detect_encoding
+                encoding = detect_encoding(raw_bytes)
+                vtt_content = raw_bytes.decode(encoding, errors='replace')
         except asyncio.TimeoutError:
             current_app.logger.warning(f"Timeout fetching subtitle from {provider_subtitle_url}")
             message_key = 'provider_timeout'
@@ -1665,11 +1671,7 @@ async def voted_subtitles():
             content_ids_to_fetch[vote.subtitle.content_id] = content_type
     
     # Fetch metadata in batch (cache will help)
-    metadata_cache = {}
-    for content_id, content_type in content_ids_to_fetch.items():
-        meta = await get_metadata(content_id, content_type)
-        if meta:
-            metadata_cache[content_id] = meta
+    metadata_cache = await get_metadata_batch(content_ids_to_fetch)
     
     # Build metadata_map using cached results
     metadata_map = {}
@@ -1740,11 +1742,7 @@ async def selected_subtitles():
             user_votes = {vote.subtitle_id: vote.vote_value for vote in votes}
     
     # Batch fetch metadata
-    metadata_cache = {}
-    for content_id, content_type in content_ids_to_fetch.items():
-        meta = await get_metadata(content_id, content_type)
-        if meta:
-            metadata_cache[content_id] = meta
+    metadata_cache = await get_metadata_batch(content_ids_to_fetch)
     
     # Build metadata_map
     metadata_map = {}
@@ -1810,11 +1808,7 @@ async def my_subtitles():
             user_votes = {vote.subtitle_id: vote.vote_value for vote in votes}
     
     # Batch fetch metadata
-    metadata_cache = {}
-    for content_id, content_type in content_ids_to_fetch.items():
-        meta = await get_metadata(content_id, content_type)
-        if meta:
-            metadata_cache[content_id] = meta
+    metadata_cache = await get_metadata_batch(content_ids_to_fetch)
     
     # Build metadata_map
     metadata_map = {}
@@ -2062,7 +2056,8 @@ async def download_provider_subtitle(provider_name, subtitle_id):
 
             if download_url is None:
                 # Provider requires direct download (ZIP)
-                zip_content = await provider.download_subtitle(user, subtitle_id)
+                zip_content = await get_provider_archive(
+                    provider_name, subtitle_id, lambda: provider.download_subtitle(user, subtitle_id))
                 from .utils import extract_subtitle_from_zip
                 subtitle_content, filename, extension = extract_subtitle_from_zip(zip_content)
                 del zip_content
@@ -2075,8 +2070,8 @@ async def download_provider_subtitle(provider_name, subtitle_id):
 
             if provider.returns_zip:
                 # Download ZIP, extract, and serve
-                async with aiohttp.ClientSession() as http_session:
-                    async with http_session.get(download_url, timeout=aiohttp.ClientTimeout(total=15)) as r:
+                async with http_session() as session:
+                    async with session.get(download_url, timeout=aiohttp.ClientTimeout(total=15)) as r:
                         r.raise_for_status()
                         zip_content = await r.read()
 

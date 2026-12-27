@@ -73,11 +73,47 @@ def _deserialize_results(data):
     return results
 
 
-async def search_providers_parallel(user, active_providers, search_params, timeout=10.0):
+_ARCHIVE_TTL = 86400
+_ARCHIVE_MAX_BYTES = 1024 * 1024
+_RESULTS_TTL = 1800
+_EMPTY_RESULTS_TTL = 300
+
+_late_searches = set()
+
+
+async def get_provider_archive(provider_name, subtitle_id, fetch):
+    from ..extensions import cache
+
+    digest = hashlib.md5(str(subtitle_id).encode()).hexdigest()
+    cache_key = f"archive:{provider_name}:{digest}"
+    cached = await cache.get_bytes(cache_key)
+    if cached:
+        return cached
+
+    content = await fetch()
+    if content and len(content) <= _ARCHIVE_MAX_BYTES and content[:4] in (b'PK\x03\x04', b'Rar!'):
+        await cache.set_bytes(cache_key, content, timeout=_ARCHIVE_TTL)
+    return content
+
+
+async def _gather_until(tasks, soft_timeout):
+    done, pending = await asyncio.wait(tasks, timeout=soft_timeout)
+    while pending and not any(task.result()[1] for task in done):
+        finished, pending = await asyncio.wait(pending, return_when=asyncio.FIRST_COMPLETED)
+        done |= finished
+    for task in pending:
+        _late_searches.add(task)
+        task.add_done_callback(_late_searches.discard)
+    return [task.result() for task in tasks if task in done]
+
+
+async def search_providers_parallel(user, active_providers, search_params, timeout=10.0, soft_timeout=None):
     """
     Search multiple providers in parallel using asyncio.
-    Results are cached per-provider for 5 minutes in Redis to avoid
-    redundant API calls for the same content across different users.
+    Results are cached per-provider for 30 minutes in Redis (5 minutes when
+    empty) to avoid redundant API calls for the same content across different users.
+    With soft_timeout set, slower providers are left out once that time passes and
+    anything was found; they still finish in the background and fill the cache.
     
     Returns:
         Dict mapping provider_name -> list of SubtitleResult
@@ -105,9 +141,9 @@ async def search_providers_parallel(user, active_providers, search_params, timeo
                 elapsed = time.time() - provider_start
                 logger.info(f"Provider {provider.name} search completed in {elapsed:.2f}s")
 
-                # Cache results for 5 minutes (300s)
                 if results is not None:
-                    await cache.set(cache_key, _serialize_results(results), timeout=300)
+                    ttl = _RESULTS_TTL if results else _EMPTY_RESULTS_TTL
+                    await cache.set(cache_key, _serialize_results(results), timeout=ttl)
 
                 return (provider.name, results)
         except asyncio.TimeoutError:
@@ -119,8 +155,11 @@ async def search_providers_parallel(user, active_providers, search_params, timeo
             logger.debug(f"Provider {provider.name} failed after {elapsed:.2f}s: {e}")
             return (provider.name, [])
 
-    tasks = [search_single_provider(p) for p in active_providers]
-    results = await asyncio.gather(*tasks, return_exceptions=True)
+    tasks = [asyncio.create_task(search_single_provider(p)) for p in active_providers]
+    if soft_timeout:
+        results = await _gather_until(tasks, soft_timeout)
+    else:
+        results = await asyncio.gather(*tasks, return_exceptions=True)
 
     results_by_provider = {}
     for result in results:
