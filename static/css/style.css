@@ -1730,6 +1730,12 @@ body {
         padding-bottom: 0;
     }
 
+    .home-choice .tag,
+    .showcase .rows .tag {
+        padding: 0 0.4375rem;
+        font-size: 0.8125rem;
+    }
+
     .showcase .fw-semibold.names {
         overflow: hidden;
         text-overflow: ellipsis;
