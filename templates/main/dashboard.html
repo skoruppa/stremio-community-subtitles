@@ -15,7 +15,7 @@
         {{ poster(title.poster, 'xl', 'w342') }}
         <div class="names">
             <span class="muted small-text">{{ _('Last played') }}, {{ when(latest.timestamp, true) }}</span>
-            <h2>{{ heading(title) }}</h2>
+            <h2><a href="{{ url_for('content.content_detail', activity_id=latest.id) }}">{{ heading(title) }}</a></h2>
             <div class="tags fs-6">{{ kind_tag(latest.content_id, latest.content_type) }}{% if where %}<span>{{ where }}</span>{% endif %}</div>
         </div>
         <div class="buttons">

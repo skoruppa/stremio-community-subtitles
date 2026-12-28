@@ -391,7 +391,7 @@ body {
 }
 
 .panel > .panel-foot {
-    margin-top: 0.375rem;
+    margin-top: 0.5rem;
     margin-bottom: calc(-1 * var(--pad-end));
     border-top: 1px solid var(--app-border);
     border-radius: 0 0 calc(0.75rem - 1px) calc(0.75rem - 1px);
@@ -715,6 +715,7 @@ body {
 }
 
 .rows > li {
+    position: relative;
     display: flex;
     align-items: center;
     gap: 1rem;
@@ -831,8 +832,16 @@ body {
     padding: 1rem 0 0.25rem;
 }
 
+.group > .rows {
+    margin-top: 0.5rem;
+}
+
 .group:has(> .rows) + .group {
     margin-top: -0.5rem;
+}
+
+.panel:has(> .group:last-child > .btn[hidden]) {
+    --pad-end: 0.5rem;
 }
 
 .rows > li.is-own {
@@ -854,10 +863,6 @@ body {
     border-radius: 0.5rem;
 }
 
-.rows > li:is(.is-own, .is-chosen):first-child {
-    margin-top: 0.5rem;
-}
-
 .rows > li:is(.is-own, .is-chosen) + li:is(.is-own, .is-chosen) {
     margin-top: 0.375rem;
 }
@@ -875,9 +880,10 @@ body {
 }
 
 .choice,
+.latest,
 .count-link,
 .rows > li {
-    transition: background-color 0.3s ease, box-shadow 0.3s ease;
+    transition: background-color 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
 }
 
 .count-link,
@@ -892,6 +898,11 @@ body {
         box-shadow: 0 0 0 0.75rem var(--row-hover);
     }
 
+    .latest:hover {
+        background-color: color-mix(in srgb, var(--bs-body-color) 3%, var(--app-surface));
+        border-color: var(--app-line);
+    }
+
     .rows > li.is-own:not(.is-chosen):hover {
         background-color: color-mix(in srgb, var(--own) 20%, var(--app-surface));
     }
@@ -903,6 +914,7 @@ body {
 }
 
 .latest {
+    position: relative;
     display: grid;
     grid-template-columns: auto minmax(0, 1fr);
     grid-template-rows: 1fr auto;
@@ -927,8 +939,31 @@ body {
     letter-spacing: -0.02em;
 }
 
+.latest h2 a {
+    color: inherit;
+    text-decoration: none;
+}
+
+.latest h2 a:hover,
+.recent-link:hover .row-title {
+    text-decoration: underline;
+}
+
+.latest h2 a::after,
+.recent-link::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+}
+
 .latest > .buttons {
     align-self: start;
+}
+
+.latest > .buttons .btn,
+.recent-link ~ form .btn {
+    position: relative;
+    z-index: 1;
 }
 
 .id-text {
@@ -947,8 +982,8 @@ body {
     text-decoration: none;
 }
 
-.recent-link:hover .row-title {
-    text-decoration: underline;
+.recent-link::after {
+    inset-inline: -0.75rem;
 }
 
 .count-link {
@@ -1125,8 +1160,12 @@ body {
 }
 
 .panel-list {
-    --pad-end: 0.375rem;
+    --pad-end: 0.5rem;
     gap: 0;
+}
+
+.panel-list > .panel-head {
+    margin-bottom: var(--pad-end);
 }
 
 .panel-head + .count-link,
