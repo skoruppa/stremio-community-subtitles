@@ -5,6 +5,7 @@ on:
     branches: [ main ]
     paths:
       - 'translations/messages.pot'
+      - 'translations/**/messages.po'
   schedule:
     - cron: '0 0 * * *'  # Daily at midnight
   workflow_dispatch:  # Manual trigger
@@ -28,6 +29,7 @@ jobs:
         CROWDIN_PERSONAL_TOKEN: ${{ secrets.CROWDIN_PERSONAL_TOKEN }}
 
   download-translations:
+    needs: sync-crowdin
     runs-on: ubuntu-latest
     if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
     permissions:
