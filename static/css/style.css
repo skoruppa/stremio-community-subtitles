@@ -2181,6 +2181,15 @@ body {
 }
 
 @media (max-width: 359.98px) {
+    .home-choice {
+        padding: 0.625rem;
+    }
+
+    .showcase-head > .choice-state {
+        padding-inline: 0.5rem;
+        font-size: 0.75rem;
+    }
+
     .home-card-title {
         font-size: 0.8125rem;
     }

@@ -45,7 +45,7 @@
                     </div>
                     <div class="home-choice">
                         <div class="showcase-head">
-                            <span class="connected fw-semibold small-text">{{ _('First in the list in Nuvio/Stremio') }}</span>
+                            <span class="connected fw-semibold small-text">{{ _('First in the list in Nuvio/Stremio') if slide.all_results else _('Nuvio/Stremio will show these subtitles') }}</span>
                             {% if slide.picked == 'auto' %}
                             <span class="choice-state choice-auto"><i class="fas fa-bolt" aria-hidden="true"></i>{{ _('Auto Selected') }}</span>
                             {% else %}

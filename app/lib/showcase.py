@@ -31,7 +31,7 @@ _SCENES = {
 _RELEASES = ['2160p.WEB-DL', '1080p.WEB-DL', '1080p.BluRay', '1080p.WEBRip', '720p.WEBRip']
 
 
-def _slide(title, picked, scene, providers):
+def _slide(title, picked, scene, all_results, providers):
     kind, title_id, name, year = title
     season = 1 if kind == 'series' else None
     episode = None if kind == 'movie' else random.randint(1, 5 if kind == 'series' else 12)
@@ -44,6 +44,7 @@ def _slide(title, picked, scene, providers):
     ]
     return {
         'kind': kind, 'name': name, 'year': year, 'season': season, 'episode': episode, 'picked': picked,
+        'all_results': all_results,
         'poster': f'https://images.metahub.space/poster/small/{title_id}/img',
         'chosen': subtitles[0], 'others': subtitles[1:],
     }
@@ -54,4 +55,8 @@ def random_slides(providers):
     random.shuffle(titles)
     auto, manual = (random.sample(scenes, len(scenes)) for scenes in _SCENES.values())
     scenes = [(picked, scene) for pair in zip(auto, manual) for picked, scene in zip(_SCENES, pair)]
-    return [_slide(title, picked, scene, providers) for title, (picked, scene) in zip(titles, scenes)]
+    start = random.choice((0, 2))
+    return [
+        _slide(title, picked, scene, (index + start) % 4 in (0, 3), providers)
+        for index, (title, (picked, scene)) in enumerate(zip(titles, scenes))
+    ]
