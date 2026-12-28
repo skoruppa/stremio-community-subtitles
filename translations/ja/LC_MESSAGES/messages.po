@@ -1,22 +1,18 @@
+
 msgid ""
 msgstr ""
-"Project-Id-Version: stremio-community-subtitles\n"
+"Project-Id-Version:  stremio-community-subtitles\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-12-28 01:36+0100\n"
-"PO-Revision-Date: 2026-12-28 00:40\n"
+"POT-Creation-Date: 2026-12-28 02:31+0100\n"
+"PO-Revision-Date: 2026-12-28 00:40+0000\n"
 "Last-Translator: \n"
+"Language: ja_JP\n"
 "Language-Team: Japanese\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
 "MIME-Version: 1.0\n"
-"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Type: text/plain; charset=utf-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Generated-By: Babel 2.18.0\n"
-"Plural-Forms: nplurals=1; plural=0;\n"
-"X-Crowdin-Project: stremio-community-subtitles\n"
-"X-Crowdin-Project-ID: 872640\n"
-"X-Crowdin-Language: ja\n"
-"X-Crowdin-File: messages.pot\n"
-"X-Crowdin-File-ID: 4\n"
-"Language: ja_JP\n"
 
 #: app/email.py:125
 msgid "Stremio Community Subtitles - Confirm Your Email"
@@ -50,13 +46,22 @@ msgstr "ユーザー名"
 msgid "Confirm Password"
 msgstr "パスワードの確認"
 
-#: app/forms.py:21 app/forms.py:64
+#: app/forms.py:21 app/forms.py:64 templates/main/account_settings.html:19
+#: templates/main/account_settings.html:21
 msgid "Preferred Subtitle Languages"
 msgstr "優先する字幕の言語"
 
-#: app/forms.py:22 templates/base.html:219 templates/main/index.html:19
+#: app/forms.py:22 templates/base.html:219
 msgid "Register"
 msgstr "登録"
+
+#: app/forms.py:33
+msgid "Username already taken. Please choose a different one."
+msgstr "このユーザー名は既に使われています。別の名前を選んでください。"
+
+#: app/forms.py:39
+msgid "Email already registered. Please use a different email or sign in."
+msgstr "このメールアドレスは既に登録されています。別のアドレスを使うか、ログインしてください。"
 
 #: app/forms.py:46
 msgid "Current Password"
@@ -70,8 +75,9 @@ msgstr "新しいパスワード"
 msgid "Confirm New Password"
 msgstr "新しいパスワードの確認"
 
-#: app/forms.py:49 templates/auth/change_password.html:11
-#: templates/main/account_settings.html:191
+#: app/forms.py:49 templates/auth/change_password.html:4
+#: templates/auth/change_password.html:9
+#: templates/main/account_settings.html:64
 msgid "Change Password"
 msgstr "パスワードを変更"
 
@@ -79,7 +85,8 @@ msgstr "パスワードを変更"
 msgid "Request Password Reset"
 msgstr "パスワードの再設定を申請"
 
-#: app/forms.py:60 templates/auth/reset_password_request.html:11
+#: app/forms.py:60 templates/auth/reset_password_request.html:4
+#: templates/auth/reset_password_request.html:9
 #: templates/email/reset_password.html:54
 msgid "Reset Password"
 msgstr "パスワードを再設定"
@@ -244,47 +251,47 @@ msgstr "再設定リンクが無効か、有効期限が切れています。"
 msgid "Your password has been reset."
 msgstr "パスワードを再設定しました。"
 
-#: app/routes/content.py:227
+#: app/routes/content.py:235
 msgid "An error occurred while searching for subtitles."
 msgstr "字幕の検索中にエラーが発生しました。"
 
-#: app/routes/main.py:24 app/routes/main.py:90
+#: app/routes/main.py:24 app/routes/main.py:89
 msgid "Please log in to access this page."
 msgstr "このページを表示するにはログインしてください。"
 
-#: app/routes/main.py:188
+#: app/routes/main.py:190
 msgid "Preferred languages updated successfully!"
 msgstr "優先する言語を更新しました。"
 
-#: app/routes/main.py:193
+#: app/routes/main.py:195
 msgid "Failed to update language."
 msgstr "言語を更新できませんでした。"
 
-#: app/routes/main.py:225
+#: app/routes/main.py:227
 msgid "Activity record not found."
 msgstr "アクティビティの記録が見つかりません。"
 
-#: app/routes/main.py:235
+#: app/routes/main.py:237
 msgid "You do not have permission to delete this activity record."
 msgstr "このアクティビティの記録を削除する権限がありません。"
 
-#: app/routes/main.py:241
+#: app/routes/main.py:243
 msgid "Activity record deleted successfully."
 msgstr "アクティビティの記録を削除しました。"
 
-#: app/routes/main.py:245
+#: app/routes/main.py:247
 msgid "Error deleting activity record. Please try again."
 msgstr "アクティビティの記録を削除できませんでした。もう一度お試しください。"
 
-#: app/routes/main.py:263
+#: app/routes/main.py:265
 msgid "Username confirmation does not match. Account not deleted."
 msgstr "ユーザー名が一致しません。アカウントは削除されていません。"
 
-#: app/routes/main.py:284
+#: app/routes/main.py:286
 msgid "Your account has been permanently deleted."
 msgstr "アカウントを完全に削除しました。"
 
-#: app/routes/main.py:290
+#: app/routes/main.py:292
 msgid "Error deleting account. Please try again or contact support."
 msgstr "アカウントを削除できませんでした。もう一度試すか、サポートにお問い合わせください。"
 
@@ -369,7 +376,7 @@ msgstr "この字幕はすでにこの動画バージョンにリンクされて
 msgid "Subtitle successfully linked to this video version!"
 msgstr "字幕をこの動画バージョンにリンクしました。"
 
-#: app/routes/providers.py:356 app/routes/subtitles.py:1087
+#: app/routes/providers.py:356 app/routes/subtitles.py:1088
 msgid "Error linking subtitle"
 msgstr "字幕のリンク中にエラーが発生しました"
 
@@ -385,146 +392,134 @@ msgstr "字幕がこのコンテンツと一致しません"
 msgid "This subtitle is already linked to your video version"
 msgstr "この字幕はすでにお使いの動画バージョンにリンクされています"
 
-#: app/routes/subtitles.py:1081
+#: app/routes/subtitles.py:1082
 msgid "Subtitle linked to your video version. It will now auto-select for others with the same file."
 msgstr "字幕をお使いの動画バージョンにリンクしました。同じファイルを持つ他のユーザーにも自動で選択されます。"
 
-#: app/routes/subtitles.py:1139
+#: app/routes/subtitles.py:1140
 msgid "Subtitle selection updated."
 msgstr "字幕の選択を更新しました。"
 
-#: app/routes/subtitles.py:1143
+#: app/routes/subtitles.py:1144
 msgid "Error updating subtitle selection."
 msgstr "字幕の選択を更新できませんでした。"
 
-#: app/routes/subtitles.py:1165
+#: app/routes/subtitles.py:1166
 msgid "Voting is not available for this type of subtitle."
 msgstr "この種類の字幕には投票できません。"
 
-#: app/routes/subtitles.py:1180 templates/main/content_detail.html:328
-#: templates/main/my_subtitles.html:142
-#: templates/main/selected_subtitles.html:168
-#: templates/main/voted_subtitles.html:140
+#: app/routes/subtitles.py:1181 templates/_ui.html:72
 msgid "Vote removed."
 msgstr "投票を取り消しました。"
 
-#: app/routes/subtitles.py:1185 templates/main/content_detail.html:330
-#: templates/main/my_subtitles.html:144
-#: templates/main/selected_subtitles.html:170
-#: templates/main/voted_subtitles.html:142
+#: app/routes/subtitles.py:1186 templates/_ui.html:72
 msgid "Vote updated."
 msgstr "投票を更新しました。"
 
-#: app/routes/subtitles.py:1191 templates/main/content_detail.html:329
-#: templates/main/my_subtitles.html:143
-#: templates/main/selected_subtitles.html:169
-#: templates/main/voted_subtitles.html:141
+#: app/routes/subtitles.py:1192 templates/_ui.html:72
 msgid "Vote recorded."
 msgstr "投票を記録しました。"
 
-#: app/routes/subtitles.py:1202 templates/main/content_detail.html:331
-#: templates/main/my_subtitles.html:145
-#: templates/main/selected_subtitles.html:171
-#: templates/main/voted_subtitles.html:143
+#: app/routes/subtitles.py:1203 templates/_ui.html:72
 msgid "Error processing vote."
 msgstr "投票の処理中にエラーが発生しました。"
 
-#: app/routes/subtitles.py:1220
+#: app/routes/subtitles.py:1221
 msgid "You do not have permission to delete this selection."
 msgstr "この選択を削除する権限がありません。"
 
-#: app/routes/subtitles.py:1226
+#: app/routes/subtitles.py:1227
 msgid "Selection deleted successfully."
 msgstr "選択を削除しました。"
 
-#: app/routes/subtitles.py:1230
+#: app/routes/subtitles.py:1231
 msgid "Error deleting selection."
 msgstr "選択を削除できませんでした。"
 
-#: app/routes/subtitles.py:1276
-msgid "All subtitle selections for this content have been reset."
-msgstr "このコンテンツの字幕の選択をすべてリセットしました。"
+#: app/routes/subtitles.py:1268
+msgid "Your choice has been reset."
+msgstr "選択をリセットしました。"
 
-#: app/routes/subtitles.py:1282
+#: app/routes/subtitles.py:1272 app/routes/subtitles.py:1797
+msgid "An error occurred."
+msgstr "エラーが発生しました。"
+
+#: app/routes/subtitles.py:1274
 msgid "No selections to reset for this content."
 msgstr "このコンテンツにリセットする選択はありません。"
 
-#: app/routes/subtitles.py:1478
+#: app/routes/subtitles.py:1434
 msgid "You do not have permission to delete this subtitle."
 msgstr "この字幕を削除する権限がありません。"
 
-#: app/routes/subtitles.py:1542
+#: app/routes/subtitles.py:1498
 msgid "Subtitle deleted successfully."
 msgstr "字幕を削除しました。"
 
-#: app/routes/subtitles.py:1546
+#: app/routes/subtitles.py:1502
 msgid "Error deleting subtitle."
 msgstr "字幕を削除できませんでした。"
 
-#: app/routes/subtitles.py:1588
+#: app/routes/subtitles.py:1544
 #, python-format
 msgid "Admin's %(provider)s account is not configured/active; cannot download this linked subtitle."
 msgstr "管理者の %(provider)s アカウントが未設定または無効のため、このリンク済み字幕をダウンロードできません。"
 
-#: app/routes/subtitles.py:1603 app/routes/subtitles.py:1613
-#: app/routes/subtitles.py:1708
+#: app/routes/subtitles.py:1559 app/routes/subtitles.py:1569
+#: app/routes/subtitles.py:1664
 #, python-format
 msgid "Error downloading from %(provider)s: %(error)s"
 msgstr "%(provider)s からのダウンロードエラー: %(error)s"
 
-#: app/routes/subtitles.py:1610
+#: app/routes/subtitles.py:1566
 #, python-format
 msgid "%(provider)s authentication expired. Please log in again in account settings."
 msgstr "%(provider)s の認証の有効期限が切れました。アカウント設定から再度ログインしてください。"
 
-#: app/routes/subtitles.py:1658
+#: app/routes/subtitles.py:1614
 msgid "Provider not found."
 msgstr "プロバイダーが見つかりません。"
 
-#: app/routes/subtitles.py:1666
+#: app/routes/subtitles.py:1622
 #, python-format
 msgid "%(provider)s is not connected. Please connect in account settings."
 msgstr "%(provider)s は接続されていません。アカウント設定で接続してください。"
 
-#: app/routes/subtitles.py:1711 app/routes/subtitles.py:1715
+#: app/routes/subtitles.py:1667 app/routes/subtitles.py:1671
 msgid "Error downloading subtitle."
 msgstr "字幕をダウンロードできませんでした。"
 
-#: app/routes/subtitles.py:1727
+#: app/routes/subtitles.py:1683
 msgid "Target video hash is missing."
 msgstr "対象の動画のハッシュがありません。"
 
-#: app/routes/subtitles.py:1730
+#: app/routes/subtitles.py:1686
 msgid "Activity ID is missing."
 msgstr "アクティビティ ID がありません。"
 
-#: app/routes/subtitles.py:1736
+#: app/routes/subtitles.py:1692
 msgid "Invalid Activity ID format."
 msgstr "アクティビティ ID の形式が正しくありません。"
 
-#: app/routes/subtitles.py:1755
+#: app/routes/subtitles.py:1711
 msgid "Content ID mismatch between subtitle and activity."
 msgstr "字幕とアクティビティのコンテンツ ID が一致しません。"
 
-#: app/routes/subtitles.py:1759
+#: app/routes/subtitles.py:1715
 msgid "This operation is not applicable to provider-linked entries in this manner."
 msgstr "この操作は、プロバイダーにリンクされた項目には使用できません。"
 
-#: app/routes/subtitles.py:1762
+#: app/routes/subtitles.py:1718
 msgid "Original subtitle does not have a file path, cannot mark as compatible."
 msgstr "元の字幕にファイルパスがないため、互換性ありとしてマークできません。"
 
-#: app/routes/subtitles.py:1780
+#: app/routes/subtitles.py:1736
 msgid "A compatible subtitle entry for this hash already exists. Selecting it."
 msgstr "このハッシュに対応する字幕はすでにあります。それを選択します。"
 
-#: app/routes/subtitles.py:1799
+#: app/routes/subtitles.py:1756
 msgid "Subtitle marked as compatible with the current video version."
 msgstr "字幕を現在の動画バージョンと互換性ありとしてマークしました。"
-
-#: app/routes/subtitles.py:1840
-msgid "An error occurred."
-msgstr "エラーが発生しました。"
 
 #: app/routes/upload.py:136
 msgid "Search is not responding. Try again in a moment."
@@ -538,212 +533,181 @@ msgstr "このファイル形式には対応していません。"
 msgid "Saving failed. Please try again."
 msgstr "保存できませんでした。もう一度お試しください。"
 
-#: app/routes/utils.py:1196
+#: app/routes/utils.py:1195
 msgid "OpenSubtitles authentication expired. Please log in again in account settings."
 msgstr "OpenSubtitles の認証の有効期限が切れました。アカウント設定から再度ログインしてください。"
 
-#: templates/_pagination.html:6
+#: templates/_form_helpers.html:27 templates/auth/register.html:14
+msgid "Use at least 8 characters"
+msgstr "8 文字以上にする"
+
+#: templates/_form_helpers.html:28
+msgid "Include uppercase and lowercase letters"
+msgstr "大文字と小文字を含める"
+
+#: templates/_form_helpers.html:29
+msgid "Add numbers and special characters"
+msgstr "数字と記号を加える"
+
+#: templates/_form_helpers.html:30
+msgid "Avoid using personal information"
+msgstr "個人情報を使わない"
+
+#: templates/_pagination.html:3
+msgid "Pages"
+msgstr "ページ"
+
+#: templates/_pagination.html:5
 msgid "Previous"
 msgstr "前へ"
 
-#: templates/_pagination.html:20
+#: templates/_pagination.html:7
+#, python-format
+msgid "Page %(page)s of %(pages)s"
+msgstr "%(page)s / %(pages)s ページ"
+
+#: templates/_pagination.html:9
 msgid "Next"
 msgstr "次へ"
 
-#: templates/_provider_status.html:16
+#: templates/_provider_status.html:14
 msgid "Paused"
 msgstr "一時停止中"
 
-#: templates/_provider_status.html:20
+#: templates/_provider_status.html:15
 msgid "Connected"
 msgstr "接続済み"
 
-#: templates/_provider_status.html:24
+#: templates/_provider_status.html:16
 msgid "Not Connected"
 msgstr "未接続"
 
-#: templates/_provider_status.html:28
+#: templates/_provider_status.html:17
 msgid "Hash Matching"
 msgstr "ハッシュ照合"
 
-#: templates/_provider_status.html:38
-msgid "Settings"
-msgstr "設定"
+#: templates/_provider_status.html:23 templates/main/account_settings.html:32
+msgid "Options"
+msgstr "オプション"
 
-#: templates/_provider_status.html:45
+#: templates/_provider_status.html:28
 msgid "Search this provider again"
 msgstr "このプロバイダーの検索を再開する"
 
-#: templates/_provider_status.html:46
+#: templates/_provider_status.html:28
 msgid "Resume"
 msgstr "再開"
 
-#: templates/_provider_status.html:50
+#: templates/_provider_status.html:30
 msgid "Stop searching this provider, keeping the connection"
 msgstr "接続を保ったまま、このプロバイダーの検索を停止する"
 
-#: templates/_provider_status.html:51
+#: templates/_provider_status.html:30
 msgid "Pause"
 msgstr "一時停止"
 
-#: templates/_provider_status.html:57
+#: templates/_provider_status.html:33
 #, python-format
 msgid "Disconnect from %(name)s?"
 msgstr "%(name)s との接続を解除しますか？"
 
-#: templates/_provider_status.html:60
+#: templates/_provider_status.html:35
 msgid "Disconnect"
 msgstr "接続を解除"
 
-#: templates/_provider_status.html:67 templates/_provider_status.html:91
+#: templates/_provider_status.html:38 templates/_provider_status.html:61
 msgid "Connect"
 msgstr "接続"
 
-#: templates/_provider_status.html:80
+#: templates/_provider_status.html:50
 #, python-format
 msgid "Connect to %(name)s"
 msgstr "%(name)s に接続"
 
-#: templates/_provider_status.html:89 templates/_provider_status.html:137
-#: templates/main/account_settings.html:238
+#: templates/_provider_status.html:59 templates/_provider_status.html:107
+#: templates/main/account_settings.html:108
 msgid "Cancel"
 msgstr "キャンセル"
 
-#: templates/_provider_status.html:105
+#: templates/_provider_status.html:75
 #, python-format
 msgid "%(name)s Settings"
 msgstr "%(name)s の設定"
 
-#: templates/_provider_status.html:122 templates/providers/subdl_form.html:15
+#: templates/_provider_status.html:92 templates/providers/subdl_form.html:15
 #: templates/providers/subsource_form.html:14
 msgid "Try to provide ASS/SSA format"
 msgstr "ASS/SSA 形式の提供を試みる"
 
-#: templates/_provider_status.html:125
+#: templates/_provider_status.html:95
 msgid "Enable this to always offer ASS format option for this provider."
 msgstr "有効にすると、このプロバイダーで常に ASS 形式の選択肢を提供します。"
 
-#: templates/_provider_status.html:132
+#: templates/_provider_status.html:102
 msgid "No additional settings available for this provider."
 msgstr "このプロバイダーに追加の設定はありません。"
 
-#: templates/_provider_status.html:139
+#: templates/_provider_status.html:109 templates/main/account_settings.html:28
 msgid "Save"
 msgstr "保存"
 
-#: templates/_provider_subtitle_list_item.html:24
-#: templates/main/selected_subtitles.html:56
-#: templates/main/selected_subtitles.html:68
-#: templates/main/voted_subtitles.html:54
-msgid "Uploader:"
-msgstr "アップロード者:"
+#: templates/_ui.html:12 templates/main/index.html:26
+#: templates/main/upload_subtitle.html:166
+#, python-brace-format
+msgid "Season {season}, episode {episode}"
+msgstr "シーズン {season}、エピソード {episode}"
 
-#: templates/_provider_subtitle_list_item.html:26
-msgid "Rating:"
-msgstr "評価:"
+#: templates/_ui.html:14 templates/main/upload_subtitle.html:167
+#, python-brace-format
+msgid "Episode {episode}"
+msgstr "エピソード {episode}"
 
-#: templates/_provider_subtitle_list_item.html:29
-msgid "Downloads:"
-msgstr "ダウンロード数:"
+#: templates/_ui.html:18 templates/main/upload_subtitle.html:168
+#, python-brace-format
+msgid "Season {season}"
+msgstr "シーズン {season}"
 
-#: templates/_provider_subtitle_list_item.html:34
-#: templates/main/selected_subtitles.html:93
-msgid "Hash Match"
-msgstr "ハッシュ一致"
+#: templates/_ui.html:24 templates/main/upload_subtitle.html:24
+#: templates/main/upload_subtitle.html:163
+msgid "Anime"
+msgstr "アニメ"
 
-#: templates/_provider_subtitle_list_item.html:37
-#: templates/main/selected_subtitles.html:70
-msgid "AI Translated"
-msgstr "AI 翻訳"
+#: templates/_ui.html:24 templates/main/upload_subtitle.html:163
+msgid "Movie"
+msgstr "映画"
 
-#: templates/_provider_subtitle_list_item.html:40
-msgid "Hearing Impaired"
-msgstr "聴覚障害者向け"
+#: templates/_ui.html:24 templates/main/upload_subtitle.html:163
+msgid "Series"
+msgstr "シリーズ"
 
-#: templates/_provider_subtitle_list_item.html:43
-#: templates/_subtitle_list_item.html:51
-#: templates/main/upload_subtitle.html:103
+#: templates/_ui.html:32
+msgid "Yours"
+msgstr "あなたの字幕"
+
+#: templates/_ui.html:36 templates/main/content_detail.html:169
+#: templates/main/content_detail.html:177
+msgid "Community"
+msgstr "コミュニティ"
+
+#: templates/_ui.html:45
+msgid "Forced"
+msgstr "強制字幕"
+
+#: templates/_ui.html:45 templates/main/upload_subtitle.html:103
 msgid "Forced/Foreign Parts Only"
 msgstr "強制字幕/外国語部分のみ"
 
-#: templates/_provider_subtitle_list_item.html:50
-#: templates/_subtitle_list_item.html:72
-msgid "Selected"
-msgstr "選択済み"
+#: templates/_ui.html:47
+msgid "AI Translated"
+msgstr "AI 翻訳"
 
-#: templates/_provider_subtitle_list_item.html:53
-#: templates/_subtitle_list_item.html:106
-msgid "Download Subtitle"
-msgstr "字幕をダウンロード"
-
-#: templates/_provider_subtitle_list_item.html:66
-#: templates/_subtitle_list_item.html:98
-msgid "Link this subtitle to the current video version for the community"
-msgstr "コミュニティのために、この字幕を現在の動画バージョンにリンクする"
-
-#: templates/_provider_subtitle_list_item.html:67
-#: templates/_subtitle_list_item.html:89 templates/_subtitle_list_item.html:99
-msgid "Link"
-msgstr "リンク"
-
-#: templates/_provider_subtitle_list_item.html:82
-#: templates/_subtitle_list_item.html:77
-msgid "Select"
-msgstr "選択"
-
-#: templates/_subtitle_list_item.html:28
-#, python-format
-msgid "Sourced from %(provider)s by %(user)s"
-msgstr "%(provider)s より %(user)s が追加"
-
-#: templates/_subtitle_list_item.html:30
-#, python-format
-msgid "Sourced from %(source)s"
-msgstr "提供元: %(source)s"
-
-#: templates/_subtitle_list_item.html:43
-#, python-format
-msgid "Video Hash: %(hash)s"
-msgstr "動画ハッシュ: %(hash)s"
-
-#: templates/_subtitle_list_item.html:45
-msgid "Matches Current Video"
-msgstr "現在の動画と一致"
-
-#: templates/_subtitle_list_item.html:45
-msgid "Different Video Version"
-msgstr "別の動画バージョン"
-
-#: templates/_subtitle_list_item.html:48
-msgid "No Hash Specific"
-msgstr "ハッシュの指定なし"
-
-#: templates/_subtitle_list_item.html:60 templates/main/my_subtitles.html:74
-#: templates/main/selected_subtitles.html:101
-#: templates/main/voted_subtitles.html:73
-#: templates/main/voted_subtitles.html:79
+#: templates/_ui.html:55
 msgid "Upvote"
 msgstr "高評価"
 
-#: templates/_subtitle_list_item.html:63 templates/main/my_subtitles.html:77
-#: templates/main/selected_subtitles.html:104
-#: templates/main/voted_subtitles.html:73
-#: templates/main/voted_subtitles.html:82
+#: templates/_ui.html:56
 msgid "Downvote"
 msgstr "低評価"
-
-#: templates/_subtitle_list_item.html:88
-#, python-format
-msgid "Mark this subtitle as compatible with the current video version (%(hash)s...)"
-msgstr "この字幕を現在の動画バージョンと互換性ありとしてマークする (%(hash)s...)"
-
-#: templates/_subtitle_list_item.html:113
-msgid "Are you sure you want to delete this subtitle? This action cannot be undone."
-msgstr "この字幕を削除しますか？この操作は取り消せません。"
-
-#: templates/_subtitle_list_item.html:116
-msgid "Delete Subtitle"
-msgstr "字幕を削除"
 
 #: templates/base.html:105 templates/base.html:160
 msgid "Choose appearance"
@@ -771,27 +735,30 @@ msgstr "システム"
 msgid "Language"
 msgstr "言語"
 
-#: templates/base.html:150 templates/main/dashboard.html:3
+#: templates/base.html:150 templates/main/dashboard.html:4
 msgid "Dashboard"
 msgstr "ダッシュボード"
 
-#: templates/base.html:153 templates/main/account_settings.html:179
-#: templates/main/dashboard.html:101
+#: templates/base.html:153 templates/main/_addon_panel.html:4
+#: templates/main/configure.html:3 templates/main/configure.html:7
+#: templates/main/dashboard.html:32 templates/main/index.html:69
 msgid "Install Addon"
 msgstr "アドオンをインストール"
 
-#: templates/base.html:198 templates/main/upload_subtitle.html:3
-#: templates/main/upload_subtitle.html:8
+#: templates/base.html:198 templates/main/_library.html:6
+#: templates/main/content_detail.html:133 templates/main/dashboard.html:23
+#: templates/main/upload_subtitle.html:3 templates/main/upload_subtitle.html:8
 msgid "Upload Subtitles"
 msgstr "字幕をアップロード"
 
-#: templates/base.html:206 templates/main/my_subtitles.html:4
-#: templates/main/my_subtitles.html:9
+#: templates/base.html:206 templates/main/_library.html:5
+#: templates/main/_library.html:8 templates/main/my_subtitles.html:6
 msgid "My Subtitles"
 msgstr "自分の字幕"
 
-#: templates/base.html:208 templates/main/account_settings.html:4
-#: templates/main/account_settings.html:13
+#: templates/base.html:208 templates/main/account_settings.html:5
+#: templates/main/account_settings.html:16
+#: templates/main/content_detail.html:146
 msgid "Account Settings"
 msgstr "アカウント設定"
 
@@ -799,8 +766,8 @@ msgstr "アカウント設定"
 msgid "Logout"
 msgstr "ログアウト"
 
-#: templates/auth/login.html:11 templates/base.html:215
-#: templates/main/index.html:17
+#: templates/auth/login.html:4 templates/auth/login.html:9
+#: templates/base.html:215 templates/main/index.html:20
 msgid "Login"
 msgstr "ログイン"
 
@@ -816,115 +783,113 @@ msgstr "コーヒーをおごってください"
 msgid "Credits"
 msgstr "データの提供元"
 
-#: templates/auth/change_password.html:26 templates/auth/reset_password.html:27
-msgid "Password Tips"
-msgstr "パスワードのヒント"
-
-#: templates/auth/change_password.html:28 templates/auth/reset_password.html:29
-msgid "Use at least 8 characters"
-msgstr "8 文字以上にする"
-
-#: templates/auth/change_password.html:29 templates/auth/reset_password.html:30
-msgid "Include uppercase and lowercase letters"
-msgstr "大文字と小文字を含める"
-
-#: templates/auth/change_password.html:30 templates/auth/reset_password.html:31
-msgid "Add numbers and special characters"
-msgstr "数字と記号を加える"
-
-#: templates/auth/change_password.html:31 templates/auth/reset_password.html:32
-msgid "Avoid using personal information"
-msgstr "個人情報を使わない"
-
-#: templates/auth/change_password.html:40
+#: templates/auth/change_password.html:18
 msgid "Back to Account Settings"
 msgstr "アカウント設定に戻る"
 
-#: templates/auth/login.html:26
+#: templates/auth/login.html:18
 msgid "Forgot your password?"
 msgstr "パスワードをお忘れですか？"
 
-#: templates/auth/login.html:29
+#: templates/auth/login.html:19
 msgid "Didn't receive confirmation email?"
 msgstr "確認メールが届きませんか？"
 
-#: templates/auth/login.html:33 templates/providers/opensubtitles_form.html:7
+#: templates/auth/login.html:21 templates/providers/opensubtitles_form.html:7
 msgid "Don't have an account?"
 msgstr "アカウントをお持ちでない場合"
 
-#: templates/auth/login.html:33 templates/providers/opensubtitles_form.html:7
+#: templates/auth/login.html:21 templates/providers/opensubtitles_form.html:7
 msgid "Register here"
 msgstr "こちらから登録"
 
-#: templates/auth/register.html:15
+#: templates/auth/register.html:4 templates/auth/register.html:9
+#: templates/main/index.html:18 templates/main/index.html:67
 msgid "Create an Account"
 msgstr "アカウントを作成"
 
-#: templates/auth/register.html:32
+#: templates/auth/register.html:12
+msgid "Others see it next to your subtitles."
+msgstr "あなたの字幕の横に表示されます。"
+
+#: templates/auth/register.html:13
+msgid "We will send a link there to confirm your account."
+msgstr "アカウント確認用のリンクをこのアドレスに送信します。"
+
+#: templates/auth/register.html:16 templates/main/account_settings.html:22
+msgid "We search for subtitles in these languages for every video."
+msgstr "すべての動画について、これらの言語の字幕を検索します。"
+
+#: templates/auth/register.html:16 templates/main/account_settings.html:26
+msgid "Add a language"
+msgstr "言語を追加"
+
+#: templates/auth/register.html:16 templates/main/account_settings.html:26
+#, python-brace-format
+msgid "Remove {name}"
+msgstr "{name}を削除"
+
+#: templates/auth/register.html:19
 msgid "Already have an account?"
 msgstr "すでにアカウントをお持ちの場合"
 
-#: templates/auth/register.html:32
-#: templates/auth/reset_password_request.html:26
+#: templates/auth/register.html:19
 msgid "Login here"
 msgstr "こちらからログイン"
 
-#: templates/auth/register.html:44
+#: templates/auth/register.html:22
 msgid "Why Register?"
 msgstr "登録するメリット"
 
-#: templates/auth/register.html:50
-msgid "Get your personal Stremio addon installation link"
-msgstr "自分専用の Stremio アドオンのインストールリンクを取得"
+#: templates/auth/register.html:25
+msgid "Get your personal Nuvio/Stremio addon installation link"
+msgstr "自分専用の Nuvio/Stremio アドオンのインストールリンクを取得"
 
-#: templates/auth/register.html:54
+#: templates/auth/register.html:26
 msgid "Upload and share subtitles with the community"
 msgstr "字幕をアップロードしてコミュニティと共有"
 
-#: templates/auth/register.html:58
+#: templates/auth/register.html:27
 msgid "Vote on subtitle quality to help others find the best translations"
 msgstr "字幕の品質に投票して、よりよい翻訳探しに協力"
 
-#: templates/auth/register.html:62
+#: templates/auth/register.html:28
 msgid "Track your subtitle history and contributions"
 msgstr "字幕の履歴と貢献を確認"
 
-#: templates/auth/resend_confirmation.html:10
-#: templates/auth/resend_confirmation.html:26
+#: templates/auth/resend_confirmation.html:4
+#: templates/auth/resend_confirmation.html:9
 msgid "Resend Confirmation Email"
 msgstr "確認メールを再送信"
 
-#: templates/auth/resend_confirmation.html:13
+#: templates/auth/resend_confirmation.html:10
 msgid "If you didn't receive the confirmation email or the link has expired, you can request a new one."
 msgstr "確認メールが届かない場合やリンクの有効期限が切れた場合は、新しいメールを申請できます。"
 
-#: templates/auth/resend_confirmation.html:19
+#: templates/auth/resend_confirmation.html:14
 msgid "Email Address"
 msgstr "メールアドレス"
 
-#: templates/auth/resend_confirmation.html:21
+#: templates/auth/resend_confirmation.html:16
 msgid "Enter the email address you used to register."
 msgstr "登録に使用したメールアドレスを入力してください。"
 
-#: templates/auth/resend_confirmation.html:32
+#: templates/auth/resend_confirmation.html:18
+msgid "Send again"
+msgstr "再送信"
+
+#: templates/auth/resend_confirmation.html:20
+#: templates/auth/reset_password_request.html:16
 msgid "Back to Login"
 msgstr "ログインに戻る"
 
-#: templates/auth/reset_password.html:11
+#: templates/auth/reset_password.html:4 templates/auth/reset_password.html:9
 msgid "Set New Password"
 msgstr "新しいパスワードを設定"
 
-#: templates/auth/reset_password.html:14
-msgid "Please enter your new password."
-msgstr "新しいパスワードを入力してください。"
-
-#: templates/auth/reset_password_request.html:14
+#: templates/auth/reset_password_request.html:10
 msgid "Enter your email address and we'll send you instructions to reset your password."
 msgstr "メールアドレスを入力すると、パスワードの再設定手順をお送りします。"
-
-#: templates/auth/reset_password_request.html:26
-msgid "Remember your password?"
-msgstr "パスワードを思い出しましたか？"
 
 #: templates/email/confirm_email.html:5
 msgid "Confirm Your Email"
@@ -1003,603 +968,552 @@ msgstr "ホーム"
 msgid "Go Back"
 msgstr "戻る"
 
-#: templates/main/account_settings.html:15
-msgid "Manage your account preferences and settings."
-msgstr "アカウントの設定を管理します。"
-
-#: templates/main/account_settings.html:24
-msgid "Language Preferences"
-msgstr "言語設定"
-
-#: templates/main/account_settings.html:34
-msgid "This setting determines which languages will be used to search subtitles by the addon."
-msgstr "アドオンが字幕を検索する言語を指定します。"
-
-#: templates/main/account_settings.html:44
-msgid "Options"
-msgstr "オプション"
-
-#: templates/main/account_settings.html:49
-msgid "Show no subtitles message"
-msgstr "字幕がない場合にメッセージを表示する"
-
-#: templates/main/account_settings.html:50
-msgid "When enabled, subtitles entry will always appear in Stremio, even if there are no subtitles available"
-msgstr "有効にすると、利用できる字幕がなくても、Stremio に常に字幕の項目が表示されます"
-
-#: templates/main/account_settings.html:55
-#: templates/main/account_settings.html:70
-#: templates/main/account_settings.html:85
-#: templates/main/account_settings.html:100
-#: templates/main/account_settings.html:115
-msgid "Setting updated successfully"
-msgstr "設定を更新しました"
-
-#: templates/main/account_settings.html:56
-#: templates/main/account_settings.html:71
-#: templates/main/account_settings.html:86
-#: templates/main/account_settings.html:101
-#: templates/main/account_settings.html:116
-msgid "Failed to update setting"
-msgstr "設定を更新できませんでした"
-
-#: templates/main/account_settings.html:57
-#: templates/main/account_settings.html:72
-#: templates/main/account_settings.html:87
-#: templates/main/account_settings.html:102
-#: templates/main/account_settings.html:117
-msgid "Error updating setting"
-msgstr "設定の更新エラー"
-
-#: templates/main/account_settings.html:64
-msgid "Prioritize .ass subtitles"
-msgstr ".ass 字幕を優先する"
-
-#: templates/main/account_settings.html:65
-msgid "When enabled, .ass/.ssa subtitles will appear first in Stremio's subtitle list"
-msgstr "有効にすると、Stremio の字幕リストで .ass/.ssa 字幕が先頭に表示されます"
-
-#: templates/main/account_settings.html:79
-msgid "Prioritize forced subtitles"
-msgstr "強制字幕を優先する"
-
-#: templates/main/account_settings.html:80
-msgid "When enabled, forced/foreign parts subtitles will be prioritized"
-msgstr "有効にすると、強制字幕（外国語部分のみ）が優先されます"
-
-#: templates/main/account_settings.html:94
-msgid "Ignore AI-translated subtitles"
-msgstr "AI 翻訳の字幕を無視する"
-
-#: templates/main/account_settings.html:95
-msgid "When enabled, AI/machine translated subtitles will be completely excluded from auto-selection"
-msgstr "有効にすると、AI 翻訳や機械翻訳の字幕が自動選択から完全に除外されます"
-
-#: templates/main/account_settings.html:109
-msgid "Return all results"
-msgstr "すべての結果を表示する"
-
-#: templates/main/account_settings.html:110
-msgid "When enabled, all found subtitles will be returned instead of just the best match. Your auto/manual selection stays as #1, additional results appear as separate entries."
-msgstr "有効にすると、最適な字幕だけでなく、見つかったすべての字幕が表示されます。自動または手動の選択は 1 番目のままで、他の結果は別の項目として表示されます。"
-
-#: templates/main/account_settings.html:128
-msgid "Subtitle Providers"
-msgstr "字幕プロバイダー"
-
-#: templates/main/account_settings.html:131
-msgid "Connect to external subtitle providers for enhanced search capabilities."
-msgstr "外部の字幕プロバイダーに接続して、検索を強化できます。"
-
-#: templates/main/account_settings.html:146
-msgid "Account Information"
-msgstr "アカウント情報"
-
-#: templates/main/account_settings.html:151
-msgid "Username:"
-msgstr "ユーザー名:"
-
-#: templates/main/account_settings.html:154
-msgid "Email:"
-msgstr "メールアドレス:"
-
-#: templates/main/account_settings.html:157
-msgid "Member Since:"
-msgstr "登録日:"
-
-#: templates/main/account_settings.html:160
-msgid "Current Languages:"
-msgstr "現在の言語:"
-
-#: templates/main/account_settings.html:166
-msgid "No languages selected"
-msgstr "言語が選択されていません"
-
-#: templates/main/account_settings.html:175 templates/main/dashboard.html:97
+#: templates/main/_addon_panel.html:1
 msgid "Addon Installation"
 msgstr "アドオンのインストール"
 
-#: templates/main/account_settings.html:178
-msgid "Need to install your addon in Stremio?"
-msgstr "Stremio にアドオンをインストールしますか？"
+#: templates/main/_addon_panel.html:2
+msgid "Addon for Nuvio/Stremio"
+msgstr "Nuvio/Stremio 用アドオン"
 
-#: templates/main/account_settings.html:185
-msgid "Security"
-msgstr "セキュリティ"
+#: templates/main/_addon_panel.html:3
+msgid "New device? Install the addon with your personal link."
+msgstr "新しいデバイスですか？自分専用のリンクでアドオンをインストールしてください。"
 
-#: templates/main/account_settings.html:188
-msgid "Manage your account security settings:"
-msgstr "アカウントのセキュリティ設定を管理します:"
+#: templates/main/_library.html:10 templates/main/dashboard.html:71
+msgid "Uploaded"
+msgstr "アップロード済み"
 
-#: templates/main/account_settings.html:198
+#: templates/main/_library.html:11 templates/main/dashboard.html:72
+msgid "Selected"
+msgstr "選択済み"
+
+#: templates/main/_library.html:12
+msgid "Votes"
+msgstr "投票"
+
+#: templates/main/_library.html:42
+msgid "Hash Match"
+msgstr "ハッシュ一致"
+
+#: templates/main/_library.html:42 templates/main/content_detail.html:130
+#, python-format
+msgid "Video Hash: %(hash)s"
+msgstr "動画ハッシュ: %(hash)s"
+
+#: templates/main/_library.html:46 templates/main/content_detail.html:18
+msgid "Author:"
+msgstr "作者:"
+
+#: templates/main/account_settings.html:34
+msgid "Setting updated successfully"
+msgstr "設定を更新しました"
+
+#: templates/main/account_settings.html:34
+msgid "Failed to update setting"
+msgstr "設定を更新できませんでした"
+
+#: templates/main/account_settings.html:35
+msgid "Subtitle list in Nuvio/Stremio"
+msgstr "Nuvio/Stremio の字幕リスト"
+
+#: templates/main/account_settings.html:36
+msgid "Return all results"
+msgstr "すべての結果を表示する"
+
+#: templates/main/account_settings.html:36
+msgid "When enabled, all found subtitles will be returned instead of just the best match. Your auto/manual selection stays as #1, additional results appear as separate entries."
+msgstr "有効にすると、最適な字幕だけでなく、見つかったすべての字幕が表示されます。自動または手動の選択は 1 番目のままで、他の結果は別の項目として表示されます。"
+
+#: templates/main/account_settings.html:37
+msgid "Prioritize .ass subtitles"
+msgstr ".ass 字幕を優先する"
+
+#: templates/main/account_settings.html:37
+msgid "When enabled, .ass/.ssa subtitles will appear first in the Nuvio/Stremio subtitle list"
+msgstr "有効にすると、Nuvio/Stremio の字幕リストで .ass/.ssa 字幕が先頭に表示されます"
+
+#: templates/main/account_settings.html:38
+msgid "Prioritize forced subtitles"
+msgstr "強制字幕を優先する"
+
+#: templates/main/account_settings.html:38
+msgid "When enabled, forced/foreign parts subtitles will be prioritized"
+msgstr "有効にすると、強制字幕（外国語部分のみ）が優先されます"
+
+#: templates/main/account_settings.html:39
+msgid "Ignore AI-translated subtitles"
+msgstr "AI 翻訳の字幕を無視する"
+
+#: templates/main/account_settings.html:39
+msgid "When enabled, AI/machine translated subtitles will be completely excluded from auto-selection"
+msgstr "有効にすると、AI 翻訳や機械翻訳の字幕が自動選択から完全に除外されます"
+
+#: templates/main/account_settings.html:40
+msgid "Show no subtitles message"
+msgstr "字幕がない場合にメッセージを表示する"
+
+#: templates/main/account_settings.html:40
+msgid "When enabled, subtitles entry will always appear in Nuvio/Stremio, even if there are no subtitles available"
+msgstr "有効にすると、利用できる字幕がなくても、Nuvio/Stremio に常に字幕の項目が表示されます"
+
+#: templates/main/account_settings.html:43
+#: templates/main/account_settings.html:45
+msgid "Subtitle Providers"
+msgstr "字幕プロバイダー"
+
+#: templates/main/account_settings.html:46
+msgid "Connect to external subtitle providers for enhanced search capabilities."
+msgstr "外部の字幕プロバイダーに接続して、検索を強化できます。"
+
+#: templates/main/account_settings.html:57
+#: templates/main/account_settings.html:58
+msgid "Account Information"
+msgstr "アカウント情報"
+
+#: templates/main/account_settings.html:62
+msgid "Member Since:"
+msgstr "登録日:"
+
+#: templates/main/account_settings.html:67
+#: templates/main/account_settings.html:68
 msgid "Danger Zone"
 msgstr "危険な操作"
 
-#: templates/main/account_settings.html:201
-msgid "Warning:"
-msgstr "警告:"
-
-#: templates/main/account_settings.html:201
-msgid "This action cannot be undone."
-msgstr "この操作は取り消せません。"
-
-#: templates/main/account_settings.html:202
+#: templates/main/account_settings.html:69
 msgid "Deleting your account will permanently remove all your data including uploaded subtitles, selections, and votes."
 msgstr "アカウントを削除すると、アップロードした字幕、選択、投票を含むすべてのデータが完全に削除されます。"
 
-#: templates/main/account_settings.html:204
-#: templates/main/account_settings.html:215
+#: templates/main/account_settings.html:69
+msgid "This action cannot be undone."
+msgstr "この操作は取り消せません。"
+
+#: templates/main/account_settings.html:70
+#: templates/main/account_settings.html:85
 msgid "Delete Account"
 msgstr "アカウントを削除"
 
-#: templates/main/account_settings.html:219
+#: templates/main/account_settings.html:89
 msgid "Are you absolutely sure?"
 msgstr "本当によろしいですか？"
 
-#: templates/main/account_settings.html:220
+#: templates/main/account_settings.html:90
 msgid "This will permanently delete your account and all associated data:"
 msgstr "アカウントと関連するすべてのデータが完全に削除されます:"
 
-#: templates/main/account_settings.html:222
+#: templates/main/account_settings.html:92
 msgid "All uploaded subtitles"
 msgstr "アップロードしたすべての字幕"
 
-#: templates/main/account_settings.html:223
+#: templates/main/account_settings.html:93
 msgid "All subtitle selections"
 msgstr "すべての字幕の選択"
 
-#: templates/main/account_settings.html:224
+#: templates/main/account_settings.html:94
 msgid "All votes"
 msgstr "すべての投票"
 
-#: templates/main/account_settings.html:225
+#: templates/main/account_settings.html:95
 msgid "Activity history"
 msgstr "アクティビティの履歴"
 
-#: templates/main/account_settings.html:226
+#: templates/main/account_settings.html:96
 msgid "Provider connections"
 msgstr "プロバイダーとの接続"
 
-#: templates/main/account_settings.html:228
+#: templates/main/account_settings.html:98
 msgid "This action cannot be undone!"
 msgstr "この操作は取り消せません！"
 
-#: templates/main/account_settings.html:232
+#: templates/main/account_settings.html:102
 #, python-format
 msgid "Type your username %(username)s to confirm:"
 msgstr "確認のため、ユーザー名 %(username)s を入力してください:"
 
-#: templates/main/account_settings.html:240
+#: templates/main/account_settings.html:110
 msgid "Delete My Account"
 msgstr "自分のアカウントを削除"
 
-#: templates/main/configure.html:3
-msgid "Configure Addon"
-msgstr "アドオンを設定"
-
-#: templates/main/configure.html:8
-msgid "Configure Stremio Addon"
-msgstr "Stremio アドオンの設定"
-
 #: templates/main/configure.html:10
-msgid "Follow the instructions below to install the Community Subtitles addon in your Stremio application."
-msgstr "以下の手順に従って、Stremio に Community Subtitles アドオンをインストールしてください。"
-
-#: templates/main/configure.html:19
 msgid "Your Personal Addon Link"
 msgstr "自分専用のアドオンリンク"
 
-#: templates/main/configure.html:25
-msgid "This is your personal addon link. Do not share it with others as it's tied to your account."
-msgstr "これは自分専用のアドオンリンクです。アカウントに紐付いているため、他の人と共有しないでください。"
+#: templates/main/configure.html:13
+msgid "Install in Nuvio"
+msgstr "Nuvio にインストール"
 
-#: templates/main/configure.html:31
-msgid "Copy"
-msgstr "コピー"
-
-#: templates/main/configure.html:38
+#: templates/main/configure.html:14
 msgid "Install in Stremio"
 msgstr "Stremio にインストール"
 
-#: templates/main/configure.html:44
+#: templates/main/configure.html:17
+msgid "Or copy the addon link"
+msgstr "またはアドオンのリンクをコピー"
+
+#: templates/main/configure.html:20
+msgid "Copied"
+msgstr "コピーしました"
+
+#: templates/main/configure.html:20
+msgid "Copy"
+msgstr "コピー"
+
+#: templates/main/configure.html:23
+msgid "This is your personal addon link. Do not share it with others as it's tied to your account."
+msgstr "これは自分専用のアドオンリンクです。アカウントに紐付いているため、他の人と共有しないでください。"
+
+#: templates/main/configure.html:25
 msgid "There was a problem generating your addon link. Please contact support."
 msgstr "アドオンリンクを作成できませんでした。サポートにお問い合わせください。"
 
-#: templates/main/configure.html:52
-msgid "Installation Instructions"
-msgstr "インストール手順"
+#: templates/main/configure.html:28 templates/main/configure.html:29
+msgid "What's next"
+msgstr "次の手順"
 
-#: templates/main/configure.html:57
-msgid "Open Stremio"
-msgstr "Stremio を開く"
-
-#: templates/main/configure.html:57
-msgid "on your device"
-msgstr "（お使いの端末で）"
-
-#: templates/main/configure.html:60
-msgid "Click the \"Install in Stremio\" button"
-msgstr "「Stremio にインストール」ボタンをクリックする"
-
-#: templates/main/configure.html:60
-msgid "above, or copy the addon URL and add it manually in Stremio"
-msgstr "（上のボタン）、またはアドオンの URL をコピーして Stremio に手動で追加する"
-
-#: templates/main/configure.html:63
+#: templates/main/configure.html:31
 msgid "Confirm the installation"
 msgstr "インストールを確認する"
 
-#: templates/main/configure.html:63
-msgid "when prompted by Stremio"
-msgstr "（Stremio に表示されたら）"
+#: templates/main/configure.html:31
+msgid "Nuvio/Stremio will open and ask whether to add the addon."
+msgstr "Nuvio/Stremio が開き、アドオンを追加するか確認されます。"
 
-#: templates/main/configure.html:66
-msgid "Start watching content"
-msgstr "コンテンツを再生する"
+#: templates/main/configure.html:32 templates/main/index.html:70
+msgid "Play a movie or an episode"
+msgstr "映画やエピソードを再生"
 
-#: templates/main/configure.html:66
-msgid "with community subtitles"
-msgstr "（コミュニティの字幕付きで）"
+#: templates/main/configure.html:32 templates/main/index.html:70
+msgid "The subtitle list will include the ones from Community Subtitles."
+msgstr "字幕リストに Community Subtitles の字幕が表示されます。"
 
-#: templates/main/configure.html:76
-msgid "Addon Features"
-msgstr "アドオンの機能"
+#: templates/main/configure.html:33
+msgid "Change the subtitles if needed"
+msgstr "必要に応じて字幕を変更"
 
-#: templates/main/configure.html:82
-msgid "Automatic subtitle detection"
-msgstr "字幕の自動検出"
+#: templates/main/configure.html:33
+msgid "The title you played will be on the dashboard of this site."
+msgstr "再生した作品はこのサイトのダッシュボードに表示されます。"
 
-#: templates/main/configure.html:86
-msgid "Community-contributed subtitles"
-msgstr "コミュニティ提供の字幕"
+#: templates/main/configure.html:38 templates/main/configure.html:39
+msgid "On a TV"
+msgstr "テレビの場合"
 
-#: templates/main/configure.html:90
-msgid "Quality voting system"
-msgstr "品質の投票システム"
+#: templates/main/configure.html:40
+msgid "Copy the link and add it in the addon settings of your player."
+msgstr "リンクをコピーして、プレーヤーのアドオン設定で追加してください。"
 
-#: templates/main/configure.html:94
-msgid "Multiple language support"
-msgstr "多言語対応"
-
-#: templates/main/configure.html:102
+#: templates/main/configure.html:42 templates/main/configure.html:43
 msgid "Need Help?"
 msgstr "お困りですか？"
 
-#: templates/main/configure.html:105
-msgid "If you're having trouble installing the addon, try these steps:"
-msgstr "アドオンをインストールできない場合は、次の手順をお試しください:"
+#: templates/main/configure.html:45
+msgid "Make sure you have the latest version of Nuvio/Stremio"
+msgstr "Nuvio/Stremio が最新バージョンか確認する"
 
-#: templates/main/configure.html:107
-msgid "Make sure you have the latest version of Stremio"
-msgstr "Stremio が最新バージョンか確認する"
+#: templates/main/configure.html:46
+msgid "Try copying the URL and adding it manually in Nuvio/Stremio"
+msgstr "URL をコピーして Nuvio/Stremio に手動で追加する"
 
-#: templates/main/configure.html:108
-msgid "Try copying the URL and adding it manually in Stremio"
-msgstr "URL をコピーして Stremio に手動で追加する"
+#: templates/main/configure.html:47
+msgid "Restart Nuvio/Stremio and try again"
+msgstr "Nuvio/Stremio を再起動してもう一度試す"
 
-#: templates/main/configure.html:109
-msgid "Restart Stremio and try again"
-msgstr "Stremio を再起動してもう一度試す"
+#: templates/main/content_detail.html:7
+#, python-format
+msgid "Subtitles by %(name)s"
+msgstr "%(name)sさんの字幕"
 
-#: templates/main/content_detail.html:23
-msgid "Content Information"
-msgstr "コンテンツ情報"
+#: templates/main/content_detail.html:11 templates/main/index.html:31
+msgid "Matches Current Video"
+msgstr "現在の動画と一致"
 
-#: templates/main/content_detail.html:28
-msgid "Type:"
-msgstr "種類:"
+#: templates/main/content_detail.html:12
+msgid "Different Video Version"
+msgstr "別の動画バージョン"
 
-#: templates/main/content_detail.html:30 templates/main/dashboard.html:63
-#: templates/main/upload_subtitle.html:162
-msgid "Movie"
-msgstr "映画"
+#: templates/main/content_detail.html:13
+msgid "No Hash Specific"
+msgstr "ハッシュの指定なし"
 
-#: templates/main/content_detail.html:30 templates/main/dashboard.html:63
-#: templates/main/upload_subtitle.html:162
-msgid "Series"
-msgstr "シリーズ"
+#: templates/main/content_detail.html:15
+msgid "Hearing Impaired"
+msgstr "聴覚障害者向け"
 
-#: templates/main/content_detail.html:34
-msgid "ID:"
-msgstr "ID:"
+#: templates/main/content_detail.html:19
+msgid "Rating:"
+msgstr "評価:"
 
-#: templates/main/content_detail.html:38
-#: templates/main/selected_subtitles.html:92
-msgid "Video Hash:"
-msgstr "動画ハッシュ:"
+#: templates/main/content_detail.html:20
+msgid "Downloads:"
+msgstr "ダウンロード数:"
 
-#: templates/main/content_detail.html:44
-msgid "Filename:"
-msgstr "ファイル名:"
+#: templates/main/content_detail.html:21
+msgid "Votes:"
+msgstr "投票:"
 
-#: templates/main/content_detail.html:50
-msgid "Season:"
-msgstr "シーズン:"
+#: templates/main/content_detail.html:41 templates/main/content_detail.html:106
+#: templates/main/my_subtitles.html:17
+msgid "Delete Subtitle"
+msgstr "字幕を削除"
 
-#: templates/main/content_detail.html:55
-msgid "Episode:"
-msgstr "エピソード:"
+#: templates/main/content_detail.html:41 templates/main/content_detail.html:106
+msgid "Are you sure you want to delete this subtitle? This action cannot be undone."
+msgstr "この字幕を削除しますか？この操作は取り消せません。"
 
-#: templates/main/content_detail.html:61
-msgid "Year:"
-msgstr "年:"
+#: templates/main/content_detail.html:52
+msgid "Select"
+msgstr "選択"
 
-#: templates/main/content_detail.html:66
-msgid "Runtime:"
-msgstr "再生時間:"
+#: templates/main/content_detail.html:60
+#: templates/main/selected_subtitles.html:6
+#: templates/main/selected_subtitles.html:12
+msgid "Selected Subtitles"
+msgstr "選択した字幕"
+
+#: templates/main/content_detail.html:64 templates/main/index.html:29
+msgid "First in the list in Nuvio/Stremio"
+msgstr "Nuvio/Stremio のリストの先頭"
+
+#: templates/main/content_detail.html:65
+msgid "The others are in the list below them."
+msgstr "その他の字幕はリストのその下に表示されます。"
+
+#: templates/main/content_detail.html:67
+msgid "Nuvio/Stremio will show these subtitles"
+msgstr "Nuvio/Stremio はこの字幕を表示します"
 
 #: templates/main/content_detail.html:71
-msgid "Genres:"
-msgstr "ジャンル:"
-
-#: templates/main/content_detail.html:96
-msgid "Overview"
-msgstr "概要"
-
-#: templates/main/content_detail.html:105
-msgid "Community Subtitles"
-msgstr "コミュニティの字幕"
-
-#: templates/main/content_detail.html:111
-msgid "Reset All Selections"
-msgstr "選択をすべてリセット"
-
-#: templates/main/content_detail.html:111
-msgid "Reset"
-msgstr "リセット"
-
-#: templates/main/content_detail.html:115
-msgid "Upload New"
-msgstr "新しくアップロード"
-
-#: templates/main/content_detail.html:115
-#: templates/main/upload_subtitle.html:197
-msgid "Upload"
-msgstr "アップロード"
-
-#: templates/main/content_detail.html:130
-msgid "Currently Selected"
-msgstr "現在の選択"
-
-#: templates/main/content_detail.html:134
-#: templates/main/content_detail.html:141
 msgid "Auto Selected"
 msgstr "自動選択"
 
-#: templates/main/content_detail.html:136
-#: templates/main/content_detail.html:143
+#: templates/main/content_detail.html:73
 msgid "User Selected"
 msgstr "ユーザーが選択"
 
-#: templates/main/content_detail.html:139
-msgid "Provider"
-msgstr "プロバイダー"
+#: templates/main/content_detail.html:94
+msgid "Link this subtitle to the current video version for the community"
+msgstr "コミュニティのために、この字幕を現在の動画バージョンにリンクする"
 
-#: templates/main/content_detail.html:170
-msgid "No subtitle selected for this language."
-msgstr "この言語の字幕は選択されていません。"
+#: templates/main/content_detail.html:94
+msgid "They fit my file"
+msgstr "自分のファイルに合う"
 
-#: templates/main/content_detail.html:218
-msgid "No community subtitles available for this content yet."
-msgstr "このコンテンツにはまだコミュニティの字幕がありません。"
+#: templates/main/content_detail.html:97
+msgid "Download"
+msgstr "ダウンロード"
 
-#: templates/main/content_detail.html:220
+#: templates/main/content_detail.html:102
+#: templates/main/selected_subtitles.html:31
+msgid "Reset choice"
+msgstr "選択をリセット"
+
+#: templates/main/content_detail.html:118
+msgid "Content Information"
+msgstr "コンテンツ情報"
+
+#: templates/main/content_detail.html:126
+msgid "Your file:"
+msgstr "あなたのファイル:"
+
+#: templates/main/content_detail.html:137
+#: templates/main/upload_subtitle.html:76
+msgid "Subtitle Language"
+msgstr "字幕の言語"
+
+#: templates/main/content_detail.html:145
+msgid "No languages selected"
+msgstr "言語が選択されていません"
+
+#: templates/main/content_detail.html:157
+msgid "No subtitles in this language yet"
+msgstr "この言語の字幕はまだありません"
+
+#: templates/main/content_detail.html:158
 msgid "Be the first to upload subtitles"
 msgstr "最初の字幕をアップロードしましょう"
 
-#: templates/main/content_detail.html:229
-msgid "Provider Results"
-msgstr "プロバイダーの検索結果"
+#: templates/main/content_detail.html:162
+#: templates/main/content_detail.html:164
+msgid "Other subtitles"
+msgstr "その他の字幕"
 
-#: templates/main/content_detail.html:265
-msgid "No subtitles found from providers for your criteria and preferred languages."
-msgstr "優先する言語で条件に合う字幕はプロバイダーで見つかりませんでした。"
+#: templates/main/content_detail.html:167
+msgid "Source"
+msgstr "提供元"
 
-#: templates/main/content_detail.html:265
+#: templates/main/content_detail.html:168
+#: templates/main/upload_subtitle.html:21
+msgid "All"
+msgstr "すべて"
+
+#: templates/main/content_detail.html:183
+msgid "The community has not added any other subtitles here yet."
+msgstr "コミュニティからの字幕は、ここにはまだ他にありません。"
+
+#: templates/main/content_detail.html:183
+msgid "Add yours"
+msgstr "自分の字幕を追加"
+
+#: templates/main/content_detail.html:188
+msgid "Providers"
+msgstr "プロバイダー"
+
+#: templates/main/content_detail.html:193
+#, python-brace-format
+msgid "Show the rest ({n})"
+msgstr "残りを表示 ({n})"
+
+#: templates/main/content_detail.html:195
+msgid "You have no connected providers."
+msgstr "接続済みのプロバイダーはありません。"
+
+#: templates/main/content_detail.html:195
 msgid "Configure providers in your account settings"
 msgstr "アカウント設定でプロバイダーを設定すると、"
 
-#: templates/main/content_detail.html:265
-msgid "to see results here."
-msgstr "ここに結果が表示されます。"
+#: templates/main/content_detail.html:197
+msgid "No subtitles found from providers for your criteria and preferred languages."
+msgstr "優先する言語で条件に合う字幕はプロバイダーで見つかりませんでした。"
+
+#: templates/main/dashboard.html:8
+#, python-format
+msgid "Hi, %(username)s"
+msgstr "こんにちは、%(username)sさん"
 
 #: templates/main/dashboard.html:8
 msgid "Your Dashboard"
 msgstr "ダッシュボード"
 
-#: templates/main/dashboard.html:11
-#, python-format
-msgid "Welcome back, %(username)s! Here's your recent activity and subtitle history."
-msgstr "おかえりなさい、%(username)s さん。最近のアクティビティと字幕の履歴です。"
+#: templates/main/dashboard.html:14 templates/main/dashboard.html:17
+msgid "Last played"
+msgstr "最後に再生"
 
-#: templates/main/dashboard.html:13
-msgid "Welcome back, Guest! Here's your recent activity and subtitle history."
-msgstr "おかえりなさい、ゲストさん。最近のアクティビティと字幕の履歴です。"
+#: templates/main/dashboard.html:22
+msgid "Choose subtitles"
+msgstr "字幕を選ぶ"
 
-#: templates/main/dashboard.html:23
-msgid "Recent Activity"
-msgstr "最近のアクティビティ"
+#: templates/main/dashboard.html:24 templates/main/dashboard.html:58
+msgid "Delete Activity"
+msgstr "アクティビティを削除"
 
-#: templates/main/dashboard.html:24
-msgid "Elements:"
-msgstr "件数:"
+#: templates/main/dashboard.html:24 templates/main/dashboard.html:58
+msgid "Are you sure you want to delete this activity record?"
+msgstr "このアクティビティの記録を削除しますか？"
 
-#: templates/main/dashboard.html:27
+#: templates/main/dashboard.html:30
+msgid "Nothing has been played yet"
+msgstr "まだ何も再生されていません"
+
+#: templates/main/dashboard.html:31
+msgid "Install the addon and play a movie or an episode in Nuvio/Stremio. It will show up here and you will be able to change its subtitles."
+msgstr "アドオンをインストールして、Nuvio/Stremio で映画やエピソードを再生してください。ここに表示され、字幕を変更できます。"
+
+#: templates/main/dashboard.html:40 templates/main/dashboard.html:42
+msgid "Earlier"
+msgstr "それ以前"
+
+#: templates/main/dashboard.html:63
 #, python-format
 msgid "We store only your last %(max)s activities."
 msgstr "直近 %(max)s 件のアクティビティのみ保存されます。"
 
-#: templates/main/dashboard.html:70
-msgid "Are you sure you want to delete this activity record?"
-msgstr "このアクティビティの記録を削除しますか？"
+#: templates/main/dashboard.html:68 templates/main/dashboard.html:69
+msgid "Your subtitles"
+msgstr "あなたの字幕"
 
-#: templates/main/dashboard.html:72
-msgid "Delete Activity"
-msgstr "アクティビティを削除"
-
-#: templates/main/dashboard.html:87
-msgid "No recent activity found. Start watching content in Stremio with the addon installed!"
-msgstr "最近のアクティビティはありません。アドオンをインストールして、Stremio でコンテンツを再生してみましょう。"
-
-#: templates/main/dashboard.html:100
-msgid "Install the addon in Stremio to start using community subtitles:"
-msgstr "コミュニティの字幕を使うには、Stremio にアドオンをインストールしてください:"
-
-#: templates/main/dashboard.html:107
-msgid "Your Stats"
-msgstr "統計"
-
-#: templates/main/dashboard.html:112
-msgid "Uploaded Subtitles"
-msgstr "アップロードした字幕"
-
-#: templates/main/dashboard.html:116 templates/main/selected_subtitles.html:4
-#: templates/main/selected_subtitles.html:9
-msgid "Selected Subtitles"
-msgstr "選択した字幕"
-
-#: templates/main/dashboard.html:120
+#: templates/main/dashboard.html:73
 msgid "Votes Cast"
 msgstr "投票数"
 
-#: templates/main/index.html:7
-msgid "Stremio Community Subtitles Addon"
-msgstr "Stremio Community Subtitles アドオン"
+#: templates/main/index.html:8
+msgid "Community subtitles in Nuvio/Stremio"
+msgstr "Nuvio/Stremio でコミュニティの字幕を"
 
 #: templates/main/index.html:11
-msgid "Find, share, and vote on subtitles provided by the community for Stremio. Log in or register to get started and receive your personalized addon installation link."
-msgstr "コミュニティが提供する Stremio 用の字幕を探して、共有して、投票しましょう。ログインまたは登録すると、自分専用のアドオンのインストールリンクを取得できます。"
+msgid "Find, share, and vote on subtitles provided by the community for Nuvio/Stremio. Log in or register to get started and receive your personalized addon installation link."
+msgstr "コミュニティが提供する Nuvio/Stremio 用の字幕を探して、共有して、投票しましょう。ログインまたは登録すると、自分専用のアドオンのインストールリンクを取得できます。"
 
 #: templates/main/index.html:13
-msgid "Find, share, and vote on subtitles provided by the community for Stremio. Log in to get started and receive your personalized addon installation link."
-msgstr "コミュニティが提供する Stremio 用の字幕を探して、共有して、投票しましょう。ログインすると、自分専用のアドオンのインストールリンクを取得できます。"
+msgid "Find, share, and vote on subtitles provided by the community for Nuvio/Stremio. Log in to get started and receive your personalized addon installation link."
+msgstr "コミュニティが提供する Nuvio/Stremio 用の字幕を探して、共有して、投票しましょう。ログインすると、自分専用のアドオンのインストールリンクを取得できます。"
 
-#: templates/main/index.html:30
+#: templates/main/index.html:43
 msgid "Find Subtitles"
 msgstr "字幕を探す"
 
-#: templates/main/index.html:31
-msgid "Easily find subtitles for your favorite movies and TV shows directly in Stremio."
-msgstr "お気に入りの映画やテレビ番組の字幕を Stremio で直接、簡単に見つけられます。"
+#: templates/main/index.html:44
+msgid "Easily find subtitles for your favorite movies and TV shows directly in Nuvio/Stremio."
+msgstr "お気に入りの映画やテレビ番組の字幕を Nuvio/Stremio で直接、簡単に見つけられます。"
 
-#: templates/main/index.html:39
+#: templates/main/index.html:48
 msgid "Share Subtitles"
 msgstr "字幕を共有する"
 
-#: templates/main/index.html:40
+#: templates/main/index.html:49
 msgid "Upload and share your subtitles with the community to help others enjoy content in their language."
 msgstr "字幕をアップロードしてコミュニティと共有し、他の人が自分の言語で楽しめるようにしましょう。"
 
-#: templates/main/index.html:48
+#: templates/main/index.html:53
 msgid "Vote on Quality"
 msgstr "品質に投票する"
 
-#: templates/main/index.html:49
+#: templates/main/index.html:54
 msgid "Vote on subtitles to help others find the best quality translations for their viewing experience."
 msgstr "字幕に投票して、他の人がよりよい翻訳を見つけられるようにしましょう。"
 
-#: templates/main/index.html:57
+#: templates/main/index.html:59
+msgid "You can also connect other providers"
+msgstr "他のプロバイダーも接続できます"
+
+#: templates/main/index.html:64
 msgid "How It Works"
 msgstr "使い方"
 
-#: templates/main/index.html:64
-msgid "Register for an account"
-msgstr "アカウントを登録する"
-
-#: templates/main/index.html:66
-msgid "Install the addon in Stremio using your personal link"
-msgstr "自分専用のリンクで Stremio にアドオンをインストールする"
-
 #: templates/main/index.html:67
-msgid "Start watching content with community subtitles"
-msgstr "コミュニティの字幕でコンテンツを楽しむ"
+msgid "Choose the languages you watch in."
+msgstr "視聴する言語を選んでください。"
 
-#: templates/main/index.html:68
+#: templates/main/index.html:69
+msgid "Install the addon in Nuvio/Stremio using your personal link"
+msgstr "自分専用のリンクで Nuvio/Stremio にアドオンをインストールする"
+
+#: templates/main/index.html:71
+msgid "Add something of your own"
+msgstr "自分の字幕を追加"
+
+#: templates/main/index.html:71
 msgid "Upload your own subtitles or vote on existing ones"
 msgstr "自分の字幕をアップロードするか、既存の字幕に投票する"
 
-#: templates/main/my_subtitles.html:11
-msgid "Manage all subtitles you've submitted to the community."
-msgstr "コミュニティに提供したすべての字幕を管理します。"
+#: templates/main/my_subtitles.html:12
+msgid "Uploaded Subtitles"
+msgstr "アップロードした字幕"
 
-#: templates/main/my_subtitles.html:51
-#: templates/main/selected_subtitles.html:58
-#: templates/main/voted_subtitles.html:56
-msgid "Author:"
-msgstr "作者:"
-
-#: templates/main/my_subtitles.html:65
-#, python-format
-msgid "%(votes)s votes"
-msgstr "%(votes)s 票"
-
-#: templates/main/my_subtitles.html:80
+#: templates/main/my_subtitles.html:17
 msgid "Are you sure you want to delete this subtitle?"
 msgstr "この字幕を削除しますか？"
 
-#: templates/main/my_subtitles.html:82
-#: templates/main/selected_subtitles.html:110
-msgid "Delete"
-msgstr "削除"
-
-#: templates/main/my_subtitles.html:104
+#: templates/main/my_subtitles.html:24
 msgid "No Subtitles Yet"
 msgstr "字幕はまだありません"
 
-#: templates/main/my_subtitles.html:105
+#: templates/main/my_subtitles.html:24
 msgid "You haven't uploaded any subtitles yet."
 msgstr "まだ字幕をアップロードしていません。"
 
-#: templates/main/my_subtitles.html:107
+#: templates/main/my_subtitles.html:25
 msgid "Upload Your First Subtitle"
 msgstr "最初の字幕をアップロードする"
 
-#: templates/main/selected_subtitles.html:11
-msgid "View and manage all subtitles you've selected for your videos."
-msgstr "動画用に選択したすべての字幕を確認、管理します。"
-
-#: templates/main/selected_subtitles.html:21
-#: templates/main/selected_subtitles.html:128
-msgid "My Selected Subtitles"
-msgstr "選択した字幕"
-
-#: templates/main/selected_subtitles.html:60
-msgid "Votes:"
-msgstr "投票:"
-
-#: templates/main/selected_subtitles.html:97
-msgid "Selected:"
-msgstr "選択日時:"
-
-#: templates/main/selected_subtitles.html:108
+#: templates/main/selected_subtitles.html:31
 msgid "Are you sure you want to delete this selection?"
 msgstr "この選択を削除しますか？"
 
-#: templates/main/selected_subtitles.html:132
+#: templates/main/selected_subtitles.html:38
 msgid "No Selections Yet"
 msgstr "選択はまだありません"
 
-#: templates/main/selected_subtitles.html:133
+#: templates/main/selected_subtitles.html:38
 msgid "You haven't selected any subtitles yet."
 msgstr "まだ字幕を選択していません。"
 
@@ -1627,10 +1541,6 @@ msgstr "タイトル、ID、または IMDb か Kitsu のリンク"
 msgid "Type"
 msgstr "種類"
 
-#: templates/main/upload_subtitle.html:21
-msgid "All"
-msgstr "すべて"
-
 #: templates/main/upload_subtitle.html:22
 msgid "Movies"
 msgstr "映画"
@@ -1638,11 +1548,6 @@ msgstr "映画"
 #: templates/main/upload_subtitle.html:23
 msgid "TV series"
 msgstr "テレビシリーズ"
-
-#: templates/main/upload_subtitle.html:24
-#: templates/main/upload_subtitle.html:162
-msgid "Anime"
-msgstr "アニメ"
 
 #: templates/main/upload_subtitle.html:27
 msgid "Recently watched"
@@ -1690,10 +1595,6 @@ msgstr "エピソード"
 msgid "Details"
 msgstr "詳細"
 
-#: templates/main/upload_subtitle.html:76
-msgid "Subtitle Language"
-msgstr "字幕の言語"
-
 #: templates/main/upload_subtitle.html:79
 msgid "Your languages"
 msgstr "自分の言語"
@@ -1731,230 +1632,198 @@ msgstr "コンテンツに戻る"
 msgid "Another title"
 msgstr "別のタイトル"
 
-#: templates/main/upload_subtitle.html:163
+#: templates/main/upload_subtitle.html:164
 #, python-brace-format
 msgid "Seasons: {n}"
 msgstr "シーズン数: {n}"
 
-#: templates/main/upload_subtitle.html:164
+#: templates/main/upload_subtitle.html:165
 #, python-brace-format
 msgid "Episodes: {n}"
 msgstr "エピソード数: {n}"
 
-#: templates/main/upload_subtitle.html:165
-#, python-brace-format
-msgid "Season {season}, episode {episode}"
-msgstr "シーズン {season}、エピソード {episode}"
-
-#: templates/main/upload_subtitle.html:166
-#, python-brace-format
-msgid "Episode {episode}"
-msgstr "エピソード {episode}"
-
-#: templates/main/upload_subtitle.html:167
-#, python-brace-format
-msgid "Season {season}"
-msgstr "シーズン {season}"
-
-#: templates/main/upload_subtitle.html:168
+#: templates/main/upload_subtitle.html:169
 msgid "Specials"
 msgstr "スペシャル"
 
-#: templates/main/upload_subtitle.html:169
+#: templates/main/upload_subtitle.html:170
 msgid "Several seasons"
 msgstr "複数のシーズン"
 
-#: templates/main/upload_subtitle.html:170
+#: templates/main/upload_subtitle.html:171
 msgid "Change title"
 msgstr "タイトルを変更"
 
-#: templates/main/upload_subtitle.html:171
+#: templates/main/upload_subtitle.html:172
 #, python-brace-format
 msgid "Nothing matches \"{query}\". Try the original title or paste a link from IMDb or Kitsu."
 msgstr "「{query}」に一致するものはありません。原題で試すか、IMDb または Kitsu のリンクを貼り付けてください。"
 
-#: templates/main/upload_subtitle.html:172
+#: templates/main/upload_subtitle.html:173
 #, python-brace-format
 msgid "Nothing of this type matches \"{query}\"."
 msgstr "この種類で「{query}」に一致するものはありません。"
 
-#: templates/main/upload_subtitle.html:173
+#: templates/main/upload_subtitle.html:174
 msgid "Something went wrong. Refresh the page and try again."
 msgstr "問題が発生しました。ページを再読み込みしてもう一度お試しください。"
 
-#: templates/main/upload_subtitle.html:174
+#: templates/main/upload_subtitle.html:175
 msgid "No connection to the server. Try again in a moment."
 msgstr "サーバーに接続できません。しばらくしてからもう一度お試しください。"
 
-#: templates/main/upload_subtitle.html:175
+#: templates/main/upload_subtitle.html:176
 msgid "Drop the subtitle file here"
 msgstr "ここに字幕ファイルをドロップ"
 
-#: templates/main/upload_subtitle.html:176
+#: templates/main/upload_subtitle.html:177
 msgid "Drop an episode or an archive with the season here"
 msgstr "ここにエピソードまたはシーズンのアーカイブをドロップ"
 
-#: templates/main/upload_subtitle.html:177
+#: templates/main/upload_subtitle.html:178
 msgid "We will recognize the encoding and the video version."
 msgstr "文字コードと動画バージョンは自動で認識します。"
 
-#: templates/main/upload_subtitle.html:178
+#: templates/main/upload_subtitle.html:179
 msgid "Episodes are matched by file names. You can also choose several files at once."
 msgstr "エピソードはファイル名から照合されます。複数のファイルを一度に選択することもできます。"
 
-#: templates/main/upload_subtitle.html:179
+#: templates/main/upload_subtitle.html:180
 #, python-brace-format
 msgid "These files are too large. The limit is {size} MB."
 msgstr "ファイルが大きすぎます。上限は {size} MB です。"
 
-#: templates/main/upload_subtitle.html:180
+#: templates/main/upload_subtitle.html:181
 #, python-brace-format
 msgid "This file type is not supported: {name}"
 msgstr "このファイル形式には対応していません: {name}"
 
-#: templates/main/upload_subtitle.html:181
+#: templates/main/upload_subtitle.html:182
 #, python-brace-format
 msgid "Files: {n}"
 msgstr "ファイル数: {n}"
 
-#: templates/main/upload_subtitle.html:182
+#: templates/main/upload_subtitle.html:183
 msgid "Ready to upload"
 msgstr "アップロードの準備ができました"
 
-#: templates/main/upload_subtitle.html:183
+#: templates/main/upload_subtitle.html:184
 #, python-brace-format
 msgid "Matched files: {n} of {total}"
 msgstr "照合できたファイル: {total} 件中 {n} 件"
 
-#: templates/main/upload_subtitle.html:184
+#: templates/main/upload_subtitle.html:185
 #, python-brace-format
 msgid "Episodes covered: {n} of {total}"
 msgstr "揃っているエピソード: {total} 話中 {n} 話"
 
-#: templates/main/upload_subtitle.html:185
+#: templates/main/upload_subtitle.html:186
 msgid "All episodes covered"
 msgstr "すべてのエピソードが揃っています"
 
-#: templates/main/upload_subtitle.html:186
+#: templates/main/upload_subtitle.html:187
 msgid "Skip this file"
 msgstr "このファイルをスキップ"
 
-#: templates/main/upload_subtitle.html:187
+#: templates/main/upload_subtitle.html:188
 msgid "Episode not recognized"
 msgstr "エピソードを認識できません"
 
-#: templates/main/upload_subtitle.html:188
+#: templates/main/upload_subtitle.html:189
 msgid "Skipped, a different language"
 msgstr "スキップ（別の言語）"
 
-#: templates/main/upload_subtitle.html:189
+#: templates/main/upload_subtitle.html:190
 msgid "Skipped"
 msgstr "スキップ"
 
-#: templates/main/upload_subtitle.html:190
+#: templates/main/upload_subtitle.html:191
 msgid "Another file has this episode too"
 msgstr "同じエピソードのファイルが他にもあります"
 
-#: templates/main/upload_subtitle.html:191
+#: templates/main/upload_subtitle.html:192
 #, python-brace-format
 msgid "Files without an episode that will be skipped: {n}"
 msgstr "エピソードが不明なためスキップされるファイル: {n}"
 
-#: templates/main/upload_subtitle.html:192
+#: templates/main/upload_subtitle.html:193
 #, python-brace-format
 msgid "Episode for the file {name}"
 msgstr "ファイル {name} のエピソード"
 
-#: templates/main/upload_subtitle.html:193
+#: templates/main/upload_subtitle.html:194
 #, python-brace-format
 msgid "Season for the file {name}"
 msgstr "ファイル {name} のシーズン"
 
-#: templates/main/upload_subtitle.html:194
+#: templates/main/upload_subtitle.html:195
 msgid "Read from the file name, you can correct it."
 msgstr "ファイル名から読み取りました。修正できます。"
 
-#: templates/main/upload_subtitle.html:195
+#: templates/main/upload_subtitle.html:196
 msgid "Leave empty to use the name of each file."
 msgstr "空欄の場合は各ファイルの名前を使用します。"
 
-#: templates/main/upload_subtitle.html:196
+#: templates/main/upload_subtitle.html:197
 msgid "Name of each file"
 msgstr "各ファイルの名前"
 
 #: templates/main/upload_subtitle.html:198
+msgid "Upload"
+msgstr "アップロード"
+
+#: templates/main/upload_subtitle.html:199
 msgid "Uploading..."
 msgstr "アップロード中..."
 
-#: templates/main/upload_subtitle.html:199
+#: templates/main/upload_subtitle.html:200
 msgid "Subtitles uploaded"
 msgstr "字幕をアップロードしました"
 
-#: templates/main/upload_subtitle.html:200
+#: templates/main/upload_subtitle.html:201
 msgid "Nothing was uploaded"
 msgstr "何もアップロードされませんでした"
 
-#: templates/main/upload_subtitle.html:201
+#: templates/main/upload_subtitle.html:202
 #, python-brace-format
 msgid "Added: {n}"
 msgstr "追加: {n}"
 
-#: templates/main/upload_subtitle.html:202
+#: templates/main/upload_subtitle.html:203
 #, python-brace-format
 msgid "Already in the database: {n}"
 msgstr "登録済み: {n}"
 
-#: templates/main/upload_subtitle.html:203
+#: templates/main/upload_subtitle.html:204
 #, python-brace-format
 msgid "Not added: {n}"
 msgstr "追加できませんでした: {n}"
 
-#: templates/main/upload_subtitle.html:204
-msgid "They are already selected on your account, so Stremio will show them next time you play it."
-msgstr "アカウントですでに選択されているため、次回の再生時に Stremio に表示されます。"
-
 #: templates/main/upload_subtitle.html:205
+msgid "They are already selected on your account, so Nuvio/Stremio will show them next time you play it."
+msgstr "アカウントですでに選択されているため、次回の再生時に Nuvio/Stremio に表示されます。"
+
+#: templates/main/upload_subtitle.html:206
 msgid "Subtitle uploaded, but failed to auto-select."
 msgstr "字幕をアップロードしましたが、自動選択できませんでした。"
 
-#: templates/main/upload_subtitle.html:206
+#: templates/main/upload_subtitle.html:207
 msgid "Upload another season"
 msgstr "別のシーズンをアップロード"
 
-#: templates/main/upload_subtitle.html:207
+#: templates/main/upload_subtitle.html:208
 msgid "Upload another file"
 msgstr "別のファイルをアップロード"
 
-#: templates/main/voted_subtitles.html:4 templates/main/voted_subtitles.html:9
+#: templates/main/voted_subtitles.html:6 templates/main/voted_subtitles.html:12
 msgid "Voted Subtitles"
 msgstr "投票した字幕"
 
-#: templates/main/voted_subtitles.html:11
-msgid "View and manage all your subtitle votes."
-msgstr "字幕への投票をすべて確認、管理します。"
-
-#: templates/main/voted_subtitles.html:21
-#: templates/main/voted_subtitles.html:100
-msgid "My Voted Subtitles"
-msgstr "自分が投票した字幕"
-
-#: templates/main/voted_subtitles.html:58
-msgid "Total Votes:"
-msgstr "総投票数:"
-
-#: templates/main/voted_subtitles.html:73
-msgid "Your Vote:"
-msgstr "自分の投票:"
-
-#: templates/main/voted_subtitles.html:76
-msgid "Voted:"
-msgstr "投票日時:"
-
-#: templates/main/voted_subtitles.html:104
+#: templates/main/voted_subtitles.html:30
 msgid "No Votes Yet"
 msgstr "投票はまだありません"
 
-#: templates/main/voted_subtitles.html:105
+#: templates/main/voted_subtitles.html:30
 msgid "You haven't voted on any subtitles yet."
 msgstr "まだどの字幕にも投票していません。"
 
@@ -2005,8 +1874,8 @@ msgid "SubDL API page"
 msgstr "SubDL の API ページ"
 
 #: templates/providers/subdl_form.html:18
-msgid "SubDL returns ZIP files that may contain ASS format. This option will always add an ass entry in Stremio, even if there are no .ass subtitles in the .zip."
-msgstr "SubDL は ZIP ファイルを返し、その中に ASS 形式が含まれることがあります。このオプションを使うと、.zip に .ass 字幕がなくても、Stremio に常に ASS の項目が追加されます。"
+msgid "SubDL returns ZIP files that may contain ASS format. This option will always add an ass entry in Nuvio/Stremio, even if there are no .ass subtitles in the .zip."
+msgstr "SubDL は ZIP ファイルを返し、その中に ASS 形式が含まれることがあります。このオプションを使うと、.zip に .ass 字幕がなくても、Nuvio/Stremio に常に ASS の項目が追加されます。"
 
 #: templates/providers/subdl_form.html:25
 #: templates/providers/subsource_form.html:23
@@ -2030,8 +1899,8 @@ msgid "SubSource API page"
 msgstr "SubSource の API ページ"
 
 #: templates/providers/subsource_form.html:16
-msgid "SubSource returns ZIP files that may contain ASS format. This option will always add an ass entry in Stremio, even if there are no .ass subtitles in the .zip."
-msgstr "SubSource は ZIP ファイルを返し、その中に ASS 形式が含まれることがあります。このオプションを使うと、.zip に .ass 字幕がなくても、Stremio に常に ASS の項目が追加されます。"
+msgid "SubSource returns ZIP files that may contain ASS format. This option will always add an ass entry in Nuvio/Stremio, even if there are no .ass subtitles in the .zip."
+msgstr "SubSource は ZIP ファイルを返し、その中に ASS 形式が含まれることがあります。このオプションを使うと、.zip に .ass 字幕がなくても、Nuvio/Stremio に常に ASS の項目が追加されます。"
 
 #: templates/providers/subsource_form.html:23
 msgid "SubSource offers API access for subtitle downloads. Check their website for current limits."
@@ -2050,7 +1919,7 @@ msgid "is a Romanian subtitle database. It primarily offers Romanian subtitles, 
 msgstr "はルーマニアの字幕データベースです。主にルーマニア語の字幕を提供していますが、英語、イタリア語、フランス語、ドイツ語、ハンガリー語、ギリシャ語、ポルトガル語、スペイン語にも対応しています。"
 
 #: templates/providers/subtitledb_form.html:4
-msgid "is a free subtitle database. No authentication required — just click Connect to activate."
+msgid "is a free subtitle database. No authentication required - just click Connect to activate."
 msgstr "は無料の字幕データベースです。認証は不要で、「接続」をクリックするだけで有効になります。"
 
 #: templates/providers/subtitledb_form.html:7

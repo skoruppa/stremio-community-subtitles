@@ -1,22 +1,18 @@
+
 msgid ""
 msgstr ""
-"Project-Id-Version: stremio-community-subtitles\n"
+"Project-Id-Version:  stremio-community-subtitles\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-12-28 01:36+0100\n"
-"PO-Revision-Date: 2026-12-28 00:40\n"
+"POT-Creation-Date: 2026-12-28 02:31+0100\n"
+"PO-Revision-Date: 2026-12-28 00:40+0000\n"
 "Last-Translator: \n"
+"Language: it_IT\n"
 "Language-Team: Italian\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
 "MIME-Version: 1.0\n"
-"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Type: text/plain; charset=utf-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Generated-By: Babel 2.18.0\n"
-"Plural-Forms: nplurals=2; plural=(n != 1);\n"
-"X-Crowdin-Project: stremio-community-subtitles\n"
-"X-Crowdin-Project-ID: 872640\n"
-"X-Crowdin-Language: it\n"
-"X-Crowdin-File: messages.pot\n"
-"X-Crowdin-File-ID: 4\n"
-"Language: it_IT\n"
 
 #: app/email.py:125
 msgid "Stremio Community Subtitles - Confirm Your Email"
@@ -50,13 +46,22 @@ msgstr "Nome utente"
 msgid "Confirm Password"
 msgstr "Conferma password"
 
-#: app/forms.py:21 app/forms.py:64
+#: app/forms.py:21 app/forms.py:64 templates/main/account_settings.html:19
+#: templates/main/account_settings.html:21
 msgid "Preferred Subtitle Languages"
 msgstr "Lingue sottotitoli preferite"
 
-#: app/forms.py:22 templates/base.html:219 templates/main/index.html:19
+#: app/forms.py:22 templates/base.html:219
 msgid "Register"
 msgstr "Registrati"
+
+#: app/forms.py:33
+msgid "Username already taken. Please choose a different one."
+msgstr "Questo nome utente è già in uso. Scegline un altro."
+
+#: app/forms.py:39
+msgid "Email already registered. Please use a different email or sign in."
+msgstr "Questa email è già registrata. Usane un'altra o accedi."
 
 #: app/forms.py:46
 msgid "Current Password"
@@ -70,8 +75,9 @@ msgstr "Nuova password"
 msgid "Confirm New Password"
 msgstr "Conferma nuova password"
 
-#: app/forms.py:49 templates/auth/change_password.html:11
-#: templates/main/account_settings.html:191
+#: app/forms.py:49 templates/auth/change_password.html:4
+#: templates/auth/change_password.html:9
+#: templates/main/account_settings.html:64
 msgid "Change Password"
 msgstr "Cambia password"
 
@@ -79,7 +85,8 @@ msgstr "Cambia password"
 msgid "Request Password Reset"
 msgstr "Chiedi di reimpostare la password"
 
-#: app/forms.py:60 templates/auth/reset_password_request.html:11
+#: app/forms.py:60 templates/auth/reset_password_request.html:4
+#: templates/auth/reset_password_request.html:9
 #: templates/email/reset_password.html:54
 msgid "Reset Password"
 msgstr "Reimposta password"
@@ -244,47 +251,47 @@ msgstr "Il link di reset non è valido o è scaduto."
 msgid "Your password has been reset."
 msgstr "La tua password è stata reimpostata."
 
-#: app/routes/content.py:227
+#: app/routes/content.py:235
 msgid "An error occurred while searching for subtitles."
 msgstr "Si è verificato un errore durante la ricerca dei sottotitoli."
 
-#: app/routes/main.py:24 app/routes/main.py:90
+#: app/routes/main.py:24 app/routes/main.py:89
 msgid "Please log in to access this page."
 msgstr "Esegui l’accesso per entrare in questa pagina."
 
-#: app/routes/main.py:188
+#: app/routes/main.py:190
 msgid "Preferred languages updated successfully!"
 msgstr "Lingue preferite aggiornate con successo!"
 
-#: app/routes/main.py:193
+#: app/routes/main.py:195
 msgid "Failed to update language."
 msgstr "Impossibile aggiornare la lingua."
 
-#: app/routes/main.py:225
+#: app/routes/main.py:227
 msgid "Activity record not found."
 msgstr "Registro attività non trovato."
 
-#: app/routes/main.py:235
+#: app/routes/main.py:237
 msgid "You do not have permission to delete this activity record."
 msgstr "Non hai i permessi per eliminare questa attività."
 
-#: app/routes/main.py:241
+#: app/routes/main.py:243
 msgid "Activity record deleted successfully."
 msgstr "Registro attività eliminato con successo."
 
-#: app/routes/main.py:245
+#: app/routes/main.py:247
 msgid "Error deleting activity record. Please try again."
 msgstr "Errore durante l'eliminazione del registro attività. Riprova."
 
-#: app/routes/main.py:263
+#: app/routes/main.py:265
 msgid "Username confirmation does not match. Account not deleted."
 msgstr "La conferma del nome utente non corrisponde. Account non eliminato."
 
-#: app/routes/main.py:284
+#: app/routes/main.py:286
 msgid "Your account has been permanently deleted."
 msgstr "Il tuo account è stato eliminato definitivamente."
 
-#: app/routes/main.py:290
+#: app/routes/main.py:292
 msgid "Error deleting account. Please try again or contact support."
 msgstr "Errore nell'eliminazione dell'account. Riprova o contatta l'assistenza."
 
@@ -369,7 +376,7 @@ msgstr "Questi sottotitoli sono già collegati a questa versione del video"
 msgid "Subtitle successfully linked to this video version!"
 msgstr "Sottotitoli collegati con successo a questa versione del video!"
 
-#: app/routes/providers.py:356 app/routes/subtitles.py:1087
+#: app/routes/providers.py:356 app/routes/subtitles.py:1088
 msgid "Error linking subtitle"
 msgstr "Errore nel collegamento dei sottotitoli"
 
@@ -385,146 +392,134 @@ msgstr "Il sottotitolo non corrisponde a questo contenuto"
 msgid "This subtitle is already linked to your video version"
 msgstr "Questo sottotitolo è già collegato alla tua versione del video"
 
-#: app/routes/subtitles.py:1081
+#: app/routes/subtitles.py:1082
 msgid "Subtitle linked to your video version. It will now auto-select for others with the same file."
 msgstr "Sottotitolo collegato alla tua versione del video. Ora verrà selezionato automaticamente per chi ha lo stesso file."
 
-#: app/routes/subtitles.py:1139
+#: app/routes/subtitles.py:1140
 msgid "Subtitle selection updated."
 msgstr "Selezione dei sottotitoli aggiornata."
 
-#: app/routes/subtitles.py:1143
+#: app/routes/subtitles.py:1144
 msgid "Error updating subtitle selection."
 msgstr "Errore nell'aggiornamento della selezione dei sottotitoli."
 
-#: app/routes/subtitles.py:1165
+#: app/routes/subtitles.py:1166
 msgid "Voting is not available for this type of subtitle."
 msgstr "Il voto non è disponibile per questo tipo di sottotitoli."
 
-#: app/routes/subtitles.py:1180 templates/main/content_detail.html:328
-#: templates/main/my_subtitles.html:142
-#: templates/main/selected_subtitles.html:168
-#: templates/main/voted_subtitles.html:140
+#: app/routes/subtitles.py:1181 templates/_ui.html:72
 msgid "Vote removed."
 msgstr "Voto rimosso."
 
-#: app/routes/subtitles.py:1185 templates/main/content_detail.html:330
-#: templates/main/my_subtitles.html:144
-#: templates/main/selected_subtitles.html:170
-#: templates/main/voted_subtitles.html:142
+#: app/routes/subtitles.py:1186 templates/_ui.html:72
 msgid "Vote updated."
 msgstr "Voto aggiornato."
 
-#: app/routes/subtitles.py:1191 templates/main/content_detail.html:329
-#: templates/main/my_subtitles.html:143
-#: templates/main/selected_subtitles.html:169
-#: templates/main/voted_subtitles.html:141
+#: app/routes/subtitles.py:1192 templates/_ui.html:72
 msgid "Vote recorded."
 msgstr "Voto registrato."
 
-#: app/routes/subtitles.py:1202 templates/main/content_detail.html:331
-#: templates/main/my_subtitles.html:145
-#: templates/main/selected_subtitles.html:171
-#: templates/main/voted_subtitles.html:143
+#: app/routes/subtitles.py:1203 templates/_ui.html:72
 msgid "Error processing vote."
 msgstr "Errore nell'elaborazione del voto."
 
-#: app/routes/subtitles.py:1220
+#: app/routes/subtitles.py:1221
 msgid "You do not have permission to delete this selection."
 msgstr "Non hai i permessi per eliminare questa selezione."
 
-#: app/routes/subtitles.py:1226
+#: app/routes/subtitles.py:1227
 msgid "Selection deleted successfully."
 msgstr "Selezione eliminata con successo."
 
-#: app/routes/subtitles.py:1230
+#: app/routes/subtitles.py:1231
 msgid "Error deleting selection."
 msgstr "Errore nell'eliminazione della selezione."
 
-#: app/routes/subtitles.py:1276
-msgid "All subtitle selections for this content have been reset."
-msgstr "Tutte le selezioni di sottotitoli per questo contenuto sono state reimpostate."
+#: app/routes/subtitles.py:1268
+msgid "Your choice has been reset."
+msgstr "La tua scelta è stata reimpostata."
 
-#: app/routes/subtitles.py:1282
+#: app/routes/subtitles.py:1272 app/routes/subtitles.py:1797
+msgid "An error occurred."
+msgstr "Si è verificato un errore."
+
+#: app/routes/subtitles.py:1274
 msgid "No selections to reset for this content."
 msgstr "Nessuna selezione da reimpostare per questo contenuto."
 
-#: app/routes/subtitles.py:1478
+#: app/routes/subtitles.py:1434
 msgid "You do not have permission to delete this subtitle."
 msgstr "Non hai i permessi per eliminare questi sottotitoli."
 
-#: app/routes/subtitles.py:1542
+#: app/routes/subtitles.py:1498
 msgid "Subtitle deleted successfully."
 msgstr "Sottotitoli eliminati con successo."
 
-#: app/routes/subtitles.py:1546
+#: app/routes/subtitles.py:1502
 msgid "Error deleting subtitle."
 msgstr "Errore nell'eliminazione dei sottotitoli."
 
-#: app/routes/subtitles.py:1588
+#: app/routes/subtitles.py:1544
 #, python-format
 msgid "Admin's %(provider)s account is not configured/active; cannot download this linked subtitle."
 msgstr "L'account %(provider)s dell'amministratore non è configurato/attivo; non è possibile scaricare questi sottotitoli associati."
 
-#: app/routes/subtitles.py:1603 app/routes/subtitles.py:1613
-#: app/routes/subtitles.py:1708
+#: app/routes/subtitles.py:1559 app/routes/subtitles.py:1569
+#: app/routes/subtitles.py:1664
 #, python-format
 msgid "Error downloading from %(provider)s: %(error)s"
 msgstr "Errore nel download da %(provider)s: %(error)s"
 
-#: app/routes/subtitles.py:1610
+#: app/routes/subtitles.py:1566
 #, python-format
 msgid "%(provider)s authentication expired. Please log in again in account settings."
 msgstr "L'autenticazione %(provider)s è scaduta. Effettua nuovamente l'accesso nelle impostazioni dell'account."
 
-#: app/routes/subtitles.py:1658
+#: app/routes/subtitles.py:1614
 msgid "Provider not found."
 msgstr "Provider non trovato."
 
-#: app/routes/subtitles.py:1666
+#: app/routes/subtitles.py:1622
 #, python-format
 msgid "%(provider)s is not connected. Please connect in account settings."
 msgstr "%(provider)s non è connesso. Connettilo nelle impostazioni dell'account."
 
-#: app/routes/subtitles.py:1711 app/routes/subtitles.py:1715
+#: app/routes/subtitles.py:1667 app/routes/subtitles.py:1671
 msgid "Error downloading subtitle."
 msgstr "Errore durante il download del sottotitolo."
 
-#: app/routes/subtitles.py:1727
+#: app/routes/subtitles.py:1683
 msgid "Target video hash is missing."
 msgstr "Hash video di destinazione mancante."
 
-#: app/routes/subtitles.py:1730
+#: app/routes/subtitles.py:1686
 msgid "Activity ID is missing."
 msgstr "ID attività mancante."
 
-#: app/routes/subtitles.py:1736
+#: app/routes/subtitles.py:1692
 msgid "Invalid Activity ID format."
 msgstr "Formato ID attività non valido."
 
-#: app/routes/subtitles.py:1755
+#: app/routes/subtitles.py:1711
 msgid "Content ID mismatch between subtitle and activity."
 msgstr "ID contenuto non corrispondente tra sottotitoli e attività."
 
-#: app/routes/subtitles.py:1759
+#: app/routes/subtitles.py:1715
 msgid "This operation is not applicable to provider-linked entries in this manner."
 msgstr "Questa operazione non è applicabile alle voci associate al provider in questo modo."
 
-#: app/routes/subtitles.py:1762
+#: app/routes/subtitles.py:1718
 msgid "Original subtitle does not have a file path, cannot mark as compatible."
 msgstr "I sottotitoli originali non hanno un percorso file, non è possibile contrassegnare come compatibile."
 
-#: app/routes/subtitles.py:1780
+#: app/routes/subtitles.py:1736
 msgid "A compatible subtitle entry for this hash already exists. Selecting it."
 msgstr "Esiste già una voce di sottotitoli compatibile per questo hash. Selezione in corso."
 
-#: app/routes/subtitles.py:1799
+#: app/routes/subtitles.py:1756
 msgid "Subtitle marked as compatible with the current video version."
 msgstr "Sottotitoli contrassegnati come compatibili con la versione video corrente."
-
-#: app/routes/subtitles.py:1840
-msgid "An error occurred."
-msgstr "Si è verificato un errore."
 
 #: app/routes/upload.py:136
 msgid "Search is not responding. Try again in a moment."
@@ -538,212 +533,181 @@ msgstr "Questo tipo di file non è supportato."
 msgid "Saving failed. Please try again."
 msgstr "Salvataggio non riuscito. Riprova."
 
-#: app/routes/utils.py:1196
+#: app/routes/utils.py:1195
 msgid "OpenSubtitles authentication expired. Please log in again in account settings."
 msgstr "Autenticazione OpenSubtitles scaduta. Effettua nuovamente l'accesso nelle impostazioni dell'account."
 
-#: templates/_pagination.html:6
+#: templates/_form_helpers.html:27 templates/auth/register.html:14
+msgid "Use at least 8 characters"
+msgstr "Usa almeno 8 caratteri"
+
+#: templates/_form_helpers.html:28
+msgid "Include uppercase and lowercase letters"
+msgstr "Includi lettere maiuscole e minuscole"
+
+#: templates/_form_helpers.html:29
+msgid "Add numbers and special characters"
+msgstr "Aggiungi numeri e caratteri speciali"
+
+#: templates/_form_helpers.html:30
+msgid "Avoid using personal information"
+msgstr "Evitare di utilizzare informazioni personali"
+
+#: templates/_pagination.html:3
+msgid "Pages"
+msgstr "Pagine"
+
+#: templates/_pagination.html:5
 msgid "Previous"
 msgstr "Precedente"
 
-#: templates/_pagination.html:20
+#: templates/_pagination.html:7
+#, python-format
+msgid "Page %(page)s of %(pages)s"
+msgstr "Pagina %(page)s di %(pages)s"
+
+#: templates/_pagination.html:9
 msgid "Next"
 msgstr "Successivo"
 
-#: templates/_provider_status.html:16
+#: templates/_provider_status.html:14
 msgid "Paused"
 msgstr "In pausa"
 
-#: templates/_provider_status.html:20
+#: templates/_provider_status.html:15
 msgid "Connected"
 msgstr "Connesso"
 
-#: templates/_provider_status.html:24
+#: templates/_provider_status.html:16
 msgid "Not Connected"
 msgstr "Non connesso"
 
-#: templates/_provider_status.html:28
+#: templates/_provider_status.html:17
 msgid "Hash Matching"
 msgstr "Corrispondenza hash"
 
-#: templates/_provider_status.html:38
-msgid "Settings"
-msgstr "Impostazioni"
+#: templates/_provider_status.html:23 templates/main/account_settings.html:32
+msgid "Options"
+msgstr "Opzioni"
 
-#: templates/_provider_status.html:45
+#: templates/_provider_status.html:28
 msgid "Search this provider again"
 msgstr "Cerca di nuovo in questo provider"
 
-#: templates/_provider_status.html:46
+#: templates/_provider_status.html:28
 msgid "Resume"
 msgstr "Riprendi"
 
-#: templates/_provider_status.html:50
+#: templates/_provider_status.html:30
 msgid "Stop searching this provider, keeping the connection"
 msgstr "Smetti di cercare in questo provider mantenendo la connessione"
 
-#: templates/_provider_status.html:51
+#: templates/_provider_status.html:30
 msgid "Pause"
 msgstr "Metti in pausa"
 
-#: templates/_provider_status.html:57
+#: templates/_provider_status.html:33
 #, python-format
 msgid "Disconnect from %(name)s?"
 msgstr "Disconnettere da %(name)s?"
 
-#: templates/_provider_status.html:60
+#: templates/_provider_status.html:35
 msgid "Disconnect"
 msgstr "Disconnetti"
 
-#: templates/_provider_status.html:67 templates/_provider_status.html:91
+#: templates/_provider_status.html:38 templates/_provider_status.html:61
 msgid "Connect"
 msgstr "Connetti"
 
-#: templates/_provider_status.html:80
+#: templates/_provider_status.html:50
 #, python-format
 msgid "Connect to %(name)s"
 msgstr "Connettiti a %(name)s"
 
-#: templates/_provider_status.html:89 templates/_provider_status.html:137
-#: templates/main/account_settings.html:238
+#: templates/_provider_status.html:59 templates/_provider_status.html:107
+#: templates/main/account_settings.html:108
 msgid "Cancel"
 msgstr "Annulla"
 
-#: templates/_provider_status.html:105
+#: templates/_provider_status.html:75
 #, python-format
 msgid "%(name)s Settings"
 msgstr "Impostazioni %(name)s"
 
-#: templates/_provider_status.html:122 templates/providers/subdl_form.html:15
+#: templates/_provider_status.html:92 templates/providers/subdl_form.html:15
 #: templates/providers/subsource_form.html:14
 msgid "Try to provide ASS/SSA format"
 msgstr "Cerca di fornire il formato ASS/SSA"
 
-#: templates/_provider_status.html:125
+#: templates/_provider_status.html:95
 msgid "Enable this to always offer ASS format option for this provider."
 msgstr "Abilita questa opzione per offrire sempre l'opzione di formato ASS per questo provider."
 
-#: templates/_provider_status.html:132
+#: templates/_provider_status.html:102
 msgid "No additional settings available for this provider."
 msgstr "Nessuna impostazione aggiuntiva disponibile per questo provider."
 
-#: templates/_provider_status.html:139
+#: templates/_provider_status.html:109 templates/main/account_settings.html:28
 msgid "Save"
 msgstr "Salva"
 
-#: templates/_provider_subtitle_list_item.html:24
-#: templates/main/selected_subtitles.html:56
-#: templates/main/selected_subtitles.html:68
-#: templates/main/voted_subtitles.html:54
-msgid "Uploader:"
-msgstr "Uploader:"
+#: templates/_ui.html:12 templates/main/index.html:26
+#: templates/main/upload_subtitle.html:166
+#, python-brace-format
+msgid "Season {season}, episode {episode}"
+msgstr "Stagione {season}, episodio {episode}"
 
-#: templates/_provider_subtitle_list_item.html:26
-msgid "Rating:"
-msgstr "Valutazione:"
+#: templates/_ui.html:14 templates/main/upload_subtitle.html:167
+#, python-brace-format
+msgid "Episode {episode}"
+msgstr "Episodio {episode}"
 
-#: templates/_provider_subtitle_list_item.html:29
-msgid "Downloads:"
-msgstr "Download:"
+#: templates/_ui.html:18 templates/main/upload_subtitle.html:168
+#, python-brace-format
+msgid "Season {season}"
+msgstr "Stagione {season}"
 
-#: templates/_provider_subtitle_list_item.html:34
-#: templates/main/selected_subtitles.html:93
-msgid "Hash Match"
-msgstr "Corrispondenza hash"
+#: templates/_ui.html:24 templates/main/upload_subtitle.html:24
+#: templates/main/upload_subtitle.html:163
+msgid "Anime"
+msgstr "Anime"
 
-#: templates/_provider_subtitle_list_item.html:37
-#: templates/main/selected_subtitles.html:70
-msgid "AI Translated"
-msgstr "Traduzione AI"
+#: templates/_ui.html:24 templates/main/upload_subtitle.html:163
+msgid "Movie"
+msgstr "Film"
 
-#: templates/_provider_subtitle_list_item.html:40
-msgid "Hearing Impaired"
-msgstr "Non udenti"
+#: templates/_ui.html:24 templates/main/upload_subtitle.html:163
+msgid "Series"
+msgstr "Serie"
 
-#: templates/_provider_subtitle_list_item.html:43
-#: templates/_subtitle_list_item.html:51
-#: templates/main/upload_subtitle.html:103
+#: templates/_ui.html:32
+msgid "Yours"
+msgstr "Tuoi"
+
+#: templates/_ui.html:36 templates/main/content_detail.html:169
+#: templates/main/content_detail.html:177
+msgid "Community"
+msgstr "Community"
+
+#: templates/_ui.html:45
+msgid "Forced"
+msgstr "Forced"
+
+#: templates/_ui.html:45 templates/main/upload_subtitle.html:103
 msgid "Forced/Foreign Parts Only"
 msgstr "Solo parti forced/straniere"
 
-#: templates/_provider_subtitle_list_item.html:50
-#: templates/_subtitle_list_item.html:72
-msgid "Selected"
-msgstr "Selezionati"
+#: templates/_ui.html:47
+msgid "AI Translated"
+msgstr "Traduzione AI"
 
-#: templates/_provider_subtitle_list_item.html:53
-#: templates/_subtitle_list_item.html:106
-msgid "Download Subtitle"
-msgstr "Scarica sottotitolo"
-
-#: templates/_provider_subtitle_list_item.html:66
-#: templates/_subtitle_list_item.html:98
-msgid "Link this subtitle to the current video version for the community"
-msgstr "Collega questi sottotitoli alla versione del video attuale per la community"
-
-#: templates/_provider_subtitle_list_item.html:67
-#: templates/_subtitle_list_item.html:89 templates/_subtitle_list_item.html:99
-msgid "Link"
-msgstr "Collega"
-
-#: templates/_provider_subtitle_list_item.html:82
-#: templates/_subtitle_list_item.html:77
-msgid "Select"
-msgstr "Seleziona"
-
-#: templates/_subtitle_list_item.html:28
-#, python-format
-msgid "Sourced from %(provider)s by %(user)s"
-msgstr "Preso da %(provider)s a cura di %(user)s"
-
-#: templates/_subtitle_list_item.html:30
-#, python-format
-msgid "Sourced from %(source)s"
-msgstr "Preso da %(source)s"
-
-#: templates/_subtitle_list_item.html:43
-#, python-format
-msgid "Video Hash: %(hash)s"
-msgstr "Hash video: %(hash)s"
-
-#: templates/_subtitle_list_item.html:45
-msgid "Matches Current Video"
-msgstr "Corrisponde al video attuale"
-
-#: templates/_subtitle_list_item.html:45
-msgid "Different Video Version"
-msgstr "Versione video diversa"
-
-#: templates/_subtitle_list_item.html:48
-msgid "No Hash Specific"
-msgstr "Nessun hash specifico"
-
-#: templates/_subtitle_list_item.html:60 templates/main/my_subtitles.html:74
-#: templates/main/selected_subtitles.html:101
-#: templates/main/voted_subtitles.html:73
-#: templates/main/voted_subtitles.html:79
+#: templates/_ui.html:55
 msgid "Upvote"
 msgstr "Voto positivo"
 
-#: templates/_subtitle_list_item.html:63 templates/main/my_subtitles.html:77
-#: templates/main/selected_subtitles.html:104
-#: templates/main/voted_subtitles.html:73
-#: templates/main/voted_subtitles.html:82
+#: templates/_ui.html:56
 msgid "Downvote"
 msgstr "Voto negativo"
-
-#: templates/_subtitle_list_item.html:88
-#, python-format
-msgid "Mark this subtitle as compatible with the current video version (%(hash)s...)"
-msgstr "Segna questo sottotitolo come compatibile con la versione del video attuale (%(hash)s...)"
-
-#: templates/_subtitle_list_item.html:113
-msgid "Are you sure you want to delete this subtitle? This action cannot be undone."
-msgstr "Si è sicuri di voler eliminare questo file? Questa azione non può essere annullata."
-
-#: templates/_subtitle_list_item.html:116
-msgid "Delete Subtitle"
-msgstr "Elimina sottotitoli"
 
 #: templates/base.html:105 templates/base.html:160
 msgid "Choose appearance"
@@ -771,27 +735,30 @@ msgstr "Sistema"
 msgid "Language"
 msgstr "Lingua"
 
-#: templates/base.html:150 templates/main/dashboard.html:3
+#: templates/base.html:150 templates/main/dashboard.html:4
 msgid "Dashboard"
 msgstr "Pannello"
 
-#: templates/base.html:153 templates/main/account_settings.html:179
-#: templates/main/dashboard.html:101
+#: templates/base.html:153 templates/main/_addon_panel.html:4
+#: templates/main/configure.html:3 templates/main/configure.html:7
+#: templates/main/dashboard.html:32 templates/main/index.html:69
 msgid "Install Addon"
 msgstr "Installa addon"
 
-#: templates/base.html:198 templates/main/upload_subtitle.html:3
-#: templates/main/upload_subtitle.html:8
+#: templates/base.html:198 templates/main/_library.html:6
+#: templates/main/content_detail.html:133 templates/main/dashboard.html:23
+#: templates/main/upload_subtitle.html:3 templates/main/upload_subtitle.html:8
 msgid "Upload Subtitles"
 msgstr "Carica sottotitoli"
 
-#: templates/base.html:206 templates/main/my_subtitles.html:4
-#: templates/main/my_subtitles.html:9
+#: templates/base.html:206 templates/main/_library.html:5
+#: templates/main/_library.html:8 templates/main/my_subtitles.html:6
 msgid "My Subtitles"
 msgstr "I miei sottotitoli"
 
-#: templates/base.html:208 templates/main/account_settings.html:4
-#: templates/main/account_settings.html:13
+#: templates/base.html:208 templates/main/account_settings.html:5
+#: templates/main/account_settings.html:16
+#: templates/main/content_detail.html:146
 msgid "Account Settings"
 msgstr "Impostazioni account"
 
@@ -799,8 +766,8 @@ msgstr "Impostazioni account"
 msgid "Logout"
 msgstr "Disconnettiti"
 
-#: templates/auth/login.html:11 templates/base.html:215
-#: templates/main/index.html:17
+#: templates/auth/login.html:4 templates/auth/login.html:9
+#: templates/base.html:215 templates/main/index.html:20
 msgid "Login"
 msgstr "Accedi"
 
@@ -816,115 +783,113 @@ msgstr "di offrirmi un caffè"
 msgid "Credits"
 msgstr "Fonti dei dati"
 
-#: templates/auth/change_password.html:26 templates/auth/reset_password.html:27
-msgid "Password Tips"
-msgstr "Consigli sulla password"
-
-#: templates/auth/change_password.html:28 templates/auth/reset_password.html:29
-msgid "Use at least 8 characters"
-msgstr "Usa almeno 8 caratteri"
-
-#: templates/auth/change_password.html:29 templates/auth/reset_password.html:30
-msgid "Include uppercase and lowercase letters"
-msgstr "Includi lettere maiuscole e minuscole"
-
-#: templates/auth/change_password.html:30 templates/auth/reset_password.html:31
-msgid "Add numbers and special characters"
-msgstr "Aggiungi numeri e caratteri speciali"
-
-#: templates/auth/change_password.html:31 templates/auth/reset_password.html:32
-msgid "Avoid using personal information"
-msgstr "Evitare di utilizzare informazioni personali"
-
-#: templates/auth/change_password.html:40
+#: templates/auth/change_password.html:18
 msgid "Back to Account Settings"
 msgstr "Torna alle impostazioni dell'account"
 
-#: templates/auth/login.html:26
+#: templates/auth/login.html:18
 msgid "Forgot your password?"
 msgstr "Hai dimenticato la password?"
 
-#: templates/auth/login.html:29
+#: templates/auth/login.html:19
 msgid "Didn't receive confirmation email?"
 msgstr "Non hai ricevuto l'email di conferma?"
 
-#: templates/auth/login.html:33 templates/providers/opensubtitles_form.html:7
+#: templates/auth/login.html:21 templates/providers/opensubtitles_form.html:7
 msgid "Don't have an account?"
 msgstr "Non hai un account?"
 
-#: templates/auth/login.html:33 templates/providers/opensubtitles_form.html:7
+#: templates/auth/login.html:21 templates/providers/opensubtitles_form.html:7
 msgid "Register here"
 msgstr "Registrati qui"
 
-#: templates/auth/register.html:15
+#: templates/auth/register.html:4 templates/auth/register.html:9
+#: templates/main/index.html:18 templates/main/index.html:67
 msgid "Create an Account"
 msgstr "Crea un account"
 
-#: templates/auth/register.html:32
+#: templates/auth/register.html:12
+msgid "Others see it next to your subtitles."
+msgstr "Gli altri lo vedono accanto ai tuoi sottotitoli."
+
+#: templates/auth/register.html:13
+msgid "We will send a link there to confirm your account."
+msgstr "Invieremo lì un link per confermare il tuo account."
+
+#: templates/auth/register.html:16 templates/main/account_settings.html:22
+msgid "We search for subtitles in these languages for every video."
+msgstr "Cerchiamo sottotitoli in queste lingue per ogni video."
+
+#: templates/auth/register.html:16 templates/main/account_settings.html:26
+msgid "Add a language"
+msgstr "Aggiungi una lingua"
+
+#: templates/auth/register.html:16 templates/main/account_settings.html:26
+#, python-brace-format
+msgid "Remove {name}"
+msgstr "Rimuovi {name}"
+
+#: templates/auth/register.html:19
 msgid "Already have an account?"
 msgstr "Hai già un account?"
 
-#: templates/auth/register.html:32
-#: templates/auth/reset_password_request.html:26
+#: templates/auth/register.html:19
 msgid "Login here"
 msgstr "Accedi qui"
 
-#: templates/auth/register.html:44
+#: templates/auth/register.html:22
 msgid "Why Register?"
 msgstr "Perché registrarsi?"
 
-#: templates/auth/register.html:50
-msgid "Get your personal Stremio addon installation link"
-msgstr "Ottieni il tuo link personale di installazione addon per Stremio"
+#: templates/auth/register.html:25
+msgid "Get your personal Nuvio/Stremio addon installation link"
+msgstr "Ottieni il tuo link personale di installazione addon per Nuvio/Stremio"
 
-#: templates/auth/register.html:54
+#: templates/auth/register.html:26
 msgid "Upload and share subtitles with the community"
 msgstr "Carica e condividi i sottotitoli con la community"
 
-#: templates/auth/register.html:58
+#: templates/auth/register.html:27
 msgid "Vote on subtitle quality to help others find the best translations"
 msgstr "Vota la qualità dei sottotitoli per aiutare gli altri a trovare le migliori traduzioni"
 
-#: templates/auth/register.html:62
+#: templates/auth/register.html:28
 msgid "Track your subtitle history and contributions"
 msgstr "Traccia la cronologia dei sottotitoli e i contributi"
 
-#: templates/auth/resend_confirmation.html:10
-#: templates/auth/resend_confirmation.html:26
+#: templates/auth/resend_confirmation.html:4
+#: templates/auth/resend_confirmation.html:9
 msgid "Resend Confirmation Email"
 msgstr "Reinvia email di conferma"
 
-#: templates/auth/resend_confirmation.html:13
+#: templates/auth/resend_confirmation.html:10
 msgid "If you didn't receive the confirmation email or the link has expired, you can request a new one."
 msgstr "Se non hai ricevuto l'email di conferma o il link è scaduto, puoi richiederne una nuova."
 
-#: templates/auth/resend_confirmation.html:19
+#: templates/auth/resend_confirmation.html:14
 msgid "Email Address"
 msgstr "Indirizzo email"
 
-#: templates/auth/resend_confirmation.html:21
+#: templates/auth/resend_confirmation.html:16
 msgid "Enter the email address you used to register."
 msgstr "Inserisci l'indirizzo email che hai usato per registrarti."
 
-#: templates/auth/resend_confirmation.html:32
+#: templates/auth/resend_confirmation.html:18
+msgid "Send again"
+msgstr "Invia di nuovo"
+
+#: templates/auth/resend_confirmation.html:20
+#: templates/auth/reset_password_request.html:16
 msgid "Back to Login"
 msgstr "Torna all'accesso"
 
-#: templates/auth/reset_password.html:11
+#: templates/auth/reset_password.html:4 templates/auth/reset_password.html:9
 msgid "Set New Password"
 msgstr "Imposta una nuova password"
 
-#: templates/auth/reset_password.html:14
-msgid "Please enter your new password."
-msgstr "Inserisci la tua nuova password."
-
-#: templates/auth/reset_password_request.html:14
+#: templates/auth/reset_password_request.html:10
 msgid "Enter your email address and we'll send you instructions to reset your password."
 msgstr "Inserisci il tuo indirizzo email e ti invieremo le istruzioni per reimpostare la password."
-
-#: templates/auth/reset_password_request.html:26
-msgid "Remember your password?"
-msgstr "Non ricordi la tua password?"
 
 #: templates/email/confirm_email.html:5
 msgid "Confirm Your Email"
@@ -1003,603 +968,552 @@ msgstr "Home"
 msgid "Go Back"
 msgstr "Indietro"
 
-#: templates/main/account_settings.html:15
-msgid "Manage your account preferences and settings."
-msgstr "Gestisci le preferenze e le impostazioni del tuo account."
-
-#: templates/main/account_settings.html:24
-msgid "Language Preferences"
-msgstr "Preferenze lingua"
-
-#: templates/main/account_settings.html:34
-msgid "This setting determines which languages will be used to search subtitles by the addon."
-msgstr "Questa impostazione determina quali lingue saranno usate dall'addon per cercare i sottotitoli."
-
-#: templates/main/account_settings.html:44
-msgid "Options"
-msgstr "Opzioni"
-
-#: templates/main/account_settings.html:49
-msgid "Show no subtitles message"
-msgstr "Non mostrare alcun messaggio relativo ai sottotitoli"
-
-#: templates/main/account_settings.html:50
-msgid "When enabled, subtitles entry will always appear in Stremio, even if there are no subtitles available"
-msgstr "Se abilitata, la voce dei sottotitoli apparirà sempre in Stremio, anche se non ci sono sottotitoli disponibili"
-
-#: templates/main/account_settings.html:55
-#: templates/main/account_settings.html:70
-#: templates/main/account_settings.html:85
-#: templates/main/account_settings.html:100
-#: templates/main/account_settings.html:115
-msgid "Setting updated successfully"
-msgstr "Impostazioni aggiornate con successo"
-
-#: templates/main/account_settings.html:56
-#: templates/main/account_settings.html:71
-#: templates/main/account_settings.html:86
-#: templates/main/account_settings.html:101
-#: templates/main/account_settings.html:116
-msgid "Failed to update setting"
-msgstr "Impossibile aggiornare le impostazioni"
-
-#: templates/main/account_settings.html:57
-#: templates/main/account_settings.html:72
-#: templates/main/account_settings.html:87
-#: templates/main/account_settings.html:102
-#: templates/main/account_settings.html:117
-msgid "Error updating setting"
-msgstr "Errore nell'aggiornamento delle impostazioni"
-
-#: templates/main/account_settings.html:64
-msgid "Prioritize .ass subtitles"
-msgstr "Priorità sottotitoli .ass"
-
-#: templates/main/account_settings.html:65
-msgid "When enabled, .ass/.ssa subtitles will appear first in Stremio's subtitle list"
-msgstr "Se abilitato, i sottotitoli .ass/.ssa appariranno prima nella lista dei sottotitoli di Stremio"
-
-#: templates/main/account_settings.html:79
-msgid "Prioritize forced subtitles"
-msgstr "Priorità sottotitoli forced"
-
-#: templates/main/account_settings.html:80
-msgid "When enabled, forced/foreign parts subtitles will be prioritized"
-msgstr "Se abilitato, i sottotitoli delle parti forced/estere saranno prioritari"
-
-#: templates/main/account_settings.html:94
-msgid "Ignore AI-translated subtitles"
-msgstr "Ignora i sottotitoli tradotti dall'IA"
-
-#: templates/main/account_settings.html:95
-msgid "When enabled, AI/machine translated subtitles will be completely excluded from auto-selection"
-msgstr "Se abilitato, i sottotitoli tradotti dall'IA o automaticamente saranno esclusi del tutto dalla selezione automatica"
-
-#: templates/main/account_settings.html:109
-msgid "Return all results"
-msgstr "Mostra tutti i risultati"
-
-#: templates/main/account_settings.html:110
-msgid "When enabled, all found subtitles will be returned instead of just the best match. Your auto/manual selection stays as #1, additional results appear as separate entries."
-msgstr "Se abilitato, vengono mostrati tutti i sottotitoli trovati e non solo il migliore. La tua selezione automatica o manuale resta al n. 1, gli altri risultati appaiono come voci separate."
-
-#: templates/main/account_settings.html:128
-msgid "Subtitle Providers"
-msgstr "Provider sottotitoli"
-
-#: templates/main/account_settings.html:131
-msgid "Connect to external subtitle providers for enhanced search capabilities."
-msgstr "Connettiti a provider esterni dei sottotitoli per funzionalità di ricerca avanzate."
-
-#: templates/main/account_settings.html:146
-msgid "Account Information"
-msgstr "Informazioni account"
-
-#: templates/main/account_settings.html:151
-msgid "Username:"
-msgstr "Nome utente:"
-
-#: templates/main/account_settings.html:154
-msgid "Email:"
-msgstr "Email:"
-
-#: templates/main/account_settings.html:157
-msgid "Member Since:"
-msgstr "Iscritto dal:"
-
-#: templates/main/account_settings.html:160
-msgid "Current Languages:"
-msgstr "Lingue attuali:"
-
-#: templates/main/account_settings.html:166
-msgid "No languages selected"
-msgstr "Nessuna linguua selezionata"
-
-#: templates/main/account_settings.html:175 templates/main/dashboard.html:97
+#: templates/main/_addon_panel.html:1
 msgid "Addon Installation"
 msgstr "Installazione addon"
 
-#: templates/main/account_settings.html:178
-msgid "Need to install your addon in Stremio?"
-msgstr "Devi installare il tuo addon in Stremio?"
+#: templates/main/_addon_panel.html:2
+msgid "Addon for Nuvio/Stremio"
+msgstr "Addon per Nuvio/Stremio"
 
-#: templates/main/account_settings.html:185
-msgid "Security"
-msgstr "Sicurezza"
+#: templates/main/_addon_panel.html:3
+msgid "New device? Install the addon with your personal link."
+msgstr "Nuovo dispositivo? Installa l'addon con il tuo link personale."
 
-#: templates/main/account_settings.html:188
-msgid "Manage your account security settings:"
-msgstr "Gestisci le impostazioni di sicurezza del tuo account:"
+#: templates/main/_library.html:10 templates/main/dashboard.html:71
+msgid "Uploaded"
+msgstr "Caricati"
 
-#: templates/main/account_settings.html:198
+#: templates/main/_library.html:11 templates/main/dashboard.html:72
+msgid "Selected"
+msgstr "Selezionati"
+
+#: templates/main/_library.html:12
+msgid "Votes"
+msgstr "Voti"
+
+#: templates/main/_library.html:42
+msgid "Hash Match"
+msgstr "Corrispondenza hash"
+
+#: templates/main/_library.html:42 templates/main/content_detail.html:130
+#, python-format
+msgid "Video Hash: %(hash)s"
+msgstr "Hash video: %(hash)s"
+
+#: templates/main/_library.html:46 templates/main/content_detail.html:18
+msgid "Author:"
+msgstr "Autore:"
+
+#: templates/main/account_settings.html:34
+msgid "Setting updated successfully"
+msgstr "Impostazioni aggiornate con successo"
+
+#: templates/main/account_settings.html:34
+msgid "Failed to update setting"
+msgstr "Impossibile aggiornare le impostazioni"
+
+#: templates/main/account_settings.html:35
+msgid "Subtitle list in Nuvio/Stremio"
+msgstr "Elenco dei sottotitoli in Nuvio/Stremio"
+
+#: templates/main/account_settings.html:36
+msgid "Return all results"
+msgstr "Mostra tutti i risultati"
+
+#: templates/main/account_settings.html:36
+msgid "When enabled, all found subtitles will be returned instead of just the best match. Your auto/manual selection stays as #1, additional results appear as separate entries."
+msgstr "Se abilitato, vengono mostrati tutti i sottotitoli trovati e non solo il migliore. La tua selezione automatica o manuale resta al n. 1, gli altri risultati appaiono come voci separate."
+
+#: templates/main/account_settings.html:37
+msgid "Prioritize .ass subtitles"
+msgstr "Priorità sottotitoli .ass"
+
+#: templates/main/account_settings.html:37
+msgid "When enabled, .ass/.ssa subtitles will appear first in the Nuvio/Stremio subtitle list"
+msgstr "Se abilitato, i sottotitoli .ass/.ssa appariranno prima nella lista dei sottotitoli di Nuvio/Stremio"
+
+#: templates/main/account_settings.html:38
+msgid "Prioritize forced subtitles"
+msgstr "Priorità sottotitoli forced"
+
+#: templates/main/account_settings.html:38
+msgid "When enabled, forced/foreign parts subtitles will be prioritized"
+msgstr "Se abilitato, i sottotitoli delle parti forced/estere saranno prioritari"
+
+#: templates/main/account_settings.html:39
+msgid "Ignore AI-translated subtitles"
+msgstr "Ignora i sottotitoli tradotti dall'IA"
+
+#: templates/main/account_settings.html:39
+msgid "When enabled, AI/machine translated subtitles will be completely excluded from auto-selection"
+msgstr "Se abilitato, i sottotitoli tradotti dall'IA o automaticamente saranno esclusi del tutto dalla selezione automatica"
+
+#: templates/main/account_settings.html:40
+msgid "Show no subtitles message"
+msgstr "Non mostrare alcun messaggio relativo ai sottotitoli"
+
+#: templates/main/account_settings.html:40
+msgid "When enabled, subtitles entry will always appear in Nuvio/Stremio, even if there are no subtitles available"
+msgstr "Se abilitata, la voce dei sottotitoli apparirà sempre in Nuvio/Stremio, anche se non ci sono sottotitoli disponibili"
+
+#: templates/main/account_settings.html:43
+#: templates/main/account_settings.html:45
+msgid "Subtitle Providers"
+msgstr "Provider sottotitoli"
+
+#: templates/main/account_settings.html:46
+msgid "Connect to external subtitle providers for enhanced search capabilities."
+msgstr "Connettiti a provider esterni dei sottotitoli per funzionalità di ricerca avanzate."
+
+#: templates/main/account_settings.html:57
+#: templates/main/account_settings.html:58
+msgid "Account Information"
+msgstr "Informazioni account"
+
+#: templates/main/account_settings.html:62
+msgid "Member Since:"
+msgstr "Iscritto dal:"
+
+#: templates/main/account_settings.html:67
+#: templates/main/account_settings.html:68
 msgid "Danger Zone"
 msgstr "Opzioni critiche"
 
-#: templates/main/account_settings.html:201
-msgid "Warning:"
-msgstr "Attenzione:"
-
-#: templates/main/account_settings.html:201
-msgid "This action cannot be undone."
-msgstr "L'operazione non può essere annullata."
-
-#: templates/main/account_settings.html:202
+#: templates/main/account_settings.html:69
 msgid "Deleting your account will permanently remove all your data including uploaded subtitles, selections, and votes."
 msgstr "L'eliminazione del tuo account rimuoverà permanentemente tutti i tuoi dati, inclusi sottotitoli, selezioni e voti."
 
-#: templates/main/account_settings.html:204
-#: templates/main/account_settings.html:215
+#: templates/main/account_settings.html:69
+msgid "This action cannot be undone."
+msgstr "L'operazione non può essere annullata."
+
+#: templates/main/account_settings.html:70
+#: templates/main/account_settings.html:85
 msgid "Delete Account"
 msgstr "Elimina account"
 
-#: templates/main/account_settings.html:219
+#: templates/main/account_settings.html:89
 msgid "Are you absolutely sure?"
 msgstr "Sei assolutamente sicuro?"
 
-#: templates/main/account_settings.html:220
+#: templates/main/account_settings.html:90
 msgid "This will permanently delete your account and all associated data:"
 msgstr "Questo eliminerà definitivamente il tuo account e tutti i dati associati:"
 
-#: templates/main/account_settings.html:222
+#: templates/main/account_settings.html:92
 msgid "All uploaded subtitles"
 msgstr "Tutti i sottotitoli caricati"
 
-#: templates/main/account_settings.html:223
+#: templates/main/account_settings.html:93
 msgid "All subtitle selections"
 msgstr "Tutte le selezioni di sottotitoli"
 
-#: templates/main/account_settings.html:224
+#: templates/main/account_settings.html:94
 msgid "All votes"
 msgstr "Tutti i voti"
 
-#: templates/main/account_settings.html:225
+#: templates/main/account_settings.html:95
 msgid "Activity history"
 msgstr "Cronologia di attività"
 
-#: templates/main/account_settings.html:226
+#: templates/main/account_settings.html:96
 msgid "Provider connections"
 msgstr "Connessioni del provider"
 
-#: templates/main/account_settings.html:228
+#: templates/main/account_settings.html:98
 msgid "This action cannot be undone!"
 msgstr "L'operazione non può essere annullata!"
 
-#: templates/main/account_settings.html:232
+#: templates/main/account_settings.html:102
 #, python-format
 msgid "Type your username %(username)s to confirm:"
 msgstr "Digita il tuo nome utente %(username)s per confermare:"
 
-#: templates/main/account_settings.html:240
+#: templates/main/account_settings.html:110
 msgid "Delete My Account"
 msgstr "Elimina il mio account"
 
-#: templates/main/configure.html:3
-msgid "Configure Addon"
-msgstr "Configura addon"
-
-#: templates/main/configure.html:8
-msgid "Configure Stremio Addon"
-msgstr "Configura addon Stremio"
-
 #: templates/main/configure.html:10
-msgid "Follow the instructions below to install the Community Subtitles addon in your Stremio application."
-msgstr "Segui le istruzioni qui sotto per installare l'addon Community Subtitles nella tua applicazione Stremio."
-
-#: templates/main/configure.html:19
 msgid "Your Personal Addon Link"
 msgstr "Il tuo link addon personale"
 
-#: templates/main/configure.html:25
-msgid "This is your personal addon link. Do not share it with others as it's tied to your account."
-msgstr "Questo è il tuo link addon personale. Non condividerlo con altre persone: è legato al tuo account."
+#: templates/main/configure.html:13
+msgid "Install in Nuvio"
+msgstr "Installa in Nuvio"
 
-#: templates/main/configure.html:31
-msgid "Copy"
-msgstr "Copia"
-
-#: templates/main/configure.html:38
+#: templates/main/configure.html:14
 msgid "Install in Stremio"
 msgstr "Installa in Stremio"
 
-#: templates/main/configure.html:44
+#: templates/main/configure.html:17
+msgid "Or copy the addon link"
+msgstr "Oppure copia il link dell'addon"
+
+#: templates/main/configure.html:20
+msgid "Copied"
+msgstr "Copiato"
+
+#: templates/main/configure.html:20
+msgid "Copy"
+msgstr "Copia"
+
+#: templates/main/configure.html:23
+msgid "This is your personal addon link. Do not share it with others as it's tied to your account."
+msgstr "Questo è il tuo link addon personale. Non condividerlo con altre persone: è legato al tuo account."
+
+#: templates/main/configure.html:25
 msgid "There was a problem generating your addon link. Please contact support."
 msgstr "Si è verificato un problema durante la creazione del tuo link addon. Contatta l'assistenza."
 
-#: templates/main/configure.html:52
-msgid "Installation Instructions"
-msgstr "Istruzioni per l'installazione"
+#: templates/main/configure.html:28 templates/main/configure.html:29
+msgid "What's next"
+msgstr "Cosa fare dopo"
 
-#: templates/main/configure.html:57
-msgid "Open Stremio"
-msgstr "Apri Stremio"
-
-#: templates/main/configure.html:57
-msgid "on your device"
-msgstr "sul tuo dispositivo"
-
-#: templates/main/configure.html:60
-msgid "Click the \"Install in Stremio\" button"
-msgstr "Clicca sul pulsante \"Installa in Stremio\""
-
-#: templates/main/configure.html:60
-msgid "above, or copy the addon URL and add it manually in Stremio"
-msgstr "sopra, o copia l'URL dell'addon e aggiungilo manualmente in Stremio"
-
-#: templates/main/configure.html:63
+#: templates/main/configure.html:31
 msgid "Confirm the installation"
 msgstr "Conferma l'installazione"
 
-#: templates/main/configure.html:63
-msgid "when prompted by Stremio"
-msgstr "quando viene richiesto da Stremio"
+#: templates/main/configure.html:31
+msgid "Nuvio/Stremio will open and ask whether to add the addon."
+msgstr "Nuvio/Stremio si aprirà e chiederà se aggiungere l'addon."
 
-#: templates/main/configure.html:66
-msgid "Start watching content"
-msgstr "Inizia a guardare i contenuti"
+#: templates/main/configure.html:32 templates/main/index.html:70
+msgid "Play a movie or an episode"
+msgstr "Riproduci un film o un episodio"
 
-#: templates/main/configure.html:66
-msgid "with community subtitles"
-msgstr "con i sottotitoli della community"
+#: templates/main/configure.html:32 templates/main/index.html:70
+msgid "The subtitle list will include the ones from Community Subtitles."
+msgstr "L'elenco dei sottotitoli includerà quelli di Community Subtitles."
 
-#: templates/main/configure.html:76
-msgid "Addon Features"
-msgstr "Funzionalità dell'addon"
+#: templates/main/configure.html:33
+msgid "Change the subtitles if needed"
+msgstr "Cambia i sottotitoli se serve"
 
-#: templates/main/configure.html:82
-msgid "Automatic subtitle detection"
-msgstr "Rilevamento automatico dei sottotitoli"
+#: templates/main/configure.html:33
+msgid "The title you played will be on the dashboard of this site."
+msgstr "Troverai il titolo riprodotto nel pannello di questo sito."
 
-#: templates/main/configure.html:86
-msgid "Community-contributed subtitles"
-msgstr "Sottotitoli con i contributi della community"
+#: templates/main/configure.html:38 templates/main/configure.html:39
+msgid "On a TV"
+msgstr "Su una TV"
 
-#: templates/main/configure.html:90
-msgid "Quality voting system"
-msgstr "Sistema di votazione qualitativo"
+#: templates/main/configure.html:40
+msgid "Copy the link and add it in the addon settings of your player."
+msgstr "Copia il link e aggiungilo nelle impostazioni degli addon del tuo player."
 
-#: templates/main/configure.html:94
-msgid "Multiple language support"
-msgstr "Supporto per più lingue"
-
-#: templates/main/configure.html:102
+#: templates/main/configure.html:42 templates/main/configure.html:43
 msgid "Need Help?"
 msgstr "Serve aiuto?"
 
-#: templates/main/configure.html:105
-msgid "If you're having trouble installing the addon, try these steps:"
-msgstr "Se hai problemi a installare l'addon, prova questi passaggi:"
+#: templates/main/configure.html:45
+msgid "Make sure you have the latest version of Nuvio/Stremio"
+msgstr "Assicurati di avere l'ultima versione di Nuvio/Stremio"
 
-#: templates/main/configure.html:107
-msgid "Make sure you have the latest version of Stremio"
-msgstr "Assicurati di avere l'ultima versione di Stremio"
+#: templates/main/configure.html:46
+msgid "Try copying the URL and adding it manually in Nuvio/Stremio"
+msgstr "Prova a copiare l'URL e aggiungerlo manualmente in Nuvio/Stremio"
 
-#: templates/main/configure.html:108
-msgid "Try copying the URL and adding it manually in Stremio"
-msgstr "Prova a copiare l'URL e aggiungerlo manualmente in Stremio"
+#: templates/main/configure.html:47
+msgid "Restart Nuvio/Stremio and try again"
+msgstr "Riavvia Nuvio/Stremio e riprova"
 
-#: templates/main/configure.html:109
-msgid "Restart Stremio and try again"
-msgstr "Riavvia Stremio e riprova"
+#: templates/main/content_detail.html:7
+#, python-format
+msgid "Subtitles by %(name)s"
+msgstr "Sottotitoli di %(name)s"
 
-#: templates/main/content_detail.html:23
-msgid "Content Information"
-msgstr "Informazioni sul contenuto"
+#: templates/main/content_detail.html:11 templates/main/index.html:31
+msgid "Matches Current Video"
+msgstr "Corrisponde al video attuale"
 
-#: templates/main/content_detail.html:28
-msgid "Type:"
-msgstr "Tipo:"
+#: templates/main/content_detail.html:12
+msgid "Different Video Version"
+msgstr "Versione video diversa"
 
-#: templates/main/content_detail.html:30 templates/main/dashboard.html:63
-#: templates/main/upload_subtitle.html:162
-msgid "Movie"
-msgstr "Film"
+#: templates/main/content_detail.html:13
+msgid "No Hash Specific"
+msgstr "Nessun hash specifico"
 
-#: templates/main/content_detail.html:30 templates/main/dashboard.html:63
-#: templates/main/upload_subtitle.html:162
-msgid "Series"
-msgstr "Serie"
+#: templates/main/content_detail.html:15
+msgid "Hearing Impaired"
+msgstr "Non udenti"
 
-#: templates/main/content_detail.html:34
-msgid "ID:"
-msgstr "ID:"
+#: templates/main/content_detail.html:19
+msgid "Rating:"
+msgstr "Valutazione:"
 
-#: templates/main/content_detail.html:38
-#: templates/main/selected_subtitles.html:92
-msgid "Video Hash:"
-msgstr "Hash del video:"
+#: templates/main/content_detail.html:20
+msgid "Downloads:"
+msgstr "Download:"
 
-#: templates/main/content_detail.html:44
-msgid "Filename:"
-msgstr "Nome file:"
+#: templates/main/content_detail.html:21
+msgid "Votes:"
+msgstr "Voti:"
 
-#: templates/main/content_detail.html:50
-msgid "Season:"
-msgstr "Stagione:"
+#: templates/main/content_detail.html:41 templates/main/content_detail.html:106
+#: templates/main/my_subtitles.html:17
+msgid "Delete Subtitle"
+msgstr "Elimina sottotitoli"
 
-#: templates/main/content_detail.html:55
-msgid "Episode:"
-msgstr "Episodio:"
+#: templates/main/content_detail.html:41 templates/main/content_detail.html:106
+msgid "Are you sure you want to delete this subtitle? This action cannot be undone."
+msgstr "Si è sicuri di voler eliminare questo file? Questa azione non può essere annullata."
 
-#: templates/main/content_detail.html:61
-msgid "Year:"
-msgstr "Anno:"
+#: templates/main/content_detail.html:52
+msgid "Select"
+msgstr "Seleziona"
 
-#: templates/main/content_detail.html:66
-msgid "Runtime:"
-msgstr "Durata:"
+#: templates/main/content_detail.html:60
+#: templates/main/selected_subtitles.html:6
+#: templates/main/selected_subtitles.html:12
+msgid "Selected Subtitles"
+msgstr "Sottotitoli selezionati"
+
+#: templates/main/content_detail.html:64 templates/main/index.html:29
+msgid "First in the list in Nuvio/Stremio"
+msgstr "Primi nell'elenco in Nuvio/Stremio"
+
+#: templates/main/content_detail.html:65
+msgid "The others are in the list below them."
+msgstr "Gli altri sono nell'elenco subito sotto."
+
+#: templates/main/content_detail.html:67
+msgid "Nuvio/Stremio will show these subtitles"
+msgstr "Nuvio/Stremio mostrerà questi sottotitoli"
 
 #: templates/main/content_detail.html:71
-msgid "Genres:"
-msgstr "Generi:"
-
-#: templates/main/content_detail.html:96
-msgid "Overview"
-msgstr "Sommario"
-
-#: templates/main/content_detail.html:105
-msgid "Community Subtitles"
-msgstr "Sottotitoli della community"
-
-#: templates/main/content_detail.html:111
-msgid "Reset All Selections"
-msgstr "Ripristina tutte le selezioni"
-
-#: templates/main/content_detail.html:111
-msgid "Reset"
-msgstr "Reimposta"
-
-#: templates/main/content_detail.html:115
-msgid "Upload New"
-msgstr "Carica nuovo"
-
-#: templates/main/content_detail.html:115
-#: templates/main/upload_subtitle.html:197
-msgid "Upload"
-msgstr "Carica"
-
-#: templates/main/content_detail.html:130
-msgid "Currently Selected"
-msgstr "Attualmente selezionato"
-
-#: templates/main/content_detail.html:134
-#: templates/main/content_detail.html:141
 msgid "Auto Selected"
 msgstr "Selezione automatica"
 
-#: templates/main/content_detail.html:136
-#: templates/main/content_detail.html:143
+#: templates/main/content_detail.html:73
 msgid "User Selected"
-msgstr "Utente selezionato"
+msgstr "Selezione manuale"
 
-#: templates/main/content_detail.html:139
-msgid "Provider"
-msgstr "Provider"
+#: templates/main/content_detail.html:94
+msgid "Link this subtitle to the current video version for the community"
+msgstr "Collega questi sottotitoli alla versione del video attuale per la community"
 
-#: templates/main/content_detail.html:170
-msgid "No subtitle selected for this language."
-msgstr "Nessun sottotitolo selezionato per questa lingua."
+#: templates/main/content_detail.html:94
+msgid "They fit my file"
+msgstr "Vanno bene per il mio file"
 
-#: templates/main/content_detail.html:218
-msgid "No community subtitles available for this content yet."
-msgstr "Nessun sottotitolo della community disponibile per questo contenuto."
+#: templates/main/content_detail.html:97
+msgid "Download"
+msgstr "Scarica"
 
-#: templates/main/content_detail.html:220
+#: templates/main/content_detail.html:102
+#: templates/main/selected_subtitles.html:31
+msgid "Reset choice"
+msgstr "Reimposta la scelta"
+
+#: templates/main/content_detail.html:118
+msgid "Content Information"
+msgstr "Informazioni sul contenuto"
+
+#: templates/main/content_detail.html:126
+msgid "Your file:"
+msgstr "Il tuo file:"
+
+#: templates/main/content_detail.html:137
+#: templates/main/upload_subtitle.html:76
+msgid "Subtitle Language"
+msgstr "Lingua sottotitoli"
+
+#: templates/main/content_detail.html:145
+msgid "No languages selected"
+msgstr "Nessuna linguua selezionata"
+
+#: templates/main/content_detail.html:157
+msgid "No subtitles in this language yet"
+msgstr "Ancora nessun sottotitolo in questa lingua"
+
+#: templates/main/content_detail.html:158
 msgid "Be the first to upload subtitles"
 msgstr "Carica per primo i sottotitoli"
 
-#: templates/main/content_detail.html:229
-msgid "Provider Results"
-msgstr "Risultati del provider"
+#: templates/main/content_detail.html:162
+#: templates/main/content_detail.html:164
+msgid "Other subtitles"
+msgstr "Altri sottotitoli"
 
-#: templates/main/content_detail.html:265
-msgid "No subtitles found from providers for your criteria and preferred languages."
-msgstr "Nessun sottotitolo trovato dai provider per i tuoi criteri e le lingue preferite."
+#: templates/main/content_detail.html:167
+msgid "Source"
+msgstr "Fonte"
 
-#: templates/main/content_detail.html:265
+#: templates/main/content_detail.html:168
+#: templates/main/upload_subtitle.html:21
+msgid "All"
+msgstr "Tutto"
+
+#: templates/main/content_detail.html:183
+msgid "The community has not added any other subtitles here yet."
+msgstr "La community non ha ancora aggiunto altri sottotitoli qui."
+
+#: templates/main/content_detail.html:183
+msgid "Add yours"
+msgstr "Aggiungi i tuoi"
+
+#: templates/main/content_detail.html:188
+msgid "Providers"
+msgstr "Provider"
+
+#: templates/main/content_detail.html:193
+#, python-brace-format
+msgid "Show the rest ({n})"
+msgstr "Mostra gli altri ({n})"
+
+#: templates/main/content_detail.html:195
+msgid "You have no connected providers."
+msgstr "Non hai provider collegati."
+
+#: templates/main/content_detail.html:195
 msgid "Configure providers in your account settings"
 msgstr "Configura i provider nelle impostazioni del tuo account"
 
-#: templates/main/content_detail.html:265
-msgid "to see results here."
-msgstr "per vedere i risultati qui."
+#: templates/main/content_detail.html:197
+msgid "No subtitles found from providers for your criteria and preferred languages."
+msgstr "Nessun sottotitolo trovato dai provider per i tuoi criteri e le lingue preferite."
+
+#: templates/main/dashboard.html:8
+#, python-format
+msgid "Hi, %(username)s"
+msgstr "Ciao, %(username)s"
 
 #: templates/main/dashboard.html:8
 msgid "Your Dashboard"
 msgstr "Il tuo pannello"
 
-#: templates/main/dashboard.html:11
-#, python-format
-msgid "Welcome back, %(username)s! Here's your recent activity and subtitle history."
-msgstr "Bentornato, %(username)s! Ecco la tua attività recente e la cronologia dei sottotitoli."
+#: templates/main/dashboard.html:14 templates/main/dashboard.html:17
+msgid "Last played"
+msgstr "Ultima riproduzione"
 
-#: templates/main/dashboard.html:13
-msgid "Welcome back, Guest! Here's your recent activity and subtitle history."
-msgstr "Bentornato, Ospite! Ecco la tua attività recente e la cronologia dei sottotitoli."
+#: templates/main/dashboard.html:22
+msgid "Choose subtitles"
+msgstr "Scegli i sottotitoli"
 
-#: templates/main/dashboard.html:23
-msgid "Recent Activity"
-msgstr "Attività recente"
+#: templates/main/dashboard.html:24 templates/main/dashboard.html:58
+msgid "Delete Activity"
+msgstr "Elimina attività"
 
-#: templates/main/dashboard.html:24
-msgid "Elements:"
-msgstr "Elementi:"
+#: templates/main/dashboard.html:24 templates/main/dashboard.html:58
+msgid "Are you sure you want to delete this activity record?"
+msgstr "Sei sicuro di voler eliminare questa attività registrata?"
 
-#: templates/main/dashboard.html:27
+#: templates/main/dashboard.html:30
+msgid "Nothing has been played yet"
+msgstr "Non è stato ancora riprodotto nulla"
+
+#: templates/main/dashboard.html:31
+msgid "Install the addon and play a movie or an episode in Nuvio/Stremio. It will show up here and you will be able to change its subtitles."
+msgstr "Installa l'addon e riproduci un film o un episodio in Nuvio/Stremio. Comparirà qui e potrai cambiare i suoi sottotitoli."
+
+#: templates/main/dashboard.html:40 templates/main/dashboard.html:42
+msgid "Earlier"
+msgstr "In precedenza"
+
+#: templates/main/dashboard.html:63
 #, python-format
 msgid "We store only your last %(max)s activities."
 msgstr "Conserviamo solo le tue ultime %(max)s attività."
 
-#: templates/main/dashboard.html:70
-msgid "Are you sure you want to delete this activity record?"
-msgstr "Sei sicuro di voler eliminare questa attività registrata?"
+#: templates/main/dashboard.html:68 templates/main/dashboard.html:69
+msgid "Your subtitles"
+msgstr "I tuoi sottotitoli"
 
-#: templates/main/dashboard.html:72
-msgid "Delete Activity"
-msgstr "Elimina attività"
-
-#: templates/main/dashboard.html:87
-msgid "No recent activity found. Start watching content in Stremio with the addon installed!"
-msgstr "Nessuna attività recente trovata. Inizia a guardare i contenuti in Stremio con l'addon installato!"
-
-#: templates/main/dashboard.html:100
-msgid "Install the addon in Stremio to start using community subtitles:"
-msgstr "Installa l'addon in Stremio per iniziare a usare i sottotitoli della community:"
-
-#: templates/main/dashboard.html:107
-msgid "Your Stats"
-msgstr "Le tue statistiche"
-
-#: templates/main/dashboard.html:112
-msgid "Uploaded Subtitles"
-msgstr "Sottotitoli caricati"
-
-#: templates/main/dashboard.html:116 templates/main/selected_subtitles.html:4
-#: templates/main/selected_subtitles.html:9
-msgid "Selected Subtitles"
-msgstr "Sottotitoli selezionati"
-
-#: templates/main/dashboard.html:120
+#: templates/main/dashboard.html:73
 msgid "Votes Cast"
 msgstr "Voti espressi"
 
-#: templates/main/index.html:7
-msgid "Stremio Community Subtitles Addon"
-msgstr "Addon Stremio Community Subtitles"
+#: templates/main/index.html:8
+msgid "Community subtitles in Nuvio/Stremio"
+msgstr "I sottotitoli della community in Nuvio/Stremio"
 
 #: templates/main/index.html:11
-msgid "Find, share, and vote on subtitles provided by the community for Stremio. Log in or register to get started and receive your personalized addon installation link."
-msgstr "Trova, condividi e vota i sottotitoli forniti dalla community per Stremio. Effettua l'accesso o registrati per iniziare e ricevere il link di installazione personalizzato dell'addon."
+msgid "Find, share, and vote on subtitles provided by the community for Nuvio/Stremio. Log in or register to get started and receive your personalized addon installation link."
+msgstr "Trova, condividi e vota i sottotitoli forniti dalla community per Nuvio/Stremio. Effettua l'accesso o registrati per iniziare e ricevere il link di installazione personalizzato dell'addon."
 
 #: templates/main/index.html:13
-msgid "Find, share, and vote on subtitles provided by the community for Stremio. Log in to get started and receive your personalized addon installation link."
-msgstr "Trova, condividi e vota i sottotitoli forniti dalla community per Stremio. Accedi per iniziare e ricevere il tuo link personale di installazione dell'addon."
+msgid "Find, share, and vote on subtitles provided by the community for Nuvio/Stremio. Log in to get started and receive your personalized addon installation link."
+msgstr "Trova, condividi e vota i sottotitoli forniti dalla community per Nuvio/Stremio. Accedi per iniziare e ricevere il tuo link personale di installazione dell'addon."
 
-#: templates/main/index.html:30
+#: templates/main/index.html:43
 msgid "Find Subtitles"
 msgstr "Trova sottotitoli"
 
-#: templates/main/index.html:31
-msgid "Easily find subtitles for your favorite movies and TV shows directly in Stremio."
-msgstr "Trova facilmente i sottotitoli per i tuoi film e programmi TV preferiti direttamente in Stremio."
+#: templates/main/index.html:44
+msgid "Easily find subtitles for your favorite movies and TV shows directly in Nuvio/Stremio."
+msgstr "Trova facilmente i sottotitoli per i tuoi film e programmi TV preferiti direttamente in Nuvio/Stremio."
 
-#: templates/main/index.html:39
+#: templates/main/index.html:48
 msgid "Share Subtitles"
 msgstr "Condividi sottotitoli"
 
-#: templates/main/index.html:40
+#: templates/main/index.html:49
 msgid "Upload and share your subtitles with the community to help others enjoy content in their language."
 msgstr "Carica e condividi i tuoi sottotitoli con la community per aiutare gli altri a fruire dei contenuti nella loro lingua."
 
-#: templates/main/index.html:48
+#: templates/main/index.html:53
 msgid "Vote on Quality"
 msgstr "Votazione sulla qualità"
 
-#: templates/main/index.html:49
+#: templates/main/index.html:54
 msgid "Vote on subtitles to help others find the best quality translations for their viewing experience."
 msgstr "Vota i sottotitoli per aiutare gli altri a trovare le migliori traduzioni di qualità per la loro esperienza di visualizzazione."
 
-#: templates/main/index.html:57
+#: templates/main/index.html:59
+msgid "You can also connect other providers"
+msgstr "Puoi collegare anche altri provider"
+
+#: templates/main/index.html:64
 msgid "How It Works"
 msgstr "Come funziona"
 
-#: templates/main/index.html:64
-msgid "Register for an account"
-msgstr "Registra un account"
-
-#: templates/main/index.html:66
-msgid "Install the addon in Stremio using your personal link"
-msgstr "Installa l'addon in Stremio utilizzando il tuo link personale"
-
 #: templates/main/index.html:67
-msgid "Start watching content with community subtitles"
-msgstr "Inizia a guardare i contenuti con i sottotitoli della community"
+msgid "Choose the languages you watch in."
+msgstr "Scegli le lingue in cui guardi i contenuti."
 
-#: templates/main/index.html:68
+#: templates/main/index.html:69
+msgid "Install the addon in Nuvio/Stremio using your personal link"
+msgstr "Installa l'addon in Nuvio/Stremio utilizzando il tuo link personale"
+
+#: templates/main/index.html:71
+msgid "Add something of your own"
+msgstr "Aggiungi qualcosa di tuo"
+
+#: templates/main/index.html:71
 msgid "Upload your own subtitles or vote on existing ones"
 msgstr "Carica i tuoi sottotitoli o vota quelli esistenti"
 
-#: templates/main/my_subtitles.html:11
-msgid "Manage all subtitles you've submitted to the community."
-msgstr "Gestisci tutti i sottotitoli che hai inviato alla community."
+#: templates/main/my_subtitles.html:12
+msgid "Uploaded Subtitles"
+msgstr "Sottotitoli caricati"
 
-#: templates/main/my_subtitles.html:51
-#: templates/main/selected_subtitles.html:58
-#: templates/main/voted_subtitles.html:56
-msgid "Author:"
-msgstr "Autore:"
-
-#: templates/main/my_subtitles.html:65
-#, python-format
-msgid "%(votes)s votes"
-msgstr "%(votes)s voti"
-
-#: templates/main/my_subtitles.html:80
+#: templates/main/my_subtitles.html:17
 msgid "Are you sure you want to delete this subtitle?"
 msgstr "Sei sicuro di voler eliminare questi sottotitoli?"
 
-#: templates/main/my_subtitles.html:82
-#: templates/main/selected_subtitles.html:110
-msgid "Delete"
-msgstr "Elimina"
-
-#: templates/main/my_subtitles.html:104
+#: templates/main/my_subtitles.html:24
 msgid "No Subtitles Yet"
 msgstr "Sottotitoli non ancora disponibili"
 
-#: templates/main/my_subtitles.html:105
+#: templates/main/my_subtitles.html:24
 msgid "You haven't uploaded any subtitles yet."
 msgstr "Non hai ancora caricato sottotitoli."
 
-#: templates/main/my_subtitles.html:107
+#: templates/main/my_subtitles.html:25
 msgid "Upload Your First Subtitle"
 msgstr "Carica i tuoi primi sottotitoli"
 
-#: templates/main/selected_subtitles.html:11
-msgid "View and manage all subtitles you've selected for your videos."
-msgstr "Visualizza e gestisci tutti i sottotitoli che hai selezionato per i tuoi video."
-
-#: templates/main/selected_subtitles.html:21
-#: templates/main/selected_subtitles.html:128
-msgid "My Selected Subtitles"
-msgstr "Sottotitoli selezionati"
-
-#: templates/main/selected_subtitles.html:60
-msgid "Votes:"
-msgstr "Voti:"
-
-#: templates/main/selected_subtitles.html:97
-msgid "Selected:"
-msgstr "Selezionati:"
-
-#: templates/main/selected_subtitles.html:108
+#: templates/main/selected_subtitles.html:31
 msgid "Are you sure you want to delete this selection?"
 msgstr "Sei sicuro di voler eliminare questa selezione?"
 
-#: templates/main/selected_subtitles.html:132
+#: templates/main/selected_subtitles.html:38
 msgid "No Selections Yet"
 msgstr "Selezioni non ancora disponibili"
 
-#: templates/main/selected_subtitles.html:133
+#: templates/main/selected_subtitles.html:38
 msgid "You haven't selected any subtitles yet."
 msgstr "Non hai ancora selezionato sottotitoli."
 
@@ -1627,10 +1541,6 @@ msgstr "Titolo, ID o link di IMDb o Kitsu"
 msgid "Type"
 msgstr "Tipo"
 
-#: templates/main/upload_subtitle.html:21
-msgid "All"
-msgstr "Tutto"
-
 #: templates/main/upload_subtitle.html:22
 msgid "Movies"
 msgstr "Film"
@@ -1638,11 +1548,6 @@ msgstr "Film"
 #: templates/main/upload_subtitle.html:23
 msgid "TV series"
 msgstr "Serie TV"
-
-#: templates/main/upload_subtitle.html:24
-#: templates/main/upload_subtitle.html:162
-msgid "Anime"
-msgstr "Anime"
 
 #: templates/main/upload_subtitle.html:27
 msgid "Recently watched"
@@ -1690,10 +1595,6 @@ msgstr "Episodio"
 msgid "Details"
 msgstr "Dettagli"
 
-#: templates/main/upload_subtitle.html:76
-msgid "Subtitle Language"
-msgstr "Lingua sottotitoli"
-
 #: templates/main/upload_subtitle.html:79
 msgid "Your languages"
 msgstr "Le tue lingue"
@@ -1731,230 +1632,198 @@ msgstr "Torna ai contenuti"
 msgid "Another title"
 msgstr "Un altro titolo"
 
-#: templates/main/upload_subtitle.html:163
+#: templates/main/upload_subtitle.html:164
 #, python-brace-format
 msgid "Seasons: {n}"
 msgstr "Stagioni: {n}"
 
-#: templates/main/upload_subtitle.html:164
+#: templates/main/upload_subtitle.html:165
 #, python-brace-format
 msgid "Episodes: {n}"
 msgstr "Episodi: {n}"
 
-#: templates/main/upload_subtitle.html:165
-#, python-brace-format
-msgid "Season {season}, episode {episode}"
-msgstr "Stagione {season}, episodio {episode}"
-
-#: templates/main/upload_subtitle.html:166
-#, python-brace-format
-msgid "Episode {episode}"
-msgstr "Episodio {episode}"
-
-#: templates/main/upload_subtitle.html:167
-#, python-brace-format
-msgid "Season {season}"
-msgstr "Stagione {season}"
-
-#: templates/main/upload_subtitle.html:168
+#: templates/main/upload_subtitle.html:169
 msgid "Specials"
 msgstr "Speciali"
 
-#: templates/main/upload_subtitle.html:169
+#: templates/main/upload_subtitle.html:170
 msgid "Several seasons"
 msgstr "Più stagioni"
 
-#: templates/main/upload_subtitle.html:170
+#: templates/main/upload_subtitle.html:171
 msgid "Change title"
 msgstr "Cambia titolo"
 
-#: templates/main/upload_subtitle.html:171
+#: templates/main/upload_subtitle.html:172
 #, python-brace-format
 msgid "Nothing matches \"{query}\". Try the original title or paste a link from IMDb or Kitsu."
 msgstr "Nessun risultato per \"{query}\". Prova con il titolo originale o incolla un link di IMDb o Kitsu."
 
-#: templates/main/upload_subtitle.html:172
+#: templates/main/upload_subtitle.html:173
 #, python-brace-format
 msgid "Nothing of this type matches \"{query}\"."
 msgstr "Niente di questo tipo corrisponde a \"{query}\"."
 
-#: templates/main/upload_subtitle.html:173
+#: templates/main/upload_subtitle.html:174
 msgid "Something went wrong. Refresh the page and try again."
 msgstr "Qualcosa è andato storto. Aggiorna la pagina e riprova."
 
-#: templates/main/upload_subtitle.html:174
+#: templates/main/upload_subtitle.html:175
 msgid "No connection to the server. Try again in a moment."
 msgstr "Nessuna connessione al server. Riprova tra un momento."
 
-#: templates/main/upload_subtitle.html:175
+#: templates/main/upload_subtitle.html:176
 msgid "Drop the subtitle file here"
 msgstr "Trascina qui il file dei sottotitoli"
 
-#: templates/main/upload_subtitle.html:176
+#: templates/main/upload_subtitle.html:177
 msgid "Drop an episode or an archive with the season here"
 msgstr "Trascina qui un episodio o un archivio con la stagione"
 
-#: templates/main/upload_subtitle.html:177
+#: templates/main/upload_subtitle.html:178
 msgid "We will recognize the encoding and the video version."
 msgstr "Riconosceremo la codifica e la versione del video."
 
-#: templates/main/upload_subtitle.html:178
+#: templates/main/upload_subtitle.html:179
 msgid "Episodes are matched by file names. You can also choose several files at once."
 msgstr "Gli episodi vengono abbinati in base ai nomi dei file. Puoi anche scegliere più file insieme."
 
-#: templates/main/upload_subtitle.html:179
+#: templates/main/upload_subtitle.html:180
 #, python-brace-format
 msgid "These files are too large. The limit is {size} MB."
 msgstr "Questi file sono troppo grandi. Il limite è di {size} MB."
 
-#: templates/main/upload_subtitle.html:180
+#: templates/main/upload_subtitle.html:181
 #, python-brace-format
 msgid "This file type is not supported: {name}"
 msgstr "Questo tipo di file non è supportato: {name}"
 
-#: templates/main/upload_subtitle.html:181
+#: templates/main/upload_subtitle.html:182
 #, python-brace-format
 msgid "Files: {n}"
 msgstr "File: {n}"
 
-#: templates/main/upload_subtitle.html:182
+#: templates/main/upload_subtitle.html:183
 msgid "Ready to upload"
 msgstr "Pronto per il caricamento"
 
-#: templates/main/upload_subtitle.html:183
+#: templates/main/upload_subtitle.html:184
 #, python-brace-format
 msgid "Matched files: {n} of {total}"
 msgstr "File abbinati: {n} di {total}"
 
-#: templates/main/upload_subtitle.html:184
+#: templates/main/upload_subtitle.html:185
 #, python-brace-format
 msgid "Episodes covered: {n} of {total}"
 msgstr "Episodi coperti: {n} di {total}"
 
-#: templates/main/upload_subtitle.html:185
+#: templates/main/upload_subtitle.html:186
 msgid "All episodes covered"
 msgstr "Tutti gli episodi coperti"
 
-#: templates/main/upload_subtitle.html:186
+#: templates/main/upload_subtitle.html:187
 msgid "Skip this file"
 msgstr "Salta questo file"
 
-#: templates/main/upload_subtitle.html:187
+#: templates/main/upload_subtitle.html:188
 msgid "Episode not recognized"
 msgstr "Episodio non riconosciuto"
 
-#: templates/main/upload_subtitle.html:188
+#: templates/main/upload_subtitle.html:189
 msgid "Skipped, a different language"
 msgstr "Saltato, lingua diversa"
 
-#: templates/main/upload_subtitle.html:189
+#: templates/main/upload_subtitle.html:190
 msgid "Skipped"
 msgstr "Saltato"
 
-#: templates/main/upload_subtitle.html:190
+#: templates/main/upload_subtitle.html:191
 msgid "Another file has this episode too"
 msgstr "Anche un altro file ha questo episodio"
 
-#: templates/main/upload_subtitle.html:191
+#: templates/main/upload_subtitle.html:192
 #, python-brace-format
 msgid "Files without an episode that will be skipped: {n}"
 msgstr "File senza episodio che verranno saltati: {n}"
 
-#: templates/main/upload_subtitle.html:192
+#: templates/main/upload_subtitle.html:193
 #, python-brace-format
 msgid "Episode for the file {name}"
 msgstr "Episodio per il file {name}"
 
-#: templates/main/upload_subtitle.html:193
+#: templates/main/upload_subtitle.html:194
 #, python-brace-format
 msgid "Season for the file {name}"
 msgstr "Stagione per il file {name}"
 
-#: templates/main/upload_subtitle.html:194
+#: templates/main/upload_subtitle.html:195
 msgid "Read from the file name, you can correct it."
 msgstr "Letta dal nome del file, puoi correggerla."
 
-#: templates/main/upload_subtitle.html:195
+#: templates/main/upload_subtitle.html:196
 msgid "Leave empty to use the name of each file."
 msgstr "Lascia vuoto per usare il nome di ogni file."
 
-#: templates/main/upload_subtitle.html:196
+#: templates/main/upload_subtitle.html:197
 msgid "Name of each file"
 msgstr "Nome di ogni file"
 
 #: templates/main/upload_subtitle.html:198
+msgid "Upload"
+msgstr "Carica"
+
+#: templates/main/upload_subtitle.html:199
 msgid "Uploading..."
 msgstr "Caricamento..."
 
-#: templates/main/upload_subtitle.html:199
+#: templates/main/upload_subtitle.html:200
 msgid "Subtitles uploaded"
 msgstr "Sottotitoli caricati"
 
-#: templates/main/upload_subtitle.html:200
+#: templates/main/upload_subtitle.html:201
 msgid "Nothing was uploaded"
 msgstr "Non è stato caricato nulla"
 
-#: templates/main/upload_subtitle.html:201
+#: templates/main/upload_subtitle.html:202
 #, python-brace-format
 msgid "Added: {n}"
 msgstr "Aggiunti: {n}"
 
-#: templates/main/upload_subtitle.html:202
+#: templates/main/upload_subtitle.html:203
 #, python-brace-format
 msgid "Already in the database: {n}"
 msgstr "Già nel database: {n}"
 
-#: templates/main/upload_subtitle.html:203
+#: templates/main/upload_subtitle.html:204
 #, python-brace-format
 msgid "Not added: {n}"
 msgstr "Non aggiunti: {n}"
 
-#: templates/main/upload_subtitle.html:204
-msgid "They are already selected on your account, so Stremio will show them next time you play it."
-msgstr "Sono già selezionati sul tuo account, quindi Stremio li mostrerà alla prossima riproduzione."
-
 #: templates/main/upload_subtitle.html:205
+msgid "They are already selected on your account, so Nuvio/Stremio will show them next time you play it."
+msgstr "Sono già selezionati sul tuo account, quindi Nuvio/Stremio li mostrerà alla prossima riproduzione."
+
+#: templates/main/upload_subtitle.html:206
 msgid "Subtitle uploaded, but failed to auto-select."
 msgstr "Sottotitoli caricati, ma non è stato possibile selezionare automaticamente."
 
-#: templates/main/upload_subtitle.html:206
+#: templates/main/upload_subtitle.html:207
 msgid "Upload another season"
 msgstr "Carica un'altra stagione"
 
-#: templates/main/upload_subtitle.html:207
+#: templates/main/upload_subtitle.html:208
 msgid "Upload another file"
 msgstr "Carica un altro file"
 
-#: templates/main/voted_subtitles.html:4 templates/main/voted_subtitles.html:9
+#: templates/main/voted_subtitles.html:6 templates/main/voted_subtitles.html:12
 msgid "Voted Subtitles"
 msgstr "Sottotitoli votati"
 
-#: templates/main/voted_subtitles.html:11
-msgid "View and manage all your subtitle votes."
-msgstr "Visualizza e gestisci tutti i tuoi voti ai sottotitoli."
-
-#: templates/main/voted_subtitles.html:21
-#: templates/main/voted_subtitles.html:100
-msgid "My Voted Subtitles"
-msgstr "I miei sottotitoli votati"
-
-#: templates/main/voted_subtitles.html:58
-msgid "Total Votes:"
-msgstr "Voti totali:"
-
-#: templates/main/voted_subtitles.html:73
-msgid "Your Vote:"
-msgstr "Il tuo voto:"
-
-#: templates/main/voted_subtitles.html:76
-msgid "Voted:"
-msgstr "Votazione:"
-
-#: templates/main/voted_subtitles.html:104
+#: templates/main/voted_subtitles.html:30
 msgid "No Votes Yet"
 msgstr "Voti non ancora disponibili"
 
-#: templates/main/voted_subtitles.html:105
+#: templates/main/voted_subtitles.html:30
 msgid "You haven't voted on any subtitles yet."
 msgstr "Non hai ancora votato sottotitoli."
 
@@ -2005,8 +1874,8 @@ msgid "SubDL API page"
 msgstr "Pagina API SubDL"
 
 #: templates/providers/subdl_form.html:18
-msgid "SubDL returns ZIP files that may contain ASS format. This option will always add an ass entry in Stremio, even if there are no .ass subtitles in the .zip."
-msgstr "SubDL restituisce file ZIP che possono contenere il formato ASS. Questa opzione aggiungerà sempre una voce .ass in Stremio, anche se non ci sono sottotitoli .ass nello .zip."
+msgid "SubDL returns ZIP files that may contain ASS format. This option will always add an ass entry in Nuvio/Stremio, even if there are no .ass subtitles in the .zip."
+msgstr "SubDL restituisce file ZIP che possono contenere il formato ASS. Questa opzione aggiungerà sempre una voce .ass in Nuvio/Stremio, anche se non ci sono sottotitoli .ass nello .zip."
 
 #: templates/providers/subdl_form.html:25
 #: templates/providers/subsource_form.html:23
@@ -2030,8 +1899,8 @@ msgid "SubSource API page"
 msgstr "Pagina API SubSource"
 
 #: templates/providers/subsource_form.html:16
-msgid "SubSource returns ZIP files that may contain ASS format. This option will always add an ass entry in Stremio, even if there are no .ass subtitles in the .zip."
-msgstr "SubSource restituisce file ZIP che possono contenere il formato ASS. Questa opzione aggiungerà sempre una voce .ass in Stremio, anche se non ci sono sottotitoli .ass nello .zip."
+msgid "SubSource returns ZIP files that may contain ASS format. This option will always add an ass entry in Nuvio/Stremio, even if there are no .ass subtitles in the .zip."
+msgstr "SubSource restituisce file ZIP che possono contenere il formato ASS. Questa opzione aggiungerà sempre una voce .ass in Nuvio/Stremio, anche se non ci sono sottotitoli .ass nello .zip."
 
 #: templates/providers/subsource_form.html:23
 msgid "SubSource offers API access for subtitle downloads. Check their website for current limits."
@@ -2050,7 +1919,7 @@ msgid "is a Romanian subtitle database. It primarily offers Romanian subtitles, 
 msgstr "è un database di sottotitoli rumeno. Offre soprattutto sottotitoli in rumeno, ma anche in inglese, italiano, francese, tedesco, ungherese, greco, portoghese e spagnolo."
 
 #: templates/providers/subtitledb_form.html:4
-msgid "is a free subtitle database. No authentication required — just click Connect to activate."
+msgid "is a free subtitle database. No authentication required - just click Connect to activate."
 msgstr "è un database di sottotitoli gratuito. Nessuna autenticazione richiesta, basta fare clic su Connetti per attivarlo."
 
 #: templates/providers/subtitledb_form.html:7

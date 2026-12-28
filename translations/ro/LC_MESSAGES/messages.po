@@ -4,7 +4,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: stremio-community-subtitles VERSION\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-12-28 01:36+0100\n"
+"POT-Creation-Date: 2026-12-28 02:31+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: \n"
 "Language: ro\n"
@@ -47,13 +47,22 @@ msgstr "Nume de utilizator"
 msgid "Confirm Password"
 msgstr "Confirmă parola"
 
-#: app/forms.py:21 app/forms.py:64
+#: app/forms.py:21 app/forms.py:64 templates/main/account_settings.html:19
+#: templates/main/account_settings.html:21
 msgid "Preferred Subtitle Languages"
 msgstr "Limbi preferate pentru subtitrări"
 
-#: app/forms.py:22 templates/base.html:219 templates/main/index.html:19
+#: app/forms.py:22 templates/base.html:219
 msgid "Register"
 msgstr "Înregistrare"
+
+#: app/forms.py:33
+msgid "Username already taken. Please choose a different one."
+msgstr "Acest nume de utilizator este deja folosit. Alege altul."
+
+#: app/forms.py:39
+msgid "Email already registered. Please use a different email or sign in."
+msgstr "Acest email este deja înregistrat. Folosește altul sau conectează-te."
 
 #: app/forms.py:46
 msgid "Current Password"
@@ -67,8 +76,9 @@ msgstr "Parola nouă"
 msgid "Confirm New Password"
 msgstr "Confirmă parola nouă"
 
-#: app/forms.py:49 templates/auth/change_password.html:11
-#: templates/main/account_settings.html:191
+#: app/forms.py:49 templates/auth/change_password.html:4
+#: templates/auth/change_password.html:9
+#: templates/main/account_settings.html:64
 msgid "Change Password"
 msgstr "Schimbă parola"
 
@@ -76,7 +86,8 @@ msgstr "Schimbă parola"
 msgid "Request Password Reset"
 msgstr "Solicită resetarea parolei"
 
-#: app/forms.py:60 templates/auth/reset_password_request.html:11
+#: app/forms.py:60 templates/auth/reset_password_request.html:4
+#: templates/auth/reset_password_request.html:9
 #: templates/email/reset_password.html:54
 msgid "Reset Password"
 msgstr "Resetează parola"
@@ -241,47 +252,47 @@ msgstr "Linkul de resetare este invalid sau a expirat."
 msgid "Your password has been reset."
 msgstr "Parola ta a fost resetată."
 
-#: app/routes/content.py:227
+#: app/routes/content.py:235
 msgid "An error occurred while searching for subtitles."
 msgstr "A apărut o eroare la căutarea subtitrărilor."
 
-#: app/routes/main.py:24 app/routes/main.py:90
+#: app/routes/main.py:24 app/routes/main.py:89
 msgid "Please log in to access this page."
 msgstr "Autentifică-te pentru a accesa această pagină."
 
-#: app/routes/main.py:188
+#: app/routes/main.py:190
 msgid "Preferred languages updated successfully!"
 msgstr "Limbile preferate au fost actualizate!"
 
-#: app/routes/main.py:193
+#: app/routes/main.py:195
 msgid "Failed to update language."
 msgstr "Limba nu a putut fi actualizată."
 
-#: app/routes/main.py:225
+#: app/routes/main.py:227
 msgid "Activity record not found."
 msgstr "Înregistrarea de activitate nu a fost găsită."
 
-#: app/routes/main.py:235
+#: app/routes/main.py:237
 msgid "You do not have permission to delete this activity record."
 msgstr "Nu ai permisiunea de a șterge această înregistrare de activitate."
 
-#: app/routes/main.py:241
+#: app/routes/main.py:243
 msgid "Activity record deleted successfully."
 msgstr "Înregistrarea de activitate a fost ștearsă."
 
-#: app/routes/main.py:245
+#: app/routes/main.py:247
 msgid "Error deleting activity record. Please try again."
 msgstr "Eroare la ștergerea înregistrării de activitate. Încearcă din nou."
 
-#: app/routes/main.py:263
+#: app/routes/main.py:265
 msgid "Username confirmation does not match. Account not deleted."
 msgstr "Numele de utilizator nu corespunde. Contul nu a fost șters."
 
-#: app/routes/main.py:284
+#: app/routes/main.py:286
 msgid "Your account has been permanently deleted."
 msgstr "Contul tău a fost șters definitiv."
 
-#: app/routes/main.py:290
+#: app/routes/main.py:292
 msgid "Error deleting account. Please try again or contact support."
 msgstr "Eroare la ștergerea contului. Încearcă din nou sau contactează asistența."
 
@@ -366,7 +377,7 @@ msgstr "Această subtitrare este deja asociată cu această versiune video"
 msgid "Subtitle successfully linked to this video version!"
 msgstr "Subtitrarea a fost asociată cu această versiune video!"
 
-#: app/routes/providers.py:356 app/routes/subtitles.py:1087
+#: app/routes/providers.py:356 app/routes/subtitles.py:1088
 msgid "Error linking subtitle"
 msgstr "Eroare la asocierea subtitrării"
 
@@ -382,146 +393,134 @@ msgstr "Subtitrarea nu corespunde acestui conținut"
 msgid "This subtitle is already linked to your video version"
 msgstr "Această subtitrare este deja asociată cu versiunea ta video"
 
-#: app/routes/subtitles.py:1081
+#: app/routes/subtitles.py:1082
 msgid "Subtitle linked to your video version. It will now auto-select for others with the same file."
 msgstr "Subtitrarea a fost asociată cu versiunea ta video. De acum va fi selectată automat pentru cei care au același fișier."
 
-#: app/routes/subtitles.py:1139
+#: app/routes/subtitles.py:1140
 msgid "Subtitle selection updated."
 msgstr "Selecția subtitrării a fost actualizată."
 
-#: app/routes/subtitles.py:1143
+#: app/routes/subtitles.py:1144
 msgid "Error updating subtitle selection."
 msgstr "Eroare la actualizarea selecției subtitrării."
 
-#: app/routes/subtitles.py:1165
+#: app/routes/subtitles.py:1166
 msgid "Voting is not available for this type of subtitle."
 msgstr "Votarea nu este disponibilă pentru acest tip de subtitrare."
 
-#: app/routes/subtitles.py:1180 templates/main/content_detail.html:328
-#: templates/main/my_subtitles.html:142
-#: templates/main/selected_subtitles.html:168
-#: templates/main/voted_subtitles.html:140
+#: app/routes/subtitles.py:1181 templates/_ui.html:72
 msgid "Vote removed."
 msgstr "Vot retras."
 
-#: app/routes/subtitles.py:1185 templates/main/content_detail.html:330
-#: templates/main/my_subtitles.html:144
-#: templates/main/selected_subtitles.html:170
-#: templates/main/voted_subtitles.html:142
+#: app/routes/subtitles.py:1186 templates/_ui.html:72
 msgid "Vote updated."
 msgstr "Vot actualizat."
 
-#: app/routes/subtitles.py:1191 templates/main/content_detail.html:329
-#: templates/main/my_subtitles.html:143
-#: templates/main/selected_subtitles.html:169
-#: templates/main/voted_subtitles.html:141
+#: app/routes/subtitles.py:1192 templates/_ui.html:72
 msgid "Vote recorded."
 msgstr "Vot înregistrat."
 
-#: app/routes/subtitles.py:1202 templates/main/content_detail.html:331
-#: templates/main/my_subtitles.html:145
-#: templates/main/selected_subtitles.html:171
-#: templates/main/voted_subtitles.html:143
+#: app/routes/subtitles.py:1203 templates/_ui.html:72
 msgid "Error processing vote."
 msgstr "Eroare la procesarea votului."
 
-#: app/routes/subtitles.py:1220
+#: app/routes/subtitles.py:1221
 msgid "You do not have permission to delete this selection."
 msgstr "Nu ai permisiunea de a șterge această selecție."
 
-#: app/routes/subtitles.py:1226
+#: app/routes/subtitles.py:1227
 msgid "Selection deleted successfully."
 msgstr "Selecția a fost ștearsă."
 
-#: app/routes/subtitles.py:1230
+#: app/routes/subtitles.py:1231
 msgid "Error deleting selection."
 msgstr "Eroare la ștergerea selecției."
 
-#: app/routes/subtitles.py:1276
-msgid "All subtitle selections for this content have been reset."
-msgstr "Toate selecțiile de subtitrări pentru acest conținut au fost resetate."
+#: app/routes/subtitles.py:1268
+msgid "Your choice has been reset."
+msgstr "Alegerea ta a fost resetată."
 
-#: app/routes/subtitles.py:1282
+#: app/routes/subtitles.py:1272 app/routes/subtitles.py:1797
+msgid "An error occurred."
+msgstr "A apărut o eroare."
+
+#: app/routes/subtitles.py:1274
 msgid "No selections to reset for this content."
 msgstr "Nu există selecții de resetat pentru acest conținut."
 
-#: app/routes/subtitles.py:1478
+#: app/routes/subtitles.py:1434
 msgid "You do not have permission to delete this subtitle."
 msgstr "Nu ai permisiunea de a șterge această subtitrare."
 
-#: app/routes/subtitles.py:1542
+#: app/routes/subtitles.py:1498
 msgid "Subtitle deleted successfully."
 msgstr "Subtitrarea a fost ștearsă."
 
-#: app/routes/subtitles.py:1546
+#: app/routes/subtitles.py:1502
 msgid "Error deleting subtitle."
 msgstr "Eroare la ștergerea subtitrării."
 
-#: app/routes/subtitles.py:1588
+#: app/routes/subtitles.py:1544
 #, python-format
 msgid "Admin's %(provider)s account is not configured/active; cannot download this linked subtitle."
 msgstr "Contul de administrator %(provider)s nu este configurat sau activ, așa că această subtitrare asociată nu poate fi descărcată."
 
-#: app/routes/subtitles.py:1603 app/routes/subtitles.py:1613
-#: app/routes/subtitles.py:1708
+#: app/routes/subtitles.py:1559 app/routes/subtitles.py:1569
+#: app/routes/subtitles.py:1664
 #, python-format
 msgid "Error downloading from %(provider)s: %(error)s"
 msgstr "Eroare la descărcarea de la %(provider)s: %(error)s"
 
-#: app/routes/subtitles.py:1610
+#: app/routes/subtitles.py:1566
 #, python-format
 msgid "%(provider)s authentication expired. Please log in again in account settings."
 msgstr "Autentificarea %(provider)s a expirat. Autentifică-te din nou din setările contului."
 
-#: app/routes/subtitles.py:1658
+#: app/routes/subtitles.py:1614
 msgid "Provider not found."
 msgstr "Furnizorul nu a fost găsit."
 
-#: app/routes/subtitles.py:1666
+#: app/routes/subtitles.py:1622
 #, python-format
 msgid "%(provider)s is not connected. Please connect in account settings."
 msgstr "%(provider)s nu este conectat. Conectează-l din setările contului."
 
-#: app/routes/subtitles.py:1711 app/routes/subtitles.py:1715
+#: app/routes/subtitles.py:1667 app/routes/subtitles.py:1671
 msgid "Error downloading subtitle."
 msgstr "Eroare la descărcarea subtitrării."
 
-#: app/routes/subtitles.py:1727
+#: app/routes/subtitles.py:1683
 msgid "Target video hash is missing."
 msgstr "Lipsește hash-ul videoclipului țintă."
 
-#: app/routes/subtitles.py:1730
+#: app/routes/subtitles.py:1686
 msgid "Activity ID is missing."
 msgstr "Lipsește ID-ul activității."
 
-#: app/routes/subtitles.py:1736
+#: app/routes/subtitles.py:1692
 msgid "Invalid Activity ID format."
 msgstr "Format invalid al ID-ului activității."
 
-#: app/routes/subtitles.py:1755
+#: app/routes/subtitles.py:1711
 msgid "Content ID mismatch between subtitle and activity."
 msgstr "ID-ul de conținut diferă între subtitrare și activitate."
 
-#: app/routes/subtitles.py:1759
+#: app/routes/subtitles.py:1715
 msgid "This operation is not applicable to provider-linked entries in this manner."
 msgstr "Această operațiune nu se poate aplica astfel intrărilor asociate cu un furnizor."
 
-#: app/routes/subtitles.py:1762
+#: app/routes/subtitles.py:1718
 msgid "Original subtitle does not have a file path, cannot mark as compatible."
 msgstr "Subtitrarea originală nu are o cale de fișier și nu poate fi marcată drept compatibilă."
 
-#: app/routes/subtitles.py:1780
+#: app/routes/subtitles.py:1736
 msgid "A compatible subtitle entry for this hash already exists. Selecting it."
 msgstr "Există deja o subtitrare compatibilă pentru acest hash. Va fi selectată."
 
-#: app/routes/subtitles.py:1799
+#: app/routes/subtitles.py:1756
 msgid "Subtitle marked as compatible with the current video version."
 msgstr "Subtitrarea a fost marcată drept compatibilă cu versiunea video curentă."
-
-#: app/routes/subtitles.py:1840
-msgid "An error occurred."
-msgstr "A apărut o eroare."
 
 #: app/routes/upload.py:136
 msgid "Search is not responding. Try again in a moment."
@@ -535,212 +534,181 @@ msgstr "Acest tip de fișier nu este acceptat."
 msgid "Saving failed. Please try again."
 msgstr "Salvarea a eșuat. Încearcă din nou."
 
-#: app/routes/utils.py:1196
+#: app/routes/utils.py:1195
 msgid "OpenSubtitles authentication expired. Please log in again in account settings."
 msgstr "Autentificarea OpenSubtitles a expirat. Autentifică-te din nou din setările contului."
 
-#: templates/_pagination.html:6
+#: templates/_form_helpers.html:27 templates/auth/register.html:14
+msgid "Use at least 8 characters"
+msgstr "Folosește cel puțin 8 caractere"
+
+#: templates/_form_helpers.html:28
+msgid "Include uppercase and lowercase letters"
+msgstr "Include litere mari și mici"
+
+#: templates/_form_helpers.html:29
+msgid "Add numbers and special characters"
+msgstr "Adaugă cifre și caractere speciale"
+
+#: templates/_form_helpers.html:30
+msgid "Avoid using personal information"
+msgstr "Evită informațiile personale"
+
+#: templates/_pagination.html:3
+msgid "Pages"
+msgstr "Pagini"
+
+#: templates/_pagination.html:5
 msgid "Previous"
 msgstr "Înapoi"
 
-#: templates/_pagination.html:20
+#: templates/_pagination.html:7
+#, python-format
+msgid "Page %(page)s of %(pages)s"
+msgstr "Pagina %(page)s din %(pages)s"
+
+#: templates/_pagination.html:9
 msgid "Next"
 msgstr "Înainte"
 
-#: templates/_provider_status.html:16
+#: templates/_provider_status.html:14
 msgid "Paused"
 msgstr "În pauză"
 
-#: templates/_provider_status.html:20
+#: templates/_provider_status.html:15
 msgid "Connected"
 msgstr "Conectat"
 
-#: templates/_provider_status.html:24
+#: templates/_provider_status.html:16
 msgid "Not Connected"
 msgstr "Neconectat"
 
-#: templates/_provider_status.html:28
+#: templates/_provider_status.html:17
 msgid "Hash Matching"
 msgstr "Potrivire după hash"
 
-#: templates/_provider_status.html:38
-msgid "Settings"
-msgstr "Setări"
+#: templates/_provider_status.html:23 templates/main/account_settings.html:32
+msgid "Options"
+msgstr "Opțiuni"
 
-#: templates/_provider_status.html:45
+#: templates/_provider_status.html:28
 msgid "Search this provider again"
 msgstr "Caută din nou la acest furnizor"
 
-#: templates/_provider_status.html:46
+#: templates/_provider_status.html:28
 msgid "Resume"
 msgstr "Reia"
 
-#: templates/_provider_status.html:50
+#: templates/_provider_status.html:30
 msgid "Stop searching this provider, keeping the connection"
 msgstr "Nu mai căuta la acest furnizor, dar păstrează conexiunea"
 
-#: templates/_provider_status.html:51
+#: templates/_provider_status.html:30
 msgid "Pause"
 msgstr "Pauză"
 
-#: templates/_provider_status.html:57
+#: templates/_provider_status.html:33
 #, python-format
 msgid "Disconnect from %(name)s?"
 msgstr "Te deconectezi de la %(name)s?"
 
-#: templates/_provider_status.html:60
+#: templates/_provider_status.html:35
 msgid "Disconnect"
 msgstr "Deconectează"
 
-#: templates/_provider_status.html:67 templates/_provider_status.html:91
+#: templates/_provider_status.html:38 templates/_provider_status.html:61
 msgid "Connect"
 msgstr "Conectează"
 
-#: templates/_provider_status.html:80
+#: templates/_provider_status.html:50
 #, python-format
 msgid "Connect to %(name)s"
 msgstr "Conectare la %(name)s"
 
-#: templates/_provider_status.html:89 templates/_provider_status.html:137
-#: templates/main/account_settings.html:238
+#: templates/_provider_status.html:59 templates/_provider_status.html:107
+#: templates/main/account_settings.html:108
 msgid "Cancel"
 msgstr "Anulează"
 
-#: templates/_provider_status.html:105
+#: templates/_provider_status.html:75
 #, python-format
 msgid "%(name)s Settings"
 msgstr "Setări %(name)s"
 
-#: templates/_provider_status.html:122 templates/providers/subdl_form.html:15
+#: templates/_provider_status.html:92 templates/providers/subdl_form.html:15
 #: templates/providers/subsource_form.html:14
 msgid "Try to provide ASS/SSA format"
 msgstr "Încearcă să oferi formatul ASS/SSA"
 
-#: templates/_provider_status.html:125
+#: templates/_provider_status.html:95
 msgid "Enable this to always offer ASS format option for this provider."
 msgstr "Activează pentru a oferi mereu formatul ASS pentru acest furnizor."
 
-#: templates/_provider_status.html:132
+#: templates/_provider_status.html:102
 msgid "No additional settings available for this provider."
 msgstr "Nu există setări suplimentare pentru acest furnizor."
 
-#: templates/_provider_status.html:139
+#: templates/_provider_status.html:109 templates/main/account_settings.html:28
 msgid "Save"
 msgstr "Salvează"
 
-#: templates/_provider_subtitle_list_item.html:24
-#: templates/main/selected_subtitles.html:56
-#: templates/main/selected_subtitles.html:68
-#: templates/main/voted_subtitles.html:54
-msgid "Uploader:"
-msgstr "Încărcat de:"
+#: templates/_ui.html:12 templates/main/index.html:26
+#: templates/main/upload_subtitle.html:166
+#, python-brace-format
+msgid "Season {season}, episode {episode}"
+msgstr "Sezonul {season}, episodul {episode}"
 
-#: templates/_provider_subtitle_list_item.html:26
-msgid "Rating:"
-msgstr "Evaluare:"
+#: templates/_ui.html:14 templates/main/upload_subtitle.html:167
+#, python-brace-format
+msgid "Episode {episode}"
+msgstr "Episodul {episode}"
 
-#: templates/_provider_subtitle_list_item.html:29
-msgid "Downloads:"
-msgstr "Descărcări:"
+#: templates/_ui.html:18 templates/main/upload_subtitle.html:168
+#, python-brace-format
+msgid "Season {season}"
+msgstr "Sezonul {season}"
 
-#: templates/_provider_subtitle_list_item.html:34
-#: templates/main/selected_subtitles.html:93
-msgid "Hash Match"
-msgstr "Hash potrivit"
+#: templates/_ui.html:24 templates/main/upload_subtitle.html:24
+#: templates/main/upload_subtitle.html:163
+msgid "Anime"
+msgstr "Anime"
 
-#: templates/_provider_subtitle_list_item.html:37
-#: templates/main/selected_subtitles.html:70
-msgid "AI Translated"
-msgstr "Tradus de AI"
+#: templates/_ui.html:24 templates/main/upload_subtitle.html:163
+msgid "Movie"
+msgstr "Film"
 
-#: templates/_provider_subtitle_list_item.html:40
-msgid "Hearing Impaired"
-msgstr "Pentru persoane cu deficiențe de auz"
+#: templates/_ui.html:24 templates/main/upload_subtitle.html:163
+msgid "Series"
+msgstr "Serial"
 
-#: templates/_provider_subtitle_list_item.html:43
-#: templates/_subtitle_list_item.html:51
-#: templates/main/upload_subtitle.html:103
+#: templates/_ui.html:32
+msgid "Yours"
+msgstr "Ale tale"
+
+#: templates/_ui.html:36 templates/main/content_detail.html:169
+#: templates/main/content_detail.html:177
+msgid "Community"
+msgstr "Comunitate"
+
+#: templates/_ui.html:45
+msgid "Forced"
+msgstr "Forțate"
+
+#: templates/_ui.html:45 templates/main/upload_subtitle.html:103
 msgid "Forced/Foreign Parts Only"
 msgstr "Forțate/Doar fragmente în altă limbă"
 
-#: templates/_provider_subtitle_list_item.html:50
-#: templates/_subtitle_list_item.html:72
-msgid "Selected"
-msgstr "Selectat"
+#: templates/_ui.html:47
+msgid "AI Translated"
+msgstr "Tradus de AI"
 
-#: templates/_provider_subtitle_list_item.html:53
-#: templates/_subtitle_list_item.html:106
-msgid "Download Subtitle"
-msgstr "Descarcă subtitrarea"
-
-#: templates/_provider_subtitle_list_item.html:66
-#: templates/_subtitle_list_item.html:98
-msgid "Link this subtitle to the current video version for the community"
-msgstr "Asociază această subtitrare cu versiunea video curentă pentru comunitate"
-
-#: templates/_provider_subtitle_list_item.html:67
-#: templates/_subtitle_list_item.html:89 templates/_subtitle_list_item.html:99
-msgid "Link"
-msgstr "Asociază"
-
-#: templates/_provider_subtitle_list_item.html:82
-#: templates/_subtitle_list_item.html:77
-msgid "Select"
-msgstr "Selectează"
-
-#: templates/_subtitle_list_item.html:28
-#, python-format
-msgid "Sourced from %(provider)s by %(user)s"
-msgstr "De la %(provider)s, adăugat de %(user)s"
-
-#: templates/_subtitle_list_item.html:30
-#, python-format
-msgid "Sourced from %(source)s"
-msgstr "Sursa: %(source)s"
-
-#: templates/_subtitle_list_item.html:43
-#, python-format
-msgid "Video Hash: %(hash)s"
-msgstr "Hash video: %(hash)s"
-
-#: templates/_subtitle_list_item.html:45
-msgid "Matches Current Video"
-msgstr "Se potrivește cu videoclipul curent"
-
-#: templates/_subtitle_list_item.html:45
-msgid "Different Video Version"
-msgstr "Altă versiune video"
-
-#: templates/_subtitle_list_item.html:48
-msgid "No Hash Specific"
-msgstr "Fără hash specific"
-
-#: templates/_subtitle_list_item.html:60 templates/main/my_subtitles.html:74
-#: templates/main/selected_subtitles.html:101
-#: templates/main/voted_subtitles.html:73
-#: templates/main/voted_subtitles.html:79
+#: templates/_ui.html:55
 msgid "Upvote"
 msgstr "Votează pozitiv"
 
-#: templates/_subtitle_list_item.html:63 templates/main/my_subtitles.html:77
-#: templates/main/selected_subtitles.html:104
-#: templates/main/voted_subtitles.html:73
-#: templates/main/voted_subtitles.html:82
+#: templates/_ui.html:56
 msgid "Downvote"
 msgstr "Votează negativ"
-
-#: templates/_subtitle_list_item.html:88
-#, python-format
-msgid "Mark this subtitle as compatible with the current video version (%(hash)s...)"
-msgstr "Marchează această subtitrare drept compatibilă cu versiunea video curentă (%(hash)s...)"
-
-#: templates/_subtitle_list_item.html:113
-msgid "Are you sure you want to delete this subtitle? This action cannot be undone."
-msgstr "Sigur vrei să ștergi această subtitrare? Acțiunea nu poate fi anulată."
-
-#: templates/_subtitle_list_item.html:116
-msgid "Delete Subtitle"
-msgstr "Șterge subtitrarea"
 
 #: templates/base.html:105 templates/base.html:160
 msgid "Choose appearance"
@@ -768,27 +736,30 @@ msgstr "Sistem"
 msgid "Language"
 msgstr "Limbă"
 
-#: templates/base.html:150 templates/main/dashboard.html:3
+#: templates/base.html:150 templates/main/dashboard.html:4
 msgid "Dashboard"
 msgstr "Panou"
 
-#: templates/base.html:153 templates/main/account_settings.html:179
-#: templates/main/dashboard.html:101
+#: templates/base.html:153 templates/main/_addon_panel.html:4
+#: templates/main/configure.html:3 templates/main/configure.html:7
+#: templates/main/dashboard.html:32 templates/main/index.html:69
 msgid "Install Addon"
 msgstr "Instalează addonul"
 
-#: templates/base.html:198 templates/main/upload_subtitle.html:3
-#: templates/main/upload_subtitle.html:8
+#: templates/base.html:198 templates/main/_library.html:6
+#: templates/main/content_detail.html:133 templates/main/dashboard.html:23
+#: templates/main/upload_subtitle.html:3 templates/main/upload_subtitle.html:8
 msgid "Upload Subtitles"
 msgstr "Încarcă subtitrări"
 
-#: templates/base.html:206 templates/main/my_subtitles.html:4
-#: templates/main/my_subtitles.html:9
+#: templates/base.html:206 templates/main/_library.html:5
+#: templates/main/_library.html:8 templates/main/my_subtitles.html:6
 msgid "My Subtitles"
 msgstr "Subtitrările mele"
 
-#: templates/base.html:208 templates/main/account_settings.html:4
-#: templates/main/account_settings.html:13
+#: templates/base.html:208 templates/main/account_settings.html:5
+#: templates/main/account_settings.html:16
+#: templates/main/content_detail.html:146
 msgid "Account Settings"
 msgstr "Setările contului"
 
@@ -796,8 +767,8 @@ msgstr "Setările contului"
 msgid "Logout"
 msgstr "Deconectare"
 
-#: templates/auth/login.html:11 templates/base.html:215
-#: templates/main/index.html:17
+#: templates/auth/login.html:4 templates/auth/login.html:9
+#: templates/base.html:215 templates/main/index.html:20
 msgid "Login"
 msgstr "Autentificare"
 
@@ -813,115 +784,113 @@ msgstr "îmi oferi o cafea"
 msgid "Credits"
 msgstr "Surse de date"
 
-#: templates/auth/change_password.html:26 templates/auth/reset_password.html:27
-msgid "Password Tips"
-msgstr "Sfaturi pentru parolă"
-
-#: templates/auth/change_password.html:28 templates/auth/reset_password.html:29
-msgid "Use at least 8 characters"
-msgstr "Folosește cel puțin 8 caractere"
-
-#: templates/auth/change_password.html:29 templates/auth/reset_password.html:30
-msgid "Include uppercase and lowercase letters"
-msgstr "Include litere mari și mici"
-
-#: templates/auth/change_password.html:30 templates/auth/reset_password.html:31
-msgid "Add numbers and special characters"
-msgstr "Adaugă cifre și caractere speciale"
-
-#: templates/auth/change_password.html:31 templates/auth/reset_password.html:32
-msgid "Avoid using personal information"
-msgstr "Evită informațiile personale"
-
-#: templates/auth/change_password.html:40
+#: templates/auth/change_password.html:18
 msgid "Back to Account Settings"
 msgstr "Înapoi la setările contului"
 
-#: templates/auth/login.html:26
+#: templates/auth/login.html:18
 msgid "Forgot your password?"
 msgstr "Ți-ai uitat parola?"
 
-#: templates/auth/login.html:29
+#: templates/auth/login.html:19
 msgid "Didn't receive confirmation email?"
 msgstr "Nu ai primit e-mailul de confirmare?"
 
-#: templates/auth/login.html:33 templates/providers/opensubtitles_form.html:7
+#: templates/auth/login.html:21 templates/providers/opensubtitles_form.html:7
 msgid "Don't have an account?"
 msgstr "Nu ai cont?"
 
-#: templates/auth/login.html:33 templates/providers/opensubtitles_form.html:7
+#: templates/auth/login.html:21 templates/providers/opensubtitles_form.html:7
 msgid "Register here"
 msgstr "Înregistrează-te aici"
 
-#: templates/auth/register.html:15
+#: templates/auth/register.html:4 templates/auth/register.html:9
+#: templates/main/index.html:18 templates/main/index.html:67
 msgid "Create an Account"
 msgstr "Creează un cont"
 
-#: templates/auth/register.html:32
+#: templates/auth/register.html:12
+msgid "Others see it next to your subtitles."
+msgstr "Ceilalți îl văd lângă subtitrările tale."
+
+#: templates/auth/register.html:13
+msgid "We will send a link there to confirm your account."
+msgstr "Vom trimite acolo un link pentru confirmarea contului."
+
+#: templates/auth/register.html:16 templates/main/account_settings.html:22
+msgid "We search for subtitles in these languages for every video."
+msgstr "Căutăm subtitrări în aceste limbi pentru fiecare videoclip."
+
+#: templates/auth/register.html:16 templates/main/account_settings.html:26
+msgid "Add a language"
+msgstr "Adaugă o limbă"
+
+#: templates/auth/register.html:16 templates/main/account_settings.html:26
+#, python-brace-format
+msgid "Remove {name}"
+msgstr "Elimină {name}"
+
+#: templates/auth/register.html:19
 msgid "Already have an account?"
 msgstr "Ai deja un cont?"
 
-#: templates/auth/register.html:32
-#: templates/auth/reset_password_request.html:26
+#: templates/auth/register.html:19
 msgid "Login here"
 msgstr "Autentifică-te aici"
 
-#: templates/auth/register.html:44
+#: templates/auth/register.html:22
 msgid "Why Register?"
 msgstr "De ce să te înregistrezi?"
 
-#: templates/auth/register.html:50
-msgid "Get your personal Stremio addon installation link"
-msgstr "Primești linkul personal de instalare a addonului Stremio"
+#: templates/auth/register.html:25
+msgid "Get your personal Nuvio/Stremio addon installation link"
+msgstr "Primești linkul personal de instalare a addonului Nuvio/Stremio"
 
-#: templates/auth/register.html:54
+#: templates/auth/register.html:26
 msgid "Upload and share subtitles with the community"
 msgstr "Încarci subtitrări și le împarți cu comunitatea"
 
-#: templates/auth/register.html:58
+#: templates/auth/register.html:27
 msgid "Vote on subtitle quality to help others find the best translations"
 msgstr "Votezi calitatea subtitrărilor și îi ajuți pe ceilalți să găsească cele mai bune traduceri"
 
-#: templates/auth/register.html:62
+#: templates/auth/register.html:28
 msgid "Track your subtitle history and contributions"
 msgstr "Îți urmărești istoricul subtitrărilor și contribuțiile"
 
-#: templates/auth/resend_confirmation.html:10
-#: templates/auth/resend_confirmation.html:26
+#: templates/auth/resend_confirmation.html:4
+#: templates/auth/resend_confirmation.html:9
 msgid "Resend Confirmation Email"
 msgstr "Retrimite e-mailul de confirmare"
 
-#: templates/auth/resend_confirmation.html:13
+#: templates/auth/resend_confirmation.html:10
 msgid "If you didn't receive the confirmation email or the link has expired, you can request a new one."
 msgstr "Dacă nu ai primit e-mailul de confirmare sau linkul a expirat, poți solicita unul nou."
 
-#: templates/auth/resend_confirmation.html:19
+#: templates/auth/resend_confirmation.html:14
 msgid "Email Address"
 msgstr "Adresă de e-mail"
 
-#: templates/auth/resend_confirmation.html:21
+#: templates/auth/resend_confirmation.html:16
 msgid "Enter the email address you used to register."
 msgstr "Introdu adresa de e-mail folosită la înregistrare."
 
-#: templates/auth/resend_confirmation.html:32
+#: templates/auth/resend_confirmation.html:18
+msgid "Send again"
+msgstr "Trimite din nou"
+
+#: templates/auth/resend_confirmation.html:20
+#: templates/auth/reset_password_request.html:16
 msgid "Back to Login"
 msgstr "Înapoi la autentificare"
 
-#: templates/auth/reset_password.html:11
+#: templates/auth/reset_password.html:4 templates/auth/reset_password.html:9
 msgid "Set New Password"
 msgstr "Setează parola nouă"
 
-#: templates/auth/reset_password.html:14
-msgid "Please enter your new password."
-msgstr "Introdu parola nouă."
-
-#: templates/auth/reset_password_request.html:14
+#: templates/auth/reset_password_request.html:10
 msgid "Enter your email address and we'll send you instructions to reset your password."
 msgstr "Introdu adresa de e-mail și îți vom trimite instrucțiuni pentru resetarea parolei."
-
-#: templates/auth/reset_password_request.html:26
-msgid "Remember your password?"
-msgstr "Ți-ai amintit parola?"
 
 #: templates/email/confirm_email.html:5
 msgid "Confirm Your Email"
@@ -1000,603 +969,552 @@ msgstr "Acasă"
 msgid "Go Back"
 msgstr "Înapoi"
 
-#: templates/main/account_settings.html:15
-msgid "Manage your account preferences and settings."
-msgstr "Gestionează preferințele și setările contului."
-
-#: templates/main/account_settings.html:24
-msgid "Language Preferences"
-msgstr "Preferințe de limbă"
-
-#: templates/main/account_settings.html:34
-msgid "This setting determines which languages will be used to search subtitles by the addon."
-msgstr "Această setare stabilește în ce limbi caută addonul subtitrări."
-
-#: templates/main/account_settings.html:44
-msgid "Options"
-msgstr "Opțiuni"
-
-#: templates/main/account_settings.html:49
-msgid "Show no subtitles message"
-msgstr "Afișează un mesaj când nu există subtitrări"
-
-#: templates/main/account_settings.html:50
-msgid "When enabled, subtitles entry will always appear in Stremio, even if there are no subtitles available"
-msgstr "Când este activată, în Stremio va apărea mereu o intrare de subtitrare, chiar dacă nu există subtitrări disponibile"
-
-#: templates/main/account_settings.html:55
-#: templates/main/account_settings.html:70
-#: templates/main/account_settings.html:85
-#: templates/main/account_settings.html:100
-#: templates/main/account_settings.html:115
-msgid "Setting updated successfully"
-msgstr "Setarea a fost actualizată"
-
-#: templates/main/account_settings.html:56
-#: templates/main/account_settings.html:71
-#: templates/main/account_settings.html:86
-#: templates/main/account_settings.html:101
-#: templates/main/account_settings.html:116
-msgid "Failed to update setting"
-msgstr "Setarea nu a putut fi actualizată"
-
-#: templates/main/account_settings.html:57
-#: templates/main/account_settings.html:72
-#: templates/main/account_settings.html:87
-#: templates/main/account_settings.html:102
-#: templates/main/account_settings.html:117
-msgid "Error updating setting"
-msgstr "Eroare la actualizarea setării"
-
-#: templates/main/account_settings.html:64
-msgid "Prioritize .ass subtitles"
-msgstr "Prioritate pentru subtitrările .ass"
-
-#: templates/main/account_settings.html:65
-msgid "When enabled, .ass/.ssa subtitles will appear first in Stremio's subtitle list"
-msgstr "Când este activată, subtitrările .ass/.ssa vor apărea primele în lista de subtitrări din Stremio"
-
-#: templates/main/account_settings.html:79
-msgid "Prioritize forced subtitles"
-msgstr "Prioritate pentru subtitrările forțate"
-
-#: templates/main/account_settings.html:80
-msgid "When enabled, forced/foreign parts subtitles will be prioritized"
-msgstr "Când este activată, subtitrările forțate (doar fragmente în altă limbă) vor avea prioritate"
-
-#: templates/main/account_settings.html:94
-msgid "Ignore AI-translated subtitles"
-msgstr "Ignoră subtitrările traduse de AI"
-
-#: templates/main/account_settings.html:95
-msgid "When enabled, AI/machine translated subtitles will be completely excluded from auto-selection"
-msgstr "Când este activată, subtitrările traduse de AI sau automat vor fi excluse complet din selecția automată"
-
-#: templates/main/account_settings.html:109
-msgid "Return all results"
-msgstr "Afișează toate rezultatele"
-
-#: templates/main/account_settings.html:110
-msgid "When enabled, all found subtitles will be returned instead of just the best match. Your auto/manual selection stays as #1, additional results appear as separate entries."
-msgstr "Când este activată, vor fi afișate toate subtitrările găsite, nu doar cea mai potrivită. Selecția ta automată sau manuală rămâne pe locul 1, iar celelalte rezultate apar ca intrări separate."
-
-#: templates/main/account_settings.html:128
-msgid "Subtitle Providers"
-msgstr "Furnizori de subtitrări"
-
-#: templates/main/account_settings.html:131
-msgid "Connect to external subtitle providers for enhanced search capabilities."
-msgstr "Conectează furnizori externi de subtitrări pentru o căutare mai bună."
-
-#: templates/main/account_settings.html:146
-msgid "Account Information"
-msgstr "Informații despre cont"
-
-#: templates/main/account_settings.html:151
-msgid "Username:"
-msgstr "Nume de utilizator:"
-
-#: templates/main/account_settings.html:154
-msgid "Email:"
-msgstr "E-mail:"
-
-#: templates/main/account_settings.html:157
-msgid "Member Since:"
-msgstr "Membru din:"
-
-#: templates/main/account_settings.html:160
-msgid "Current Languages:"
-msgstr "Limbi curente:"
-
-#: templates/main/account_settings.html:166
-msgid "No languages selected"
-msgstr "Nicio limbă selectată"
-
-#: templates/main/account_settings.html:175 templates/main/dashboard.html:97
+#: templates/main/_addon_panel.html:1
 msgid "Addon Installation"
 msgstr "Instalarea addonului"
 
-#: templates/main/account_settings.html:178
-msgid "Need to install your addon in Stremio?"
-msgstr "Vrei să instalezi addonul în Stremio?"
+#: templates/main/_addon_panel.html:2
+msgid "Addon for Nuvio/Stremio"
+msgstr "Addon pentru Nuvio/Stremio"
 
-#: templates/main/account_settings.html:185
-msgid "Security"
-msgstr "Securitate"
+#: templates/main/_addon_panel.html:3
+msgid "New device? Install the addon with your personal link."
+msgstr "Dispozitiv nou? Instalează addonul cu linkul tău personal."
 
-#: templates/main/account_settings.html:188
-msgid "Manage your account security settings:"
-msgstr "Gestionează setările de securitate ale contului:"
+#: templates/main/_library.html:10 templates/main/dashboard.html:71
+msgid "Uploaded"
+msgstr "Încărcate"
 
-#: templates/main/account_settings.html:198
+#: templates/main/_library.html:11 templates/main/dashboard.html:72
+msgid "Selected"
+msgstr "Selectat"
+
+#: templates/main/_library.html:12
+msgid "Votes"
+msgstr "Voturi"
+
+#: templates/main/_library.html:42
+msgid "Hash Match"
+msgstr "Hash potrivit"
+
+#: templates/main/_library.html:42 templates/main/content_detail.html:130
+#, python-format
+msgid "Video Hash: %(hash)s"
+msgstr "Hash video: %(hash)s"
+
+#: templates/main/_library.html:46 templates/main/content_detail.html:18
+msgid "Author:"
+msgstr "Autor:"
+
+#: templates/main/account_settings.html:34
+msgid "Setting updated successfully"
+msgstr "Setarea a fost actualizată"
+
+#: templates/main/account_settings.html:34
+msgid "Failed to update setting"
+msgstr "Setarea nu a putut fi actualizată"
+
+#: templates/main/account_settings.html:35
+msgid "Subtitle list in Nuvio/Stremio"
+msgstr "Lista de subtitrări în Nuvio/Stremio"
+
+#: templates/main/account_settings.html:36
+msgid "Return all results"
+msgstr "Afișează toate rezultatele"
+
+#: templates/main/account_settings.html:36
+msgid "When enabled, all found subtitles will be returned instead of just the best match. Your auto/manual selection stays as #1, additional results appear as separate entries."
+msgstr "Când este activată, vor fi afișate toate subtitrările găsite, nu doar cea mai potrivită. Selecția ta automată sau manuală rămâne pe locul 1, iar celelalte rezultate apar ca intrări separate."
+
+#: templates/main/account_settings.html:37
+msgid "Prioritize .ass subtitles"
+msgstr "Prioritate pentru subtitrările .ass"
+
+#: templates/main/account_settings.html:37
+msgid "When enabled, .ass/.ssa subtitles will appear first in the Nuvio/Stremio subtitle list"
+msgstr "Când este activată, subtitrările .ass/.ssa vor apărea primele în lista de subtitrări din Nuvio/Stremio"
+
+#: templates/main/account_settings.html:38
+msgid "Prioritize forced subtitles"
+msgstr "Prioritate pentru subtitrările forțate"
+
+#: templates/main/account_settings.html:38
+msgid "When enabled, forced/foreign parts subtitles will be prioritized"
+msgstr "Când este activată, subtitrările forțate (doar fragmente în altă limbă) vor avea prioritate"
+
+#: templates/main/account_settings.html:39
+msgid "Ignore AI-translated subtitles"
+msgstr "Ignoră subtitrările traduse de AI"
+
+#: templates/main/account_settings.html:39
+msgid "When enabled, AI/machine translated subtitles will be completely excluded from auto-selection"
+msgstr "Când este activată, subtitrările traduse de AI sau automat vor fi excluse complet din selecția automată"
+
+#: templates/main/account_settings.html:40
+msgid "Show no subtitles message"
+msgstr "Afișează un mesaj când nu există subtitrări"
+
+#: templates/main/account_settings.html:40
+msgid "When enabled, subtitles entry will always appear in Nuvio/Stremio, even if there are no subtitles available"
+msgstr "Când este activată, în Nuvio/Stremio va apărea mereu o intrare de subtitrare, chiar dacă nu există subtitrări disponibile"
+
+#: templates/main/account_settings.html:43
+#: templates/main/account_settings.html:45
+msgid "Subtitle Providers"
+msgstr "Furnizori de subtitrări"
+
+#: templates/main/account_settings.html:46
+msgid "Connect to external subtitle providers for enhanced search capabilities."
+msgstr "Conectează furnizori externi de subtitrări pentru o căutare mai bună."
+
+#: templates/main/account_settings.html:57
+#: templates/main/account_settings.html:58
+msgid "Account Information"
+msgstr "Informații despre cont"
+
+#: templates/main/account_settings.html:62
+msgid "Member Since:"
+msgstr "Membru din:"
+
+#: templates/main/account_settings.html:67
+#: templates/main/account_settings.html:68
 msgid "Danger Zone"
 msgstr "Zonă periculoasă"
 
-#: templates/main/account_settings.html:201
-msgid "Warning:"
-msgstr "Atenție:"
-
-#: templates/main/account_settings.html:201
-msgid "This action cannot be undone."
-msgstr "Această acțiune nu poate fi anulată."
-
-#: templates/main/account_settings.html:202
+#: templates/main/account_settings.html:69
 msgid "Deleting your account will permanently remove all your data including uploaded subtitles, selections, and votes."
 msgstr "Ștergerea contului va elimina definitiv toate datele tale, inclusiv subtitrările încărcate, selecțiile și voturile."
 
-#: templates/main/account_settings.html:204
-#: templates/main/account_settings.html:215
+#: templates/main/account_settings.html:69
+msgid "This action cannot be undone."
+msgstr "Această acțiune nu poate fi anulată."
+
+#: templates/main/account_settings.html:70
+#: templates/main/account_settings.html:85
 msgid "Delete Account"
 msgstr "Șterge contul"
 
-#: templates/main/account_settings.html:219
+#: templates/main/account_settings.html:89
 msgid "Are you absolutely sure?"
 msgstr "Ești absolut sigur?"
 
-#: templates/main/account_settings.html:220
+#: templates/main/account_settings.html:90
 msgid "This will permanently delete your account and all associated data:"
 msgstr "Contul tău și toate datele asociate vor fi șterse definitiv:"
 
-#: templates/main/account_settings.html:222
+#: templates/main/account_settings.html:92
 msgid "All uploaded subtitles"
 msgstr "Toate subtitrările încărcate"
 
-#: templates/main/account_settings.html:223
+#: templates/main/account_settings.html:93
 msgid "All subtitle selections"
 msgstr "Toate selecțiile de subtitrări"
 
-#: templates/main/account_settings.html:224
+#: templates/main/account_settings.html:94
 msgid "All votes"
 msgstr "Toate voturile"
 
-#: templates/main/account_settings.html:225
+#: templates/main/account_settings.html:95
 msgid "Activity history"
 msgstr "Istoricul activității"
 
-#: templates/main/account_settings.html:226
+#: templates/main/account_settings.html:96
 msgid "Provider connections"
 msgstr "Conexiunile cu furnizorii"
 
-#: templates/main/account_settings.html:228
+#: templates/main/account_settings.html:98
 msgid "This action cannot be undone!"
 msgstr "Această acțiune nu poate fi anulată!"
 
-#: templates/main/account_settings.html:232
+#: templates/main/account_settings.html:102
 #, python-format
 msgid "Type your username %(username)s to confirm:"
 msgstr "Scrie numele de utilizator %(username)s pentru confirmare:"
 
-#: templates/main/account_settings.html:240
+#: templates/main/account_settings.html:110
 msgid "Delete My Account"
 msgstr "Șterge-mi contul"
 
-#: templates/main/configure.html:3
-msgid "Configure Addon"
-msgstr "Configurează addonul"
-
-#: templates/main/configure.html:8
-msgid "Configure Stremio Addon"
-msgstr "Configurează addonul Stremio"
-
 #: templates/main/configure.html:10
-msgid "Follow the instructions below to install the Community Subtitles addon in your Stremio application."
-msgstr "Urmează instrucțiunile de mai jos pentru a instala addonul Community Subtitles în Stremio."
-
-#: templates/main/configure.html:19
 msgid "Your Personal Addon Link"
 msgstr "Linkul tău personal pentru addon"
 
-#: templates/main/configure.html:25
-msgid "This is your personal addon link. Do not share it with others as it's tied to your account."
-msgstr "Acesta este linkul tău personal pentru addon. Nu îl împărți cu alții, deoarece este legat de contul tău."
+#: templates/main/configure.html:13
+msgid "Install in Nuvio"
+msgstr "Instalează în Nuvio"
 
-#: templates/main/configure.html:31
-msgid "Copy"
-msgstr "Copiază"
-
-#: templates/main/configure.html:38
+#: templates/main/configure.html:14
 msgid "Install in Stremio"
 msgstr "Instalează în Stremio"
 
-#: templates/main/configure.html:44
+#: templates/main/configure.html:17
+msgid "Or copy the addon link"
+msgstr "Sau copiază linkul addonului"
+
+#: templates/main/configure.html:20
+msgid "Copied"
+msgstr "Copiat"
+
+#: templates/main/configure.html:20
+msgid "Copy"
+msgstr "Copiază"
+
+#: templates/main/configure.html:23
+msgid "This is your personal addon link. Do not share it with others as it's tied to your account."
+msgstr "Acesta este linkul tău personal pentru addon. Nu îl împărți cu alții, deoarece este legat de contul tău."
+
+#: templates/main/configure.html:25
 msgid "There was a problem generating your addon link. Please contact support."
 msgstr "A apărut o problemă la generarea linkului pentru addon. Contactează asistența."
 
-#: templates/main/configure.html:52
-msgid "Installation Instructions"
-msgstr "Instrucțiuni de instalare"
+#: templates/main/configure.html:28 templates/main/configure.html:29
+msgid "What's next"
+msgstr "Ce urmează"
 
-#: templates/main/configure.html:57
-msgid "Open Stremio"
-msgstr "Deschide Stremio"
-
-#: templates/main/configure.html:57
-msgid "on your device"
-msgstr "pe dispozitivul tău"
-
-#: templates/main/configure.html:60
-msgid "Click the \"Install in Stremio\" button"
-msgstr "Apasă butonul \"Instalează în Stremio\""
-
-#: templates/main/configure.html:60
-msgid "above, or copy the addon URL and add it manually in Stremio"
-msgstr "de mai sus sau copiază adresa URL a addonului și adaug-o manual în Stremio"
-
-#: templates/main/configure.html:63
+#: templates/main/configure.html:31
 msgid "Confirm the installation"
 msgstr "Confirmă instalarea"
 
-#: templates/main/configure.html:63
-msgid "when prompted by Stremio"
-msgstr "când Stremio îți cere acest lucru"
+#: templates/main/configure.html:31
+msgid "Nuvio/Stremio will open and ask whether to add the addon."
+msgstr "Nuvio/Stremio se va deschide și va întreba dacă să adauge addonul."
 
-#: templates/main/configure.html:66
-msgid "Start watching content"
-msgstr "Începe să urmărești"
+#: templates/main/configure.html:32 templates/main/index.html:70
+msgid "Play a movie or an episode"
+msgstr "Redă un film sau un episod"
 
-#: templates/main/configure.html:66
-msgid "with community subtitles"
-msgstr "cu subtitrările comunității"
+#: templates/main/configure.html:32 templates/main/index.html:70
+msgid "The subtitle list will include the ones from Community Subtitles."
+msgstr "Lista de subtitrări le va include pe cele din Community Subtitles."
 
-#: templates/main/configure.html:76
-msgid "Addon Features"
-msgstr "Funcțiile addonului"
+#: templates/main/configure.html:33
+msgid "Change the subtitles if needed"
+msgstr "Schimbă subtitrările dacă e nevoie"
 
-#: templates/main/configure.html:82
-msgid "Automatic subtitle detection"
-msgstr "Detectarea automată a subtitrărilor"
+#: templates/main/configure.html:33
+msgid "The title you played will be on the dashboard of this site."
+msgstr "Titlul redat va fi în panoul acestui site."
 
-#: templates/main/configure.html:86
-msgid "Community-contributed subtitles"
-msgstr "Subtitrări oferite de comunitate"
+#: templates/main/configure.html:38 templates/main/configure.html:39
+msgid "On a TV"
+msgstr "Pe televizor"
 
-#: templates/main/configure.html:90
-msgid "Quality voting system"
-msgstr "Sistem de votare a calității"
+#: templates/main/configure.html:40
+msgid "Copy the link and add it in the addon settings of your player."
+msgstr "Copiază linkul și adaugă-l în setările de addonuri ale playerului tău."
 
-#: templates/main/configure.html:94
-msgid "Multiple language support"
-msgstr "Suport pentru mai multe limbi"
-
-#: templates/main/configure.html:102
+#: templates/main/configure.html:42 templates/main/configure.html:43
 msgid "Need Help?"
 msgstr "Ai nevoie de ajutor?"
 
-#: templates/main/configure.html:105
-msgid "If you're having trouble installing the addon, try these steps:"
-msgstr "Dacă întâmpini probleme la instalarea addonului, încearcă următorii pași:"
+#: templates/main/configure.html:45
+msgid "Make sure you have the latest version of Nuvio/Stremio"
+msgstr "Asigură-te că ai cea mai recentă versiune de Nuvio/Stremio"
 
-#: templates/main/configure.html:107
-msgid "Make sure you have the latest version of Stremio"
-msgstr "Asigură-te că ai cea mai recentă versiune de Stremio"
+#: templates/main/configure.html:46
+msgid "Try copying the URL and adding it manually in Nuvio/Stremio"
+msgstr "Încearcă să copiezi adresa URL și să o adaugi manual în Nuvio/Stremio"
 
-#: templates/main/configure.html:108
-msgid "Try copying the URL and adding it manually in Stremio"
-msgstr "Încearcă să copiezi adresa URL și să o adaugi manual în Stremio"
+#: templates/main/configure.html:47
+msgid "Restart Nuvio/Stremio and try again"
+msgstr "Repornește Nuvio/Stremio și încearcă din nou"
 
-#: templates/main/configure.html:109
-msgid "Restart Stremio and try again"
-msgstr "Repornește Stremio și încearcă din nou"
+#: templates/main/content_detail.html:7
+#, python-format
+msgid "Subtitles by %(name)s"
+msgstr "Subtitrări de la %(name)s"
 
-#: templates/main/content_detail.html:23
-msgid "Content Information"
-msgstr "Informații despre conținut"
+#: templates/main/content_detail.html:11 templates/main/index.html:31
+msgid "Matches Current Video"
+msgstr "Se potrivește cu videoclipul curent"
 
-#: templates/main/content_detail.html:28
-msgid "Type:"
-msgstr "Tip:"
+#: templates/main/content_detail.html:12
+msgid "Different Video Version"
+msgstr "Altă versiune video"
 
-#: templates/main/content_detail.html:30 templates/main/dashboard.html:63
-#: templates/main/upload_subtitle.html:162
-msgid "Movie"
-msgstr "Film"
+#: templates/main/content_detail.html:13
+msgid "No Hash Specific"
+msgstr "Fără hash specific"
 
-#: templates/main/content_detail.html:30 templates/main/dashboard.html:63
-#: templates/main/upload_subtitle.html:162
-msgid "Series"
-msgstr "Serial"
+#: templates/main/content_detail.html:15
+msgid "Hearing Impaired"
+msgstr "Pentru persoane cu deficiențe de auz"
 
-#: templates/main/content_detail.html:34
-msgid "ID:"
-msgstr "ID:"
+#: templates/main/content_detail.html:19
+msgid "Rating:"
+msgstr "Evaluare:"
 
-#: templates/main/content_detail.html:38
-#: templates/main/selected_subtitles.html:92
-msgid "Video Hash:"
-msgstr "Hash video:"
+#: templates/main/content_detail.html:20
+msgid "Downloads:"
+msgstr "Descărcări:"
 
-#: templates/main/content_detail.html:44
-msgid "Filename:"
-msgstr "Nume fișier:"
+#: templates/main/content_detail.html:21
+msgid "Votes:"
+msgstr "Voturi:"
 
-#: templates/main/content_detail.html:50
-msgid "Season:"
-msgstr "Sezon:"
+#: templates/main/content_detail.html:41 templates/main/content_detail.html:106
+#: templates/main/my_subtitles.html:17
+msgid "Delete Subtitle"
+msgstr "Șterge subtitrarea"
 
-#: templates/main/content_detail.html:55
-msgid "Episode:"
-msgstr "Episod:"
+#: templates/main/content_detail.html:41 templates/main/content_detail.html:106
+msgid "Are you sure you want to delete this subtitle? This action cannot be undone."
+msgstr "Sigur vrei să ștergi această subtitrare? Acțiunea nu poate fi anulată."
 
-#: templates/main/content_detail.html:61
-msgid "Year:"
-msgstr "An:"
+#: templates/main/content_detail.html:52
+msgid "Select"
+msgstr "Selectează"
 
-#: templates/main/content_detail.html:66
-msgid "Runtime:"
-msgstr "Durată:"
+#: templates/main/content_detail.html:60
+#: templates/main/selected_subtitles.html:6
+#: templates/main/selected_subtitles.html:12
+msgid "Selected Subtitles"
+msgstr "Subtitrări selectate"
+
+#: templates/main/content_detail.html:64 templates/main/index.html:29
+msgid "First in the list in Nuvio/Stremio"
+msgstr "Primele din listă în Nuvio/Stremio"
+
+#: templates/main/content_detail.html:65
+msgid "The others are in the list below them."
+msgstr "Celelalte sunt în listă, sub ele."
+
+#: templates/main/content_detail.html:67
+msgid "Nuvio/Stremio will show these subtitles"
+msgstr "Nuvio/Stremio va afișa aceste subtitrări"
 
 #: templates/main/content_detail.html:71
-msgid "Genres:"
-msgstr "Genuri:"
-
-#: templates/main/content_detail.html:96
-msgid "Overview"
-msgstr "Prezentare"
-
-#: templates/main/content_detail.html:105
-msgid "Community Subtitles"
-msgstr "Subtitrările comunității"
-
-#: templates/main/content_detail.html:111
-msgid "Reset All Selections"
-msgstr "Resetează toate selecțiile"
-
-#: templates/main/content_detail.html:111
-msgid "Reset"
-msgstr "Resetează"
-
-#: templates/main/content_detail.html:115
-msgid "Upload New"
-msgstr "Încarcă una nouă"
-
-#: templates/main/content_detail.html:115
-#: templates/main/upload_subtitle.html:197
-msgid "Upload"
-msgstr "Încarcă"
-
-#: templates/main/content_detail.html:130
-msgid "Currently Selected"
-msgstr "Selectată acum"
-
-#: templates/main/content_detail.html:134
-#: templates/main/content_detail.html:141
 msgid "Auto Selected"
 msgstr "Selectată automat"
 
-#: templates/main/content_detail.html:136
-#: templates/main/content_detail.html:143
+#: templates/main/content_detail.html:73
 msgid "User Selected"
 msgstr "Selectată de utilizator"
 
-#: templates/main/content_detail.html:139
-msgid "Provider"
-msgstr "Furnizor"
+#: templates/main/content_detail.html:94
+msgid "Link this subtitle to the current video version for the community"
+msgstr "Asociază această subtitrare cu versiunea video curentă pentru comunitate"
 
-#: templates/main/content_detail.html:170
-msgid "No subtitle selected for this language."
-msgstr "Nicio subtitrare selectată pentru această limbă."
+#: templates/main/content_detail.html:94
+msgid "They fit my file"
+msgstr "Se potrivesc cu fișierul meu"
 
-#: templates/main/content_detail.html:218
-msgid "No community subtitles available for this content yet."
-msgstr "Încă nu există subtitrări ale comunității pentru acest conținut."
+#: templates/main/content_detail.html:97
+msgid "Download"
+msgstr "Descarcă"
 
-#: templates/main/content_detail.html:220
+#: templates/main/content_detail.html:102
+#: templates/main/selected_subtitles.html:31
+msgid "Reset choice"
+msgstr "Resetează alegerea"
+
+#: templates/main/content_detail.html:118
+msgid "Content Information"
+msgstr "Informații despre conținut"
+
+#: templates/main/content_detail.html:126
+msgid "Your file:"
+msgstr "Fișierul tău:"
+
+#: templates/main/content_detail.html:137
+#: templates/main/upload_subtitle.html:76
+msgid "Subtitle Language"
+msgstr "Limba subtitrării"
+
+#: templates/main/content_detail.html:145
+msgid "No languages selected"
+msgstr "Nicio limbă selectată"
+
+#: templates/main/content_detail.html:157
+msgid "No subtitles in this language yet"
+msgstr "Încă nu există subtitrări în această limbă"
+
+#: templates/main/content_detail.html:158
 msgid "Be the first to upload subtitles"
 msgstr "Fii primul care încarcă subtitrări"
 
-#: templates/main/content_detail.html:229
-msgid "Provider Results"
-msgstr "Rezultate de la furnizori"
+#: templates/main/content_detail.html:162
+#: templates/main/content_detail.html:164
+msgid "Other subtitles"
+msgstr "Alte subtitrări"
 
-#: templates/main/content_detail.html:265
-msgid "No subtitles found from providers for your criteria and preferred languages."
-msgstr "Furnizorii nu au găsit subtitrări potrivite în limbile tale preferate."
+#: templates/main/content_detail.html:167
+msgid "Source"
+msgstr "Sursă"
 
-#: templates/main/content_detail.html:265
+#: templates/main/content_detail.html:168
+#: templates/main/upload_subtitle.html:21
+msgid "All"
+msgstr "Toate"
+
+#: templates/main/content_detail.html:183
+msgid "The community has not added any other subtitles here yet."
+msgstr "Comunitatea nu a adăugat încă alte subtitrări aici."
+
+#: templates/main/content_detail.html:183
+msgid "Add yours"
+msgstr "Adaugă-le pe ale tale"
+
+#: templates/main/content_detail.html:188
+msgid "Providers"
+msgstr "Furnizori"
+
+#: templates/main/content_detail.html:193
+#, python-brace-format
+msgid "Show the rest ({n})"
+msgstr "Arată restul ({n})"
+
+#: templates/main/content_detail.html:195
+msgid "You have no connected providers."
+msgstr "Nu ai furnizori conectați."
+
+#: templates/main/content_detail.html:195
 msgid "Configure providers in your account settings"
 msgstr "Configurează furnizorii din setările contului"
 
-#: templates/main/content_detail.html:265
-msgid "to see results here."
-msgstr "pentru a vedea rezultatele aici."
+#: templates/main/content_detail.html:197
+msgid "No subtitles found from providers for your criteria and preferred languages."
+msgstr "Furnizorii nu au găsit subtitrări potrivite în limbile tale preferate."
+
+#: templates/main/dashboard.html:8
+#, python-format
+msgid "Hi, %(username)s"
+msgstr "Bună, %(username)s"
 
 #: templates/main/dashboard.html:8
 msgid "Your Dashboard"
 msgstr "Panoul tău"
 
-#: templates/main/dashboard.html:11
-#, python-format
-msgid "Welcome back, %(username)s! Here's your recent activity and subtitle history."
-msgstr "Bine ai revenit, %(username)s! Iată activitatea ta recentă și istoricul subtitrărilor."
+#: templates/main/dashboard.html:14 templates/main/dashboard.html:17
+msgid "Last played"
+msgstr "Redat ultima dată"
 
-#: templates/main/dashboard.html:13
-msgid "Welcome back, Guest! Here's your recent activity and subtitle history."
-msgstr "Bine ai revenit! Iată activitatea ta recentă și istoricul subtitrărilor."
+#: templates/main/dashboard.html:22
+msgid "Choose subtitles"
+msgstr "Alege subtitrări"
 
-#: templates/main/dashboard.html:23
-msgid "Recent Activity"
-msgstr "Activitate recentă"
+#: templates/main/dashboard.html:24 templates/main/dashboard.html:58
+msgid "Delete Activity"
+msgstr "Șterge activitatea"
 
-#: templates/main/dashboard.html:24
-msgid "Elements:"
-msgstr "Elemente:"
+#: templates/main/dashboard.html:24 templates/main/dashboard.html:58
+msgid "Are you sure you want to delete this activity record?"
+msgstr "Sigur vrei să ștergi această înregistrare de activitate?"
 
-#: templates/main/dashboard.html:27
+#: templates/main/dashboard.html:30
+msgid "Nothing has been played yet"
+msgstr "Încă nu a fost redat nimic"
+
+#: templates/main/dashboard.html:31
+msgid "Install the addon and play a movie or an episode in Nuvio/Stremio. It will show up here and you will be able to change its subtitles."
+msgstr "Instalează addonul și redă un film sau un episod în Nuvio/Stremio. Va apărea aici și îi vei putea schimba subtitrările."
+
+#: templates/main/dashboard.html:40 templates/main/dashboard.html:42
+msgid "Earlier"
+msgstr "Mai devreme"
+
+#: templates/main/dashboard.html:63
 #, python-format
 msgid "We store only your last %(max)s activities."
 msgstr "Păstrăm doar ultimele tale activități, cel mult %(max)s."
 
-#: templates/main/dashboard.html:70
-msgid "Are you sure you want to delete this activity record?"
-msgstr "Sigur vrei să ștergi această înregistrare de activitate?"
+#: templates/main/dashboard.html:68 templates/main/dashboard.html:69
+msgid "Your subtitles"
+msgstr "Subtitrările tale"
 
-#: templates/main/dashboard.html:72
-msgid "Delete Activity"
-msgstr "Șterge activitatea"
-
-#: templates/main/dashboard.html:87
-msgid "No recent activity found. Start watching content in Stremio with the addon installed!"
-msgstr "Nu există activitate recentă. Începe să urmărești ceva în Stremio cu addonul instalat!"
-
-#: templates/main/dashboard.html:100
-msgid "Install the addon in Stremio to start using community subtitles:"
-msgstr "Instalează addonul în Stremio pentru a folosi subtitrările comunității:"
-
-#: templates/main/dashboard.html:107
-msgid "Your Stats"
-msgstr "Statisticile tale"
-
-#: templates/main/dashboard.html:112
-msgid "Uploaded Subtitles"
-msgstr "Subtitrări încărcate"
-
-#: templates/main/dashboard.html:116 templates/main/selected_subtitles.html:4
-#: templates/main/selected_subtitles.html:9
-msgid "Selected Subtitles"
-msgstr "Subtitrări selectate"
-
-#: templates/main/dashboard.html:120
+#: templates/main/dashboard.html:73
 msgid "Votes Cast"
 msgstr "Voturi acordate"
 
-#: templates/main/index.html:7
-msgid "Stremio Community Subtitles Addon"
-msgstr "Addonul Stremio Community Subtitles"
+#: templates/main/index.html:8
+msgid "Community subtitles in Nuvio/Stremio"
+msgstr "Subtitrările comunității în Nuvio/Stremio"
 
 #: templates/main/index.html:11
-msgid "Find, share, and vote on subtitles provided by the community for Stremio. Log in or register to get started and receive your personalized addon installation link."
-msgstr "Găsește, împarte și votează subtitrări oferite de comunitate pentru Stremio. Autentifică-te sau înregistrează-te pentru a începe și a primi linkul personal de instalare a addonului."
+msgid "Find, share, and vote on subtitles provided by the community for Nuvio/Stremio. Log in or register to get started and receive your personalized addon installation link."
+msgstr "Găsește, împarte și votează subtitrări oferite de comunitate pentru Nuvio/Stremio. Autentifică-te sau înregistrează-te pentru a începe și a primi linkul personal de instalare a addonului."
 
 #: templates/main/index.html:13
-msgid "Find, share, and vote on subtitles provided by the community for Stremio. Log in to get started and receive your personalized addon installation link."
-msgstr "Găsește, împarte și votează subtitrări oferite de comunitate pentru Stremio. Autentifică-te pentru a începe și a primi linkul personal de instalare a addonului."
+msgid "Find, share, and vote on subtitles provided by the community for Nuvio/Stremio. Log in to get started and receive your personalized addon installation link."
+msgstr "Găsește, împarte și votează subtitrări oferite de comunitate pentru Nuvio/Stremio. Autentifică-te pentru a începe și a primi linkul personal de instalare a addonului."
 
-#: templates/main/index.html:30
+#: templates/main/index.html:43
 msgid "Find Subtitles"
 msgstr "Găsește subtitrări"
 
-#: templates/main/index.html:31
-msgid "Easily find subtitles for your favorite movies and TV shows directly in Stremio."
-msgstr "Găsește ușor subtitrări pentru filmele și serialele tale preferate, direct în Stremio."
+#: templates/main/index.html:44
+msgid "Easily find subtitles for your favorite movies and TV shows directly in Nuvio/Stremio."
+msgstr "Găsește ușor subtitrări pentru filmele și serialele tale preferate, direct în Nuvio/Stremio."
 
-#: templates/main/index.html:39
+#: templates/main/index.html:48
 msgid "Share Subtitles"
 msgstr "Împarte subtitrări"
 
-#: templates/main/index.html:40
+#: templates/main/index.html:49
 msgid "Upload and share your subtitles with the community to help others enjoy content in their language."
 msgstr "Încarcă subtitrările tale și împarte-le cu comunitatea, ca și alții să se bucure de conținut în limba lor."
 
-#: templates/main/index.html:48
+#: templates/main/index.html:53
 msgid "Vote on Quality"
 msgstr "Votează calitatea"
 
-#: templates/main/index.html:49
+#: templates/main/index.html:54
 msgid "Vote on subtitles to help others find the best quality translations for their viewing experience."
 msgstr "Votează subtitrările și ajută-i pe ceilalți să găsească cele mai bune traduceri."
 
-#: templates/main/index.html:57
+#: templates/main/index.html:59
+msgid "You can also connect other providers"
+msgstr "Poți conecta și alți furnizori"
+
+#: templates/main/index.html:64
 msgid "How It Works"
 msgstr "Cum funcționează"
 
-#: templates/main/index.html:64
-msgid "Register for an account"
-msgstr "Creează un cont"
-
-#: templates/main/index.html:66
-msgid "Install the addon in Stremio using your personal link"
-msgstr "Instalează addonul în Stremio folosind linkul tău personal"
-
 #: templates/main/index.html:67
-msgid "Start watching content with community subtitles"
-msgstr "Urmărește conținut cu subtitrările comunității"
+msgid "Choose the languages you watch in."
+msgstr "Alege limbile în care urmărești."
 
-#: templates/main/index.html:68
+#: templates/main/index.html:69
+msgid "Install the addon in Nuvio/Stremio using your personal link"
+msgstr "Instalează addonul în Nuvio/Stremio folosind linkul tău personal"
+
+#: templates/main/index.html:71
+msgid "Add something of your own"
+msgstr "Adaugă ceva de la tine"
+
+#: templates/main/index.html:71
 msgid "Upload your own subtitles or vote on existing ones"
 msgstr "Încarcă propriile subtitrări sau votează-le pe cele existente"
 
-#: templates/main/my_subtitles.html:11
-msgid "Manage all subtitles you've submitted to the community."
-msgstr "Gestionează toate subtitrările trimise de tine comunității."
+#: templates/main/my_subtitles.html:12
+msgid "Uploaded Subtitles"
+msgstr "Subtitrări încărcate"
 
-#: templates/main/my_subtitles.html:51
-#: templates/main/selected_subtitles.html:58
-#: templates/main/voted_subtitles.html:56
-msgid "Author:"
-msgstr "Autor:"
-
-#: templates/main/my_subtitles.html:65
-#, python-format
-msgid "%(votes)s votes"
-msgstr "Voturi: %(votes)s"
-
-#: templates/main/my_subtitles.html:80
+#: templates/main/my_subtitles.html:17
 msgid "Are you sure you want to delete this subtitle?"
 msgstr "Sigur vrei să ștergi această subtitrare?"
 
-#: templates/main/my_subtitles.html:82
-#: templates/main/selected_subtitles.html:110
-msgid "Delete"
-msgstr "Șterge"
-
-#: templates/main/my_subtitles.html:104
+#: templates/main/my_subtitles.html:24
 msgid "No Subtitles Yet"
 msgstr "Încă nu ai subtitrări"
 
-#: templates/main/my_subtitles.html:105
+#: templates/main/my_subtitles.html:24
 msgid "You haven't uploaded any subtitles yet."
 msgstr "Nu ai încărcat încă nicio subtitrare."
 
-#: templates/main/my_subtitles.html:107
+#: templates/main/my_subtitles.html:25
 msgid "Upload Your First Subtitle"
 msgstr "Încarcă prima ta subtitrare"
 
-#: templates/main/selected_subtitles.html:11
-msgid "View and manage all subtitles you've selected for your videos."
-msgstr "Vezi și gestionează toate subtitrările selectate pentru videoclipurile tale."
-
-#: templates/main/selected_subtitles.html:21
-#: templates/main/selected_subtitles.html:128
-msgid "My Selected Subtitles"
-msgstr "Subtitrările mele selectate"
-
-#: templates/main/selected_subtitles.html:60
-msgid "Votes:"
-msgstr "Voturi:"
-
-#: templates/main/selected_subtitles.html:97
-msgid "Selected:"
-msgstr "Selectată:"
-
-#: templates/main/selected_subtitles.html:108
+#: templates/main/selected_subtitles.html:31
 msgid "Are you sure you want to delete this selection?"
 msgstr "Sigur vrei să ștergi această selecție?"
 
-#: templates/main/selected_subtitles.html:132
+#: templates/main/selected_subtitles.html:38
 msgid "No Selections Yet"
 msgstr "Încă nu ai selecții"
 
-#: templates/main/selected_subtitles.html:133
+#: templates/main/selected_subtitles.html:38
 msgid "You haven't selected any subtitles yet."
 msgstr "Nu ai selectat încă nicio subtitrare."
 
@@ -1624,10 +1542,6 @@ msgstr "Titlu, ID sau link de pe IMDb ori Kitsu"
 msgid "Type"
 msgstr "Tip"
 
-#: templates/main/upload_subtitle.html:21
-msgid "All"
-msgstr "Toate"
-
 #: templates/main/upload_subtitle.html:22
 msgid "Movies"
 msgstr "Filme"
@@ -1635,11 +1549,6 @@ msgstr "Filme"
 #: templates/main/upload_subtitle.html:23
 msgid "TV series"
 msgstr "Seriale"
-
-#: templates/main/upload_subtitle.html:24
-#: templates/main/upload_subtitle.html:162
-msgid "Anime"
-msgstr "Anime"
 
 #: templates/main/upload_subtitle.html:27
 msgid "Recently watched"
@@ -1687,10 +1596,6 @@ msgstr "Episod"
 msgid "Details"
 msgstr "Detalii"
 
-#: templates/main/upload_subtitle.html:76
-msgid "Subtitle Language"
-msgstr "Limba subtitrării"
-
 #: templates/main/upload_subtitle.html:79
 msgid "Your languages"
 msgstr "Limbile tale"
@@ -1728,230 +1633,198 @@ msgstr "Înapoi la conținut"
 msgid "Another title"
 msgstr "Alt titlu"
 
-#: templates/main/upload_subtitle.html:163
+#: templates/main/upload_subtitle.html:164
 #, python-brace-format
 msgid "Seasons: {n}"
 msgstr "Sezoane: {n}"
 
-#: templates/main/upload_subtitle.html:164
+#: templates/main/upload_subtitle.html:165
 #, python-brace-format
 msgid "Episodes: {n}"
 msgstr "Episoade: {n}"
 
-#: templates/main/upload_subtitle.html:165
-#, python-brace-format
-msgid "Season {season}, episode {episode}"
-msgstr "Sezonul {season}, episodul {episode}"
-
-#: templates/main/upload_subtitle.html:166
-#, python-brace-format
-msgid "Episode {episode}"
-msgstr "Episodul {episode}"
-
-#: templates/main/upload_subtitle.html:167
-#, python-brace-format
-msgid "Season {season}"
-msgstr "Sezonul {season}"
-
-#: templates/main/upload_subtitle.html:168
+#: templates/main/upload_subtitle.html:169
 msgid "Specials"
 msgstr "Episoade speciale"
 
-#: templates/main/upload_subtitle.html:169
+#: templates/main/upload_subtitle.html:170
 msgid "Several seasons"
 msgstr "Mai multe sezoane"
 
-#: templates/main/upload_subtitle.html:170
+#: templates/main/upload_subtitle.html:171
 msgid "Change title"
 msgstr "Schimbă titlul"
 
-#: templates/main/upload_subtitle.html:171
+#: templates/main/upload_subtitle.html:172
 #, python-brace-format
 msgid "Nothing matches \"{query}\". Try the original title or paste a link from IMDb or Kitsu."
 msgstr "Nimic nu corespunde cu \"{query}\". Încearcă titlul original sau lipește un link de pe IMDb ori Kitsu."
 
-#: templates/main/upload_subtitle.html:172
+#: templates/main/upload_subtitle.html:173
 #, python-brace-format
 msgid "Nothing of this type matches \"{query}\"."
 msgstr "Nimic de acest tip nu corespunde cu \"{query}\"."
 
-#: templates/main/upload_subtitle.html:173
+#: templates/main/upload_subtitle.html:174
 msgid "Something went wrong. Refresh the page and try again."
 msgstr "Ceva nu a mers bine. Reîncarcă pagina și încearcă din nou."
 
-#: templates/main/upload_subtitle.html:174
+#: templates/main/upload_subtitle.html:175
 msgid "No connection to the server. Try again in a moment."
 msgstr "Nu există conexiune cu serverul. Încearcă din nou peste câteva momente."
 
-#: templates/main/upload_subtitle.html:175
+#: templates/main/upload_subtitle.html:176
 msgid "Drop the subtitle file here"
 msgstr "Trage aici fișierul de subtitrare"
 
-#: templates/main/upload_subtitle.html:176
+#: templates/main/upload_subtitle.html:177
 msgid "Drop an episode or an archive with the season here"
 msgstr "Trage aici un episod sau o arhivă cu sezonul"
 
-#: templates/main/upload_subtitle.html:177
+#: templates/main/upload_subtitle.html:178
 msgid "We will recognize the encoding and the video version."
 msgstr "Vom recunoaște codificarea și versiunea video."
 
-#: templates/main/upload_subtitle.html:178
+#: templates/main/upload_subtitle.html:179
 msgid "Episodes are matched by file names. You can also choose several files at once."
 msgstr "Episoadele sunt potrivite după numele fișierelor. Poți alege și mai multe fișiere odată."
 
-#: templates/main/upload_subtitle.html:179
+#: templates/main/upload_subtitle.html:180
 #, python-brace-format
 msgid "These files are too large. The limit is {size} MB."
 msgstr "Aceste fișiere sunt prea mari. Limita este de {size} MB."
 
-#: templates/main/upload_subtitle.html:180
+#: templates/main/upload_subtitle.html:181
 #, python-brace-format
 msgid "This file type is not supported: {name}"
 msgstr "Acest tip de fișier nu este acceptat: {name}"
 
-#: templates/main/upload_subtitle.html:181
+#: templates/main/upload_subtitle.html:182
 #, python-brace-format
 msgid "Files: {n}"
 msgstr "Fișiere: {n}"
 
-#: templates/main/upload_subtitle.html:182
+#: templates/main/upload_subtitle.html:183
 msgid "Ready to upload"
 msgstr "Gata de încărcare"
 
-#: templates/main/upload_subtitle.html:183
+#: templates/main/upload_subtitle.html:184
 #, python-brace-format
 msgid "Matched files: {n} of {total}"
 msgstr "Fișiere potrivite: {n} din {total}"
 
-#: templates/main/upload_subtitle.html:184
+#: templates/main/upload_subtitle.html:185
 #, python-brace-format
 msgid "Episodes covered: {n} of {total}"
 msgstr "Episoade acoperite: {n} din {total}"
 
-#: templates/main/upload_subtitle.html:185
+#: templates/main/upload_subtitle.html:186
 msgid "All episodes covered"
 msgstr "Toate episoadele sunt acoperite"
 
-#: templates/main/upload_subtitle.html:186
+#: templates/main/upload_subtitle.html:187
 msgid "Skip this file"
 msgstr "Omite acest fișier"
 
-#: templates/main/upload_subtitle.html:187
+#: templates/main/upload_subtitle.html:188
 msgid "Episode not recognized"
 msgstr "Episod nerecunoscut"
 
-#: templates/main/upload_subtitle.html:188
+#: templates/main/upload_subtitle.html:189
 msgid "Skipped, a different language"
 msgstr "Omis, altă limbă"
 
-#: templates/main/upload_subtitle.html:189
+#: templates/main/upload_subtitle.html:190
 msgid "Skipped"
 msgstr "Omis"
 
-#: templates/main/upload_subtitle.html:190
+#: templates/main/upload_subtitle.html:191
 msgid "Another file has this episode too"
 msgstr "Și alt fișier are acest episod"
 
-#: templates/main/upload_subtitle.html:191
+#: templates/main/upload_subtitle.html:192
 #, python-brace-format
 msgid "Files without an episode that will be skipped: {n}"
 msgstr "Fișiere fără episod care vor fi omise: {n}"
 
-#: templates/main/upload_subtitle.html:192
+#: templates/main/upload_subtitle.html:193
 #, python-brace-format
 msgid "Episode for the file {name}"
 msgstr "Episodul pentru fișierul {name}"
 
-#: templates/main/upload_subtitle.html:193
+#: templates/main/upload_subtitle.html:194
 #, python-brace-format
 msgid "Season for the file {name}"
 msgstr "Sezonul pentru fișierul {name}"
 
-#: templates/main/upload_subtitle.html:194
+#: templates/main/upload_subtitle.html:195
 msgid "Read from the file name, you can correct it."
 msgstr "Citită din numele fișierului, o poți corecta."
 
-#: templates/main/upload_subtitle.html:195
+#: templates/main/upload_subtitle.html:196
 msgid "Leave empty to use the name of each file."
 msgstr "Lasă gol pentru a folosi numele fiecărui fișier."
 
-#: templates/main/upload_subtitle.html:196
+#: templates/main/upload_subtitle.html:197
 msgid "Name of each file"
 msgstr "Numele fiecărui fișier"
 
 #: templates/main/upload_subtitle.html:198
+msgid "Upload"
+msgstr "Încarcă"
+
+#: templates/main/upload_subtitle.html:199
 msgid "Uploading..."
 msgstr "Se încarcă..."
 
-#: templates/main/upload_subtitle.html:199
+#: templates/main/upload_subtitle.html:200
 msgid "Subtitles uploaded"
 msgstr "Subtitrări încărcate"
 
-#: templates/main/upload_subtitle.html:200
+#: templates/main/upload_subtitle.html:201
 msgid "Nothing was uploaded"
 msgstr "Nu s-a încărcat nimic"
 
-#: templates/main/upload_subtitle.html:201
+#: templates/main/upload_subtitle.html:202
 #, python-brace-format
 msgid "Added: {n}"
 msgstr "Adăugate: {n}"
 
-#: templates/main/upload_subtitle.html:202
+#: templates/main/upload_subtitle.html:203
 #, python-brace-format
 msgid "Already in the database: {n}"
 msgstr "Deja în baza de date: {n}"
 
-#: templates/main/upload_subtitle.html:203
+#: templates/main/upload_subtitle.html:204
 #, python-brace-format
 msgid "Not added: {n}"
 msgstr "Neadăugate: {n}"
 
-#: templates/main/upload_subtitle.html:204
-msgid "They are already selected on your account, so Stremio will show them next time you play it."
-msgstr "Sunt deja selectate în contul tău, așa că Stremio le va afișa la următoarea redare."
-
 #: templates/main/upload_subtitle.html:205
+msgid "They are already selected on your account, so Nuvio/Stremio will show them next time you play it."
+msgstr "Sunt deja selectate în contul tău, așa că Nuvio/Stremio le va afișa la următoarea redare."
+
+#: templates/main/upload_subtitle.html:206
 msgid "Subtitle uploaded, but failed to auto-select."
 msgstr "Subtitrarea a fost încărcată, dar nu a putut fi selectată automat."
 
-#: templates/main/upload_subtitle.html:206
+#: templates/main/upload_subtitle.html:207
 msgid "Upload another season"
 msgstr "Încarcă alt sezon"
 
-#: templates/main/upload_subtitle.html:207
+#: templates/main/upload_subtitle.html:208
 msgid "Upload another file"
 msgstr "Încarcă alt fișier"
 
-#: templates/main/voted_subtitles.html:4 templates/main/voted_subtitles.html:9
+#: templates/main/voted_subtitles.html:6 templates/main/voted_subtitles.html:12
 msgid "Voted Subtitles"
 msgstr "Subtitrări votate"
 
-#: templates/main/voted_subtitles.html:11
-msgid "View and manage all your subtitle votes."
-msgstr "Vezi și gestionează toate voturile tale."
-
-#: templates/main/voted_subtitles.html:21
-#: templates/main/voted_subtitles.html:100
-msgid "My Voted Subtitles"
-msgstr "Subtitrările votate de mine"
-
-#: templates/main/voted_subtitles.html:58
-msgid "Total Votes:"
-msgstr "Total voturi:"
-
-#: templates/main/voted_subtitles.html:73
-msgid "Your Vote:"
-msgstr "Votul tău:"
-
-#: templates/main/voted_subtitles.html:76
-msgid "Voted:"
-msgstr "Votat:"
-
-#: templates/main/voted_subtitles.html:104
+#: templates/main/voted_subtitles.html:30
 msgid "No Votes Yet"
 msgstr "Încă nu ai voturi"
 
-#: templates/main/voted_subtitles.html:105
+#: templates/main/voted_subtitles.html:30
 msgid "You haven't voted on any subtitles yet."
 msgstr "Nu ai votat încă nicio subtitrare."
 
@@ -2002,8 +1875,8 @@ msgid "SubDL API page"
 msgstr "pagina API SubDL"
 
 #: templates/providers/subdl_form.html:18
-msgid "SubDL returns ZIP files that may contain ASS format. This option will always add an ass entry in Stremio, even if there are no .ass subtitles in the .zip."
-msgstr "SubDL oferă fișiere ZIP care pot conține formatul ASS. Această opțiune va adăuga mereu o intrare ASS în Stremio, chiar dacă în .zip nu există subtitrări .ass."
+msgid "SubDL returns ZIP files that may contain ASS format. This option will always add an ass entry in Nuvio/Stremio, even if there are no .ass subtitles in the .zip."
+msgstr "SubDL oferă fișiere ZIP care pot conține formatul ASS. Această opțiune va adăuga mereu o intrare ASS în Nuvio/Stremio, chiar dacă în .zip nu există subtitrări .ass."
 
 #: templates/providers/subdl_form.html:25
 #: templates/providers/subsource_form.html:23
@@ -2027,8 +1900,8 @@ msgid "SubSource API page"
 msgstr "pagina API SubSource"
 
 #: templates/providers/subsource_form.html:16
-msgid "SubSource returns ZIP files that may contain ASS format. This option will always add an ass entry in Stremio, even if there are no .ass subtitles in the .zip."
-msgstr "SubSource oferă fișiere ZIP care pot conține formatul ASS. Această opțiune va adăuga mereu o intrare ASS în Stremio, chiar dacă în .zip nu există subtitrări .ass."
+msgid "SubSource returns ZIP files that may contain ASS format. This option will always add an ass entry in Nuvio/Stremio, even if there are no .ass subtitles in the .zip."
+msgstr "SubSource oferă fișiere ZIP care pot conține formatul ASS. Această opțiune va adăuga mereu o intrare ASS în Nuvio/Stremio, chiar dacă în .zip nu există subtitrări .ass."
 
 #: templates/providers/subsource_form.html:23
 msgid "SubSource offers API access for subtitle downloads. Check their website for current limits."
@@ -2047,7 +1920,7 @@ msgid "is a Romanian subtitle database. It primarily offers Romanian subtitles, 
 msgstr "este o bază de date românească de subtitrări. Oferă în principal subtitrări în română, dar și în engleză, italiană, franceză, germană, maghiară, greacă, portugheză și spaniolă."
 
 #: templates/providers/subtitledb_form.html:4
-msgid "is a free subtitle database. No authentication required — just click Connect to activate."
+msgid "is a free subtitle database. No authentication required - just click Connect to activate."
 msgstr "este o bază de date gratuită de subtitrări. Nu necesită autentificare, apasă pe Conectează pentru activare."
 
 #: templates/providers/subtitledb_form.html:7
