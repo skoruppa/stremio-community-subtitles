@@ -18,6 +18,28 @@ jobs:
     - name: Checkout
       uses: actions/checkout@v4
       
+    - name: Add new languages to Crowdin
+      continue-on-error: true
+      run: |
+        api="https://api.crowdin.com/api/v2/projects/$CROWDIN_PROJECT_ID"
+        auth="Authorization: Bearer $CROWDIN_PERSONAL_TOKEN"
+        folders=$(find translations -mindepth 1 -maxdepth 1 -type d -printf '%f\n' | sort)
+        project=$(curl -sS --fail -H "$auth" "$api")
+        change=$(jq -c --arg folders "$folders" '
+          .data.targetLanguageIds as $ids
+          | (.data.targetLanguages | map(.twoLettersCode)) as $known
+          | ($folders | split("\n") | map(select(split("_")[0] as $code | $known | index($code) | not))) as $new
+          | if ($ids | length) == 0 then error("no target languages in the response")
+            elif $new == [] then empty
+            else [{op: "replace", path: "/targetLanguageIds", value: ($ids + ($new | map(gsub("_"; "-"))))}] end
+        ' <<< "$project")
+        if [ -z "$change" ]; then echo "No new languages"; exit 0; fi
+        curl -sS --fail-with-body -X PATCH -H "$auth" -H "Content-Type: application/json" -d "$change" "$api" \
+          | jq -r 'if .data then "Languages in Crowdin: " + (.data.targetLanguageIds | join(", ")) else tojson end'
+      env:
+        CROWDIN_PROJECT_ID: ${{ secrets.CROWDIN_PROJECT_ID }}
+        CROWDIN_PERSONAL_TOKEN: ${{ secrets.CROWDIN_PERSONAL_TOKEN }}
+
     - name: Crowdin Push
       uses: crowdin/github-action@v1
       with:
