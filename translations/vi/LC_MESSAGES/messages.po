@@ -1523,8 +1523,8 @@ msgid "You haven't selected any subtitles yet."
 msgstr "Bạn chưa chọn phụ đề nào cả."
 
 #: templates/main/upload_subtitle.html:9
-msgid "Find the title, then add one file or an archive with the whole season."
-msgstr "Tìm tên phim, sau đó thêm một tệp hoặc một tệp nén chứa cả mùa."
+msgid "Find the title, then add one or more files, or an archive with the whole season."
+msgstr "Tìm tên phim, sau đó thêm một hoặc nhiều tệp, hoặc một tệp nén chứa cả mùa."
 
 #: templates/main/upload_subtitle.html:11
 msgid "This page needs JavaScript."
@@ -1931,3 +1931,31 @@ msgstr "là cơ sở dữ liệu phụ đề miễn phí. Không cần xác th�
 msgid "Rate limit: 150 downloads/hour. Subtitles are fetched directly by your player."
 msgstr "Giới hạn: 150 lượt tải xuống mỗi giờ. Trình phát của bạn sẽ tải phụ đề trực tiếp."
 
+#: app/__init__.py:137
+msgid "Page Not Found"
+msgstr "Không tìm thấy trang"
+
+#: app/__init__.py:138
+msgid "The page you are looking for does not exist or has been removed."
+msgstr "Trang bạn đang tìm không tồn tại hoặc đã bị xóa."
+
+#: app/__init__.py:147
+msgid "Access Denied"
+msgstr "Truy cập bị từ chối"
+
+#: app/__init__.py:148
+msgid "You do not have permission to access this page."
+msgstr "Bạn không có quyền truy cập trang này."
+
+#: app/__init__.py:157
+msgid "Server Error"
+msgstr "Lỗi máy chủ"
+
+#: app/__init__.py:158
+msgid "Something went wrong on our end. Please try again later."
+msgstr "Đã xảy ra lỗi từ phía chúng tôi. Vui lòng thử lại sau."
+
+#: app/__init__.py:166
+#, python-format
+msgid "File too large. Maximum upload size is %(max)s MB."
+msgstr "Tệp quá lớn. Kích thước tải lên tối đa là %(max)s MB."

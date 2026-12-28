@@ -1523,8 +1523,8 @@ msgid "You haven't selected any subtitles yet."
 msgstr "Você ainda não selecionou nenhuma legenda"
 
 #: templates/main/upload_subtitle.html:9
-msgid "Find the title, then add one file or an archive with the whole season."
-msgstr "Encontre o título e adicione um arquivo ou um arquivo compactado com a temporada inteira."
+msgid "Find the title, then add one or more files, or an archive with the whole season."
+msgstr "Encontre o título e adicione um ou mais arquivos, ou um arquivo compactado com a temporada inteira."
 
 #: templates/main/upload_subtitle.html:11
 msgid "This page needs JavaScript."
@@ -1931,3 +1931,31 @@ msgstr "é um banco de dados de legendas gratuito. Não exige autenticação, ba
 msgid "Rate limit: 150 downloads/hour. Subtitles are fetched directly by your player."
 msgstr "Limite: 150 downloads por hora. As legendas são baixadas diretamente pelo seu player."
 
+#: app/__init__.py:137
+msgid "Page Not Found"
+msgstr "Página não encontrada"
+
+#: app/__init__.py:138
+msgid "The page you are looking for does not exist or has been removed."
+msgstr "A página que você procura não existe ou foi removida."
+
+#: app/__init__.py:147
+msgid "Access Denied"
+msgstr "Acesso negado"
+
+#: app/__init__.py:148
+msgid "You do not have permission to access this page."
+msgstr "Você não tem permissão para acessar esta página."
+
+#: app/__init__.py:157
+msgid "Server Error"
+msgstr "Erro do servidor"
+
+#: app/__init__.py:158
+msgid "Something went wrong on our end. Please try again later."
+msgstr "Algo deu errado do nosso lado. Tente novamente mais tarde."
+
+#: app/__init__.py:166
+#, python-format
+msgid "File too large. Maximum upload size is %(max)s MB."
+msgstr "Arquivo muito grande. O tamanho máximo é %(max)s MB."

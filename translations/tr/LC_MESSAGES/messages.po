@@ -1523,8 +1523,8 @@ msgid "You haven't selected any subtitles yet."
 msgstr "Henüz hiçbir altyazı seçmediniz."
 
 #: templates/main/upload_subtitle.html:9
-msgid "Find the title, then add one file or an archive with the whole season."
-msgstr "Başlığı bulun, ardından bir dosya veya tüm sezonu içeren bir arşiv ekleyin."
+msgid "Find the title, then add one or more files, or an archive with the whole season."
+msgstr "Başlığı bulun, ardından bir veya daha fazla dosya ya da tüm sezonu içeren bir arşiv ekleyin."
 
 #: templates/main/upload_subtitle.html:11
 msgid "This page needs JavaScript."
@@ -1931,3 +1931,31 @@ msgstr "ücretsiz bir altyazı veritabanıdır. Kimlik doğrulama gerekmez, etki
 msgid "Rate limit: 150 downloads/hour. Subtitles are fetched directly by your player."
 msgstr "Sınır: saatte 150 indirme. Altyazılar doğrudan oynatıcınız tarafından alınır."
 
+#: app/__init__.py:137
+msgid "Page Not Found"
+msgstr "Sayfa Bulunamadı"
+
+#: app/__init__.py:138
+msgid "The page you are looking for does not exist or has been removed."
+msgstr "Aradığınız sayfa mevcut değil veya kaldırılmış."
+
+#: app/__init__.py:147
+msgid "Access Denied"
+msgstr "Erişim Engellendi"
+
+#: app/__init__.py:148
+msgid "You do not have permission to access this page."
+msgstr "Bu sayfaya erişim izniniz yok."
+
+#: app/__init__.py:157
+msgid "Server Error"
+msgstr "Sunucu Hatası"
+
+#: app/__init__.py:158
+msgid "Something went wrong on our end. Please try again later."
+msgstr "Bizim tarafımızda bir sorun oluştu. Lütfen daha sonra tekrar deneyin."
+
+#: app/__init__.py:166
+#, python-format
+msgid "File too large. Maximum upload size is %(max)s MB."
+msgstr "Dosya çok büyük. En fazla %(max)s MB yüklenebilir."

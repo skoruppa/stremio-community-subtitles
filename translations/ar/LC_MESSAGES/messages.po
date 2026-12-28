@@ -1523,8 +1523,8 @@ msgid "You haven't selected any subtitles yet."
 msgstr "لم تقم باختيار أي ترجمات بعد."
 
 #: templates/main/upload_subtitle.html:9
-msgid "Find the title, then add one file or an archive with the whole season."
-msgstr "ابحث عن العنوان، ثم أضف ملفاً واحداً أو أرشيفاً للموسم كاملاً."
+msgid "Find the title, then add one or more files, or an archive with the whole season."
+msgstr "ابحث عن العنوان، ثم أضف ملفاً واحداً أو عدة ملفات أو أرشيفاً للموسم كاملاً."
 
 #: templates/main/upload_subtitle.html:11
 msgid "This page needs JavaScript."
@@ -1931,3 +1931,31 @@ msgstr "هي قاعدة بيانات ترجمات مجانية. لا تتطلب 
 msgid "Rate limit: 150 downloads/hour. Subtitles are fetched directly by your player."
 msgstr "الحد: 150 عملية تنزيل في الساعة. يجلب المشغّل لديك الترجمات مباشرة."
 
+#: app/__init__.py:137
+msgid "Page Not Found"
+msgstr "الصفحة غير موجودة"
+
+#: app/__init__.py:138
+msgid "The page you are looking for does not exist or has been removed."
+msgstr "الصفحة التي تبحث عنها غير موجودة أو تمت إزالتها."
+
+#: app/__init__.py:147
+msgid "Access Denied"
+msgstr "تم رفض الوصول"
+
+#: app/__init__.py:148
+msgid "You do not have permission to access this page."
+msgstr "ليس لديك إذن للوصول إلى هذه الصفحة."
+
+#: app/__init__.py:157
+msgid "Server Error"
+msgstr "خطأ في الخادم"
+
+#: app/__init__.py:158
+msgid "Something went wrong on our end. Please try again later."
+msgstr "حدث خطأ من جانبنا. يرجى المحاولة مرة أخرى لاحقًا."
+
+#: app/__init__.py:166
+#, python-format
+msgid "File too large. Maximum upload size is %(max)s MB."
+msgstr "الملف كبير جدًا. الحد الأقصى لحجم الرفع هو %(max)s ميغابايت."

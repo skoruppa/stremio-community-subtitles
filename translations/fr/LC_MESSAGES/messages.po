@@ -1523,8 +1523,8 @@ msgid "You haven't selected any subtitles yet."
 msgstr "Vous n'avez pas encore sélectionné de sous-titres."
 
 #: templates/main/upload_subtitle.html:9
-msgid "Find the title, then add one file or an archive with the whole season."
-msgstr "Trouvez le titre, puis ajoutez un fichier ou une archive avec toute la saison."
+msgid "Find the title, then add one or more files, or an archive with the whole season."
+msgstr "Trouvez le titre, puis ajoutez un ou plusieurs fichiers, ou une archive avec toute la saison."
 
 #: templates/main/upload_subtitle.html:11
 msgid "This page needs JavaScript."
@@ -1931,3 +1931,31 @@ msgstr "est une base de sous-titres gratuite. Aucune authentification requise, c
 msgid "Rate limit: 150 downloads/hour. Subtitles are fetched directly by your player."
 msgstr "Limite : 150 téléchargements par heure. Les sous-titres sont récupérés directement par votre lecteur."
 
+#: app/__init__.py:137
+msgid "Page Not Found"
+msgstr "Page introuvable"
+
+#: app/__init__.py:138
+msgid "The page you are looking for does not exist or has been removed."
+msgstr "La page que vous cherchez n'existe pas ou a été supprimée."
+
+#: app/__init__.py:147
+msgid "Access Denied"
+msgstr "Accès refusé"
+
+#: app/__init__.py:148
+msgid "You do not have permission to access this page."
+msgstr "Vous n'avez pas l'autorisation d'accéder à cette page."
+
+#: app/__init__.py:157
+msgid "Server Error"
+msgstr "Erreur du serveur"
+
+#: app/__init__.py:158
+msgid "Something went wrong on our end. Please try again later."
+msgstr "Un problème est survenu de notre côté. Veuillez réessayer plus tard."
+
+#: app/__init__.py:166
+#, python-format
+msgid "File too large. Maximum upload size is %(max)s MB."
+msgstr "Fichier trop volumineux. La taille maximale est de %(max)s Mo."
