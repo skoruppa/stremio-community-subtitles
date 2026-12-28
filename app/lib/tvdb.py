@@ -3,8 +3,10 @@ import re
 
 import aiohttp
 from quart import current_app
+from sqlalchemy import select
 
-from ..extensions import cache
+from ..extensions import async_session_maker, cache
+from ..models import Subtitle, UserSubtitleSelection
 from ..version import USER_AGENT
 from .http import http_session
 
@@ -18,6 +20,8 @@ _TOKEN_TTL = 20 * 86400
 _FOUND_TTL = 30 * 86400
 _MISSING_TTL = 86400
 _ERROR_TTL = 300
+_STORED_KEY = 'tvdb:stored'
+_STORED_TTL = 3600
 
 
 async def _login():
@@ -72,3 +76,30 @@ async def to_imdb_content_id(content_id, content_type):
             imdb_id, ttl = '', _ERROR_TTL
         await cache.set(cache_key, imdb_id, timeout=ttl)
     return f'{imdb_id}{numbers}' if imdb_id else content_id
+
+
+async def _stored_tvdb_ids():
+    stored = await cache.get(_STORED_KEY)
+    if stored is None:
+        content_ids = set()
+        async with async_session_maker() as session:
+            for model in (Subtitle, UserSubtitleSelection):
+                content_ids.update((await session.execute(
+                    select(model.content_id).where(model.content_id.like('tvdb:%')).distinct()
+                )).scalars())
+        titles = {}
+        for content_id in content_ids:
+            titles.setdefault(':'.join(content_id.split(':')[:2]), 'series' if content_id.count(':') > 1 else 'movie')
+        stored = {}
+        for title, content_type in sorted(titles.items()):
+            stored.setdefault(await to_imdb_content_id(title, content_type), []).append(title)
+        await cache.set(_STORED_KEY, stored, timeout=_STORED_TTL)
+    return stored
+
+
+async def stored_content_ids(content_id):
+    if not content_id.startswith('tt') or not current_app.config.get('TVDB_API_KEY'):
+        return [content_id]
+    imdb_id, *numbers = content_id.split(':')
+    titles = (await _stored_tvdb_ids()).get(imdb_id, [])
+    return [content_id, *(':'.join((title, *numbers)) for title in titles)]

@@ -7,6 +7,7 @@ from sqlalchemy import select
 from ..models import UserActivity, Subtitle, UserSubtitleSelection, SubtitleVote, User
 from iso639 import Lang
 from ..lib.metadata import display_title, get_metadata
+from ..lib.tvdb import stored_content_ids
 from ..languages import LANGUAGES, LANGUAGE_DICT, LANGUAGE_FLAGS
 from ..extensions import async_session_maker
 from .utils import get_active_subtitle_details, check_opensubtitles_token
@@ -90,7 +91,7 @@ async def content_detail(activity_id):
         result = await session.execute(
             select(Subtitle)
             .filter(
-                Subtitle.content_id == activity.content_id,
+                Subtitle.content_id.in_(await stored_content_ids(activity.content_id)),
                 Subtitle.language.in_(preferred_languages)
             )
             .options(joinedload(Subtitle.uploader))

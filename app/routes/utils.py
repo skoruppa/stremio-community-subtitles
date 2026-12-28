@@ -7,6 +7,7 @@ from ..models import Subtitle, SubtitleVote, UserSubtitleSelection
 from ..extensions import async_session_maker
 from ..lib.episode_match import parse_season_episode
 from ..lib.http import http_session
+from ..lib.tvdb import stored_content_ids
 import os
 import re
 import aiohttp
@@ -506,13 +507,13 @@ async def _get_user_selection(user, content_id, video_hash, lang, session=None):
     async def _query(s):
         # Normalize video_hash: None -> ''
         vh = video_hash or ''
+        content_ids = await stored_content_ids(content_id)
         
         stmt = select(UserSubtitleSelection).filter_by(
             user_id=user.id,
-            content_id=content_id,
             video_hash=vh,
             language=lang
-        ).options(selectinload(UserSubtitleSelection.selected_subtitle).selectinload(Subtitle.uploader)).limit(1)
+        ).filter(UserSubtitleSelection.content_id.in_(content_ids)).order_by(UserSubtitleSelection.content_id).options(selectinload(UserSubtitleSelection.selected_subtitle).selectinload(Subtitle.uploader)).limit(1)
         
         result = await s.execute(stmt)
         selection = result.scalar_one_or_none()
@@ -523,10 +524,9 @@ async def _get_user_selection(user, content_id, video_hash, lang, session=None):
         if vh:
             stmt_fallback = select(UserSubtitleSelection).filter_by(
                 user_id=user.id,
-                content_id=content_id,
                 video_hash='',
                 language=lang
-            ).options(selectinload(UserSubtitleSelection.selected_subtitle).selectinload(Subtitle.uploader)).limit(1)
+            ).filter(UserSubtitleSelection.content_id.in_(content_ids)).order_by(UserSubtitleSelection.content_id).options(selectinload(UserSubtitleSelection.selected_subtitle).selectinload(Subtitle.uploader)).limit(1)
             result = await s.execute(stmt_fallback)
             return result.scalar_one_or_none()
         
@@ -556,10 +556,9 @@ async def _find_local_by_hash(content_id, video_hash, lang, user, session=None):
     async def _query(s):
         result = await s.execute(
             select(Subtitle).options(selectinload(Subtitle.uploader)).filter_by(
-                content_id=content_id,
                 language=lang,
                 video_hash=video_hash
-            ).order_by(Subtitle.votes.desc())
+            ).filter(Subtitle.content_id.in_(await stored_content_ids(content_id))).order_by(Subtitle.votes.desc())
         )
         subs = result.scalars().all()
         if not subs:
@@ -692,7 +691,7 @@ async def _find_best_match_by_filename(user, content_id, imdb_id, video_filename
     # Local
     async def _local_query(s):
         result = await s.execute(
-            select(Subtitle).options(selectinload(Subtitle.uploader)).filter_by(content_id=content_id, language=lang)
+            select(Subtitle).options(selectinload(Subtitle.uploader)).filter_by(language=lang).filter(Subtitle.content_id.in_(await stored_content_ids(content_id)))
         )
         return result.scalars().all()
 
@@ -832,7 +831,7 @@ async def _find_fallback_subtitle(user, content_id, imdb_id, content_type, lang,
     # Local first
     async def _local_query(s):
         result = await s.execute(
-            select(Subtitle).options(selectinload(Subtitle.uploader)).filter_by(content_id=content_id, language=lang).order_by(Subtitle.votes.desc()).limit(1)
+            select(Subtitle).options(selectinload(Subtitle.uploader)).filter_by(language=lang).filter(Subtitle.content_id.in_(await stored_content_ids(content_id))).order_by(Subtitle.votes.desc()).limit(1)
         )
         return result.scalar_one_or_none()
 
@@ -1272,9 +1271,7 @@ async def get_all_subtitle_candidates(user, content_id, video_hash=None, content
     async with async_session_maker() as session:
         # --- Collect local subtitles ---
         local_result = await session.execute(
-            select(Subtitle).options(selectinload(Subtitle.uploader)).filter_by(
-                content_id=content_id, language=lang
-            ).order_by(Subtitle.votes.desc())
+            select(Subtitle).options(selectinload(Subtitle.uploader)).filter_by(language=lang).filter(Subtitle.content_id.in_(await stored_content_ids(content_id))).order_by(Subtitle.votes.desc())
         )
         local_subs = local_result.scalars().all()
         

@@ -12,7 +12,7 @@ from sqlalchemy import select, delete as sql_delete, func
 from sqlalchemy.orm import Session, joinedload
 
 from ..lib.metadata import display_title, get_metadata_batch
-from ..lib.tvdb import to_imdb_content_id
+from ..lib.tvdb import stored_content_ids, to_imdb_content_id
 from ..lib.http import http_session
 from ..lib.provider_async import get_provider_archive
 from ..pagination import paginate_query
@@ -1246,12 +1246,12 @@ async def reset_selection(activity_id):
             abort(404)
         
         # Find all selections for this user and activity
+        content_ids = await stored_content_ids(activity.content_id)
         sel_result = await session.execute(
             select(UserSubtitleSelection).filter_by(
                 user_id=(current_user.auth_id),
-                content_id=activity.content_id,
                 video_hash=activity.video_hash or ''
-            )
+            ).filter(UserSubtitleSelection.content_id.in_(content_ids))
         )
         selections_to_delete = sel_result.scalars().all()
 
@@ -1260,9 +1260,8 @@ async def reset_selection(activity_id):
             sel_result2 = await session.execute(
                 select(UserSubtitleSelection).filter_by(
                     user_id=(current_user.auth_id),
-                    content_id=activity.content_id,
                     video_hash=''
-                )
+                ).filter(UserSubtitleSelection.content_id.in_(content_ids))
             )
             selections_to_delete.extend(sel_result2.scalars().all())
 
