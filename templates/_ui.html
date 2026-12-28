@@ -32,8 +32,8 @@
 
 {% macro own_tag() %}<span class="tag tag-own"><i class="fas fa-user-pen" aria-hidden="true"></i>{{ _('Yours') }}</span>{% endmacro %}
 
-{% macro source_tags(source) %}
-{% if source == 'community' or source.endswith('_community_link') %}
+{% macro source_tags(source, community=true) %}
+{% if community and (source == 'community' or source.endswith('_community_link')) %}
 <span class="tag tag-community"><i class="fas fa-users" aria-hidden="true"></i>{{ _('Community') }}</span>
 {% endif %}
 {% if source != 'community' %}{{ provider_tag(source|replace('_community_link', '')) }}{% endif %}

@@ -25,7 +25,7 @@
 </section>
 {% endmacro %}
 
-{% macro row(meta, content_id, name, language, source, date, uploader=none, author=none, own=false, forced=false, ai=false, hash=none) %}
+{% macro row(meta, content_id, name, language, source, date, uploader=none, author=none, own=false, forced=false, ai=false, hash=none, community=true) %}
 {% set title = title_parts(meta, content_id) %}
 {% set where = place(title) %}
 <li>
@@ -37,7 +37,7 @@
             {% if name %}<span class="small-text muted">{{ name|truncate(150) }}</span>{% endif %}
             <div class="tags">
                 {% if own %}{{ own_tag() }}{% endif %}
-                {{ source_tags(source) }}
+                {{ source_tags(source, community) }}
                 {{ tag('gray', 'language', language|language_name) }}
                 {% if hash %}{{ tag('green', 'fingerprint', _('Hash Match'), _('Video Hash: %(hash)s', hash=hash)) }}{% endif %}
                 {% if ai %}{{ ai_tag() }}{% endif %}
