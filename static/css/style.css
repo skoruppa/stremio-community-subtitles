@@ -55,6 +55,14 @@
     --bs-border-color: #30363d;
 }
 
+a {
+    text-decoration: none;
+}
+
+a:not([class]) {
+    font-weight: 600;
+}
+
 body {
     min-height: 100vh;
     padding-top: 4.5rem;
@@ -1085,13 +1093,8 @@ body {
 }
 
 .latest h2 a {
+    font-weight: inherit;
     color: inherit;
-    text-decoration: none;
-}
-
-.latest h2 a:hover,
-.recent-link:hover .row-title {
-    text-decoration: underline;
 }
 
 .latest h2 a::after,
@@ -1137,10 +1140,6 @@ body {
 
 .count-link > span:first-child {
     flex: 1 1 auto;
-}
-
-.count-link:hover > span:first-child {
-    text-decoration: underline;
 }
 
 .count {
