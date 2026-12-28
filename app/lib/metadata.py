@@ -379,7 +379,7 @@ def title_parts(meta, content_id):
         name = found['name']
         episode_title = found['title'] or found['anime_title']
     return {
-        'name': name, 'year': meta.get('year'), 'poster': meta.get('poster_url'),
+        'name': name.removesuffix(f" ({meta.get('year')})"), 'year': meta.get('year'), 'poster': meta.get('poster_url'),
         'season': meta.get('season'), 'episode': meta.get('episode'), 'episode_title': episode_title
     }
 

@@ -50,7 +50,7 @@
     };
 
     const heading = (item, className) => {
-        const node = el('span', {class: className, text: item.name});
+        const node = el('span', {class: className, text: item.name.replace(` (${item.year})`, '')});
         if (item.year) node.append(' ', el('span', {class: 'title-year', text: `(${item.year})`}));
         return node;
     };
