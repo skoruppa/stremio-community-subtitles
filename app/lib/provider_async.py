@@ -162,7 +162,12 @@ async def search_providers_parallel(user, active_providers, search_params, timeo
 
     async def search_numbering(provider, params):
         name, results = await search_single_provider(provider, params)
-        return (name, _drop_other_episodes(name, results, params))
+        others = await other_params
+        if not others:
+            return (name, _drop_other_episodes(name, results, params))
+        numberings = [(p['season'], p['episode']) for p in (search_params, *others)]
+        only_certain = params is not search_params and not provider.splits_anime_into_seasons
+        return (name, _keep_known_episode(name, results, params, numberings, only_certain))
 
     async def search_other_numberings(provider):
         found = []
@@ -223,6 +228,23 @@ def _drop_other_episodes(provider_name, results, search_params):
     ]
     if len(kept) < len(results):
         logger.info(f"Provider {provider_name}: dropped {len(results) - len(kept)} results for other episodes than {episode}")
+    return kept
+
+
+def _keep_known_episode(provider_name, results, search_params, numberings, only_certain):
+    from .release_episode import numbering_evidence, numbers_outside_episode
+
+    results = results or []
+    season, episode, source_episode = search_params['season'], search_params['episode'], search_params.get('source_episode')
+    continuous = min(numberings)[1]
+    ignored_numbers = numbers_outside_episode(search_params.get('video_filename'), source_episode, *(number for _season, number in numberings))
+    evidence = [numbering_evidence(r.release_name, season, episode, continuous, source_episode, ignored_numbers) for r in results]
+    if (season, episode) != numberings[0] and evidence.count('other') > evidence.count('continuous'):
+        only_certain = True
+    accepted = {'continuous'} if only_certain else {'continuous', 'season', 'unknown'}
+    kept = [r for r, found in zip(results, evidence) if (r.metadata or {}).get('hash_match') or found in accepted]
+    if len(kept) < len(results):
+        logger.info(f"Provider {provider_name}: dropped {len(results) - len(kept)} results for other episodes than S{season}E{episode}")
     return kept
 
 

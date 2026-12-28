@@ -20,6 +20,7 @@ class OpenSubtitlesProvider(BaseSubtitleProvider):
     requires_auth = True
     supports_search = True
     supports_hash_matching = True
+    splits_anime_into_seasons = True
     
     async def authenticate(self, user, credentials: Dict[str, str]) -> Dict[str, Any]:
         """Authenticate with OpenSubtitles"""

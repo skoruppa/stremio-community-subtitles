@@ -112,6 +112,30 @@ def _segment_matches(segment, season, episode, ignored_numbers, alternate_episod
     return not meaningful and not ranges
 
 
+def _numbering_evidence(segment, season, episode, continuous, source_episode, ignored_numbers):
+    name = _normalize(segment)
+    labelled = _season_episodes(name)
+    numbers, ranges = _bare_episode_numbers(_CROSS_EPISODE.sub(' ', _SEASON_EPISODE.sub(' ', name)))
+    spans = [(first, last) for _season, first, last in labelled] + ranges
+    if continuous in numbers or any(first <= continuous <= last for first, last in spans):
+        return 'continuous'
+    if any(labelled_season == season and first <= episode <= last for labelled_season, first, last in labelled):
+        return 'season'
+    if labelled:
+        return 'other'
+    if {episode, source_episode} & numbers or any(first <= episode <= last for first, last in ranges):
+        return 'season'
+    if ranges or any(n not in ignored_numbers and not _is_year(n) for n in numbers):
+        return 'other'
+    return 'unknown'
+
+
+def numbering_evidence(release_name, season, episode, continuous, source_episode=None, ignored_numbers=frozenset()):
+    found = {_numbering_evidence(segment, season, episode, continuous, source_episode, ignored_numbers)
+             for segment in (release_name or '').split(';') if segment.strip()} or {'unknown'}
+    return next(evidence for evidence in ('continuous', 'season', 'unknown', 'other') if evidence in found)
+
+
 def release_matches_episode(release_name, season, episode, ignored_numbers=frozenset(), alternate_episode=None):
     if not release_name or not episode:
         return True

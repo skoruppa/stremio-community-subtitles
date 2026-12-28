@@ -36,6 +36,7 @@ class BaseSubtitleProvider(ABC):
     can_return_ass: bool = False
     has_additional_settings: bool = False
     supported_languages: List[str] = None
+    splits_anime_into_seasons: bool = False
     returns_zip: bool = False  # True if download URL returns ZIP that needs unpacking
     
     def __init__(self):

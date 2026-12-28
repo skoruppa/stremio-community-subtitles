@@ -43,6 +43,7 @@ class SubtitleDBProvider(BaseSubtitleProvider):
     requires_auth = False
     supports_search = True
     supports_hash_matching = False
+    splits_anime_into_seasons = True
     can_return_ass = True  # API reports format per subtitle
 
     async def authenticate(self, user, credentials: Dict[str, str]) -> Dict[str, Any]:
