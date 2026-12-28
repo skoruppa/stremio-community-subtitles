@@ -81,9 +81,9 @@
         </li>
     </ul>
 
-    <section class="d-flex flex-column gap-3">
+    <section class="d-flex flex-column gap-3 text-center">
         <h2>{{ _('You can also connect other providers') }}</h2>
-        <div class="tags">{% for provider in get_all_providers() %}{{ provider_tag(provider.name) }}{% endfor %}</div>
+        <div class="tags justify-content-center">{% for provider in get_all_providers() %}{{ provider_tag(provider.name) }}{% endfor %}</div>
     </section>
 
     <section class="d-flex flex-column gap-4">
