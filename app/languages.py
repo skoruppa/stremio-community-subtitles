@@ -1,6 +1,8 @@
+from itertools import chain, takewhile
+
 from iso639 import Lang
 from iso639.exceptions import DeprecatedLanguageValue, InvalidLanguageValue
-from quart import request
+from quart import current_app, request
 
 # List of languages for subtitles
 # Format: (language_code, language_name) - Using ISO 639-2 codes
@@ -99,6 +101,8 @@ def subtitle_codes(tag):
 
 
 def likely_first(codes):
-    tags = [request.cookies.get('lang', ''), *request.accept_languages.values()]
-    likely = [code for tag in tags for code in subtitle_codes(tag)]
+    translated = {code for tag in current_app.config['LANGUAGES'] for code in subtitle_codes(tag)}
+    browser = [subtitle_codes(tag) for tag in request.accept_languages.values()]
+    missing_on_site = takewhile(translated.isdisjoint, browser)
+    likely = list(chain(*missing_on_site, subtitle_codes(request.cookies.get('lang', '')), *browser))
     return sorted(codes, key=lambda code: likely.index(code) if code in likely else len(likely))
