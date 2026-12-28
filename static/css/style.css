@@ -948,6 +948,14 @@ body {
     border-block: 1px solid var(--app-border);
 }
 
+.panel-head + .group {
+    margin-top: -1rem;
+}
+
+.panel-head + .group > h3 {
+    border-top: 0;
+}
+
 .group > .btn {
     display: flex;
     margin: 1rem auto 0;
