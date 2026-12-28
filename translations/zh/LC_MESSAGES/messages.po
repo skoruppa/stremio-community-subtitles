@@ -1959,3 +1959,21 @@ msgstr "我们这边出了点问题，请稍后再试。"
 #, python-format
 msgid "File too large. Maximum upload size is %(max)s MB."
 msgstr "文件过大。最大上传大小为 %(max)s MB。"
+
+#: templates/_provider_status.html:16
+msgid "Your API key no longer works"
+msgstr "您的 API 密钥已失效"
+
+#: templates/_provider_status.html:28
+msgid "Reconnect"
+msgstr "重新连接"
+
+#: app/routes/subtitles.py:1600
+#, python-format
+msgid "%(provider)s: daily download limit reached. It renews in about %(hours)s h."
+msgstr "%(provider)s：已达到每日下载上限，约 %(hours)s 小时后重置。"
+
+#: app/routes/subtitles.py:1601
+#, python-format
+msgid "%(provider)s: daily download limit reached. Try again tomorrow."
+msgstr "%(provider)s：已达到每日下载上限，请明天再试。"

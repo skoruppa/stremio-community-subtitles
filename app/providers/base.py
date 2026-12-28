@@ -96,6 +96,9 @@ class BaseSubtitleProvider(ABC):
         """Search for subtitles (async)"""
         pass
     
+    async def credentials_rejected(self, user) -> bool:
+        return False
+
     @abstractmethod
     async def get_download_url(self, user, subtitle_id: str) -> Optional[str]:
         """Get direct download URL for a subtitle (async)"""
@@ -145,3 +148,9 @@ class ProviderSearchError(ProviderError):
 class ProviderDownloadError(ProviderError):
     """Exception for download errors"""
     pass
+
+
+class ProviderLimitError(ProviderDownloadError):
+    def __init__(self, message: str, provider_name: str = None, status_code: int = None, hours: int = None):
+        super().__init__(message, provider_name, status_code)
+        self.hours = hours

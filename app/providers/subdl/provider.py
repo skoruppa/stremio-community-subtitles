@@ -1,9 +1,16 @@
 """SubDL provider implementation"""
+import hashlib
 from typing import List, Dict, Optional, Any
 from quart import current_app
 
 from ..base import BaseSubtitleProvider, SubtitleResult, ProviderAuthError, ProviderSearchError, ProviderDownloadError
 from . import client
+
+_REJECTED_KEY_TTL = 24 * 3600
+
+
+def _rejected_cache_key(api_key):
+    return f"subdl_rejected:{hashlib.sha256(api_key.encode()).hexdigest()[:32]}"
 
 
 class SubDLProvider(BaseSubtitleProvider):
@@ -30,6 +37,8 @@ class SubDLProvider(BaseSubtitleProvider):
         try:
             # Try searching for a known movie to validate key
             await client.search_subtitles(api_key, imdb_id='tt0111161', languages=['en'])
+            from ...extensions import cache
+            await cache.delete(_rejected_cache_key(api_key))
             return {
                 'api_key': api_key,
                 'active': True
@@ -45,6 +54,11 @@ class SubDLProvider(BaseSubtitleProvider):
         """Check if user has valid SubDL API key"""
         creds = await self.get_credentials(user)
         return bool(creds and creds.get('active') and creds.get('api_key'))
+
+    async def credentials_rejected(self, user) -> bool:
+        from ...extensions import cache
+        api_key = (await self.get_credentials(user) or {}).get('api_key')
+        return bool(api_key and await cache.get(_rejected_cache_key(api_key)))
     
     async def search(
         self,
@@ -62,6 +76,9 @@ class SubDLProvider(BaseSubtitleProvider):
         if not await self.is_authenticated(user):
             raise ProviderSearchError("Not authenticated", self.name)
         
+        if await self.credentials_rejected(user):
+            raise ProviderSearchError("API key rejected", self.name, 403)
+
         creds = await self.get_credentials(user)
         api_key = creds['api_key']
         
@@ -123,6 +140,9 @@ class SubDLProvider(BaseSubtitleProvider):
             
             return self._parse_results(results, season=season, episode=episode)
         except client.SubDLError as e:
+            if isinstance(e, client.SubDLKeyRejected):
+                from ...extensions import cache
+                await cache.set(_rejected_cache_key(api_key), 1, timeout=_REJECTED_KEY_TTL)
             raise ProviderSearchError(str(e), self.name, getattr(e, 'status_code', None))
     
     async def get_download_url(self, user, subtitle_id: str) -> str:

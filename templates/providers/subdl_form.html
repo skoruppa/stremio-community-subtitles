@@ -10,7 +10,7 @@
 
 <div class="mb-3">
     <div class="form-check">
-        <input class="form-check-input" type="checkbox" id="subdl_try_provide_ass" name="try_provide_ass" value="true">
+        <input class="form-check-input" type="checkbox" id="subdl_try_provide_ass" name="try_provide_ass" value="true"{% if ((user.provider_credentials or {}).get('subdl') or {}).get('try_provide_ass') %} checked{% endif %}>
         <label class="form-check-label" for="subdl_try_provide_ass">
             {{ _('Try to provide ASS/SSA format') }}
         </label>

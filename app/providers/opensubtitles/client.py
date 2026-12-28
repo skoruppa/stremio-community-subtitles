@@ -1,5 +1,6 @@
 import asyncio
 import aiohttp
+import math
 import time
 from quart import current_app
 import functools # Import functools for lru_cache
@@ -45,6 +46,32 @@ class OpenSubtitlesError(Exception):
     def __init__(self, message, status_code=None):
         super().__init__(message)
         self.status_code = status_code
+
+
+class OpenSubtitlesLimitError(OpenSubtitlesError):
+    def __init__(self, hours=None):
+        super().__init__('daily download limit reached', status_code=406)
+        self.hours = hours
+
+
+def _hours_until(reset_time):
+    try:
+        reset = datetime.datetime.fromisoformat(reset_time.replace('Z', '+00:00'))
+        seconds = (reset - datetime.datetime.now(datetime.timezone.utc)).total_seconds()
+    except (AttributeError, TypeError, ValueError):
+        return None
+    return math.ceil(seconds / 3600) if seconds > 0 else None
+
+
+async def _raise_if_limit_reached(response):
+    if response.status != 406:
+        return
+    try:
+        body = await response.json(content_type=None)
+    except ValueError:
+        return
+    if isinstance(body, dict) and isinstance(body.get('remaining'), int) and body['remaining'] <= 0:
+        raise OpenSubtitlesLimitError(_hours_until(body.get('reset_time_utc')))
 
 
 # Modified for aiohttp - returns response data directly
@@ -342,6 +369,7 @@ async def request_download_link(file_id, user=None):
     async def make_request():
         async with http_session() as session:
             async with session.post(f"https://{user.opensubtitles_base_url}/api/v1/download", headers=headers, json=payload, timeout=aiohttp.ClientTimeout(total=15)) as response:
+                await _raise_if_limit_reached(response)
                 response.raise_for_status()
                 return await response.json()
 

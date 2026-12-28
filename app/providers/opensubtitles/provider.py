@@ -4,7 +4,7 @@ from quart import current_app
 from iso639 import Lang
 
 from ...languages import LANGUAGE_ERRORS
-from ..base import BaseSubtitleProvider, SubtitleResult, ProviderAuthError, ProviderSearchError, ProviderDownloadError
+from ..base import BaseSubtitleProvider, SubtitleResult, ProviderAuthError, ProviderSearchError, ProviderDownloadError, ProviderLimitError
 from . import client as opensubtitles_client
 
 _DOWNLOAD_LINK_TTL = 900
@@ -322,6 +322,8 @@ class OpenSubtitlesProvider(BaseSubtitleProvider):
         try:
             result = await opensubtitles_client.request_download_link(int(subtitle_id), temp_user)
             return result.get('link')
+        except opensubtitles_client.OpenSubtitlesLimitError as e:
+            raise ProviderLimitError(str(e), self.name, e.status_code, e.hours)
         except opensubtitles_client.OpenSubtitlesError as e:
             # If auth error, try to refresh token and retry once
             if getattr(e, 'status_code', None) in (401, 403):

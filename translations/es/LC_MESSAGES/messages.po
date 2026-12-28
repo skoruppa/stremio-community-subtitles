@@ -1959,3 +1959,21 @@ msgstr "Algo ha fallado por nuestra parte. Inténtalo de nuevo más tarde."
 #, python-format
 msgid "File too large. Maximum upload size is %(max)s MB."
 msgstr "El archivo es demasiado grande. El tamaño máximo es de %(max)s MB."
+
+#: templates/_provider_status.html:16
+msgid "Your API key no longer works"
+msgstr "Tu clave API ya no funciona"
+
+#: templates/_provider_status.html:28
+msgid "Reconnect"
+msgstr "Volver a conectar"
+
+#: app/routes/subtitles.py:1600
+#, python-format
+msgid "%(provider)s: daily download limit reached. It renews in about %(hours)s h."
+msgstr "%(provider)s: has alcanzado el límite diario de descargas. Se renueva en unas %(hours)s h."
+
+#: app/routes/subtitles.py:1601
+#, python-format
+msgid "%(provider)s: daily download limit reached. Try again tomorrow."
+msgstr "%(provider)s: has alcanzado el límite diario de descargas. Inténtalo de nuevo mañana."

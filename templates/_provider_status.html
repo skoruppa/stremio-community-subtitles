@@ -1,10 +1,11 @@
 {% from "_ui.html" import csrf, provider_tag %}
-{% macro render_provider_status(provider, user, is_authenticated) %}
+{% macro render_provider_status(provider, user, is_authenticated, rejected=false) %}
 {#
     Renders provider connection status
     - provider: BaseSubtitleProvider instance
     - user: Current user object
     - is_authenticated: Boolean indicating if provider is authenticated
+    - rejected: Boolean indicating if the provider refused the saved credentials
 #}
 {% set paused = is_authenticated and provider.is_paused(user) %}
 <li class="option flex-wrap">
@@ -12,6 +13,7 @@
         {{ provider_tag(provider.name) }}
         <span class="small-text">
             {% if paused %}<span class="warning">{{ _('Paused') }}</span>
+            {% elif rejected %}<span class="warning"><i class="fas fa-triangle-exclamation" aria-hidden="true"></i> {{ _('Your API key no longer works') }}</span>
             {% elif is_authenticated %}<span class="connected">{{ _('Connected') }}</span>
             {% else %}<span class="muted">{{ _('Not Connected') }}</span>{% endif %}
             {% if provider.supports_hash_matching %}<span class="muted">&middot; {{ _('Hash Matching') }}</span>{% endif %}
@@ -19,9 +21,12 @@
     </div>
     <div class="buttons">
         {% if is_authenticated %}
-            {% if provider.has_additional_settings %}
+            {% if provider.has_additional_settings and (paused or not rejected) %}
             <button type="button" class="btn btn-outline-info" data-bs-toggle="modal" data-bs-target="#settingsModal{{ provider.name }}"><i class="fas fa-sliders" aria-hidden="true"></i>{{ _('Options') }}</button>
             {% endif %}
+            {% if rejected and not paused %}
+            <button type="button" class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#connectModal{{ provider.name }}"><i class="fas fa-link" aria-hidden="true"></i>{{ _('Reconnect') }}</button>
+            {% else %}
             <form action="{{ url_for('providers.toggle_provider', provider_name=provider.name) }}" method="POST">
                 {{ csrf() }}
                 {% if paused %}
@@ -30,6 +35,7 @@
                 <button type="submit" class="btn btn-outline-warning" title="{{ _('Stop searching this provider, keeping the connection') }}"><i class="fas fa-pause" aria-hidden="true"></i>{{ _('Pause') }}</button>
                 {% endif %}
             </form>
+            {% endif %}
             <form action="{{ url_for('providers.disconnect_provider', provider_name=provider.name) }}" method="POST" data-confirm="{{ _('Disconnect from %(name)s?', name=provider.display_name) }}">
                 {{ csrf() }}
                 <button type="submit" class="btn btn-outline-danger"><i class="fas fa-link-slash" aria-hidden="true"></i>{{ _('Disconnect') }}</button>

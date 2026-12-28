@@ -203,9 +203,9 @@ async def account_settings():
         provider_status = []
         for p in all_providers:
             is_auth = await p.is_authenticated(user)
-            provider_status.append((p, is_auth))
+            provider_status.append((p, is_auth, is_auth and await p.credentials_rejected(user)))
         
-        current_app.logger.info(f"Providers for user {user_id}: {[(p.name, is_auth) for p, is_auth in provider_status]}")
+        current_app.logger.info(f"Providers for user {user_id}: {[(p.name, is_auth) for p, is_auth, _rejected in provider_status]}")
 
     return await render_template('main/account_settings.html',
                            lang_form=lang_form,

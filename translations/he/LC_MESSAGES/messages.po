@@ -1959,3 +1959,21 @@ msgstr "משהו השתבש אצלנו. יש לנסות שוב מאוחר יות
 #, python-format
 msgid "File too large. Maximum upload size is %(max)s MB."
 msgstr "הקובץ גדול מדי. הגודל המרבי להעלאה הוא %(max)s MB."
+
+#: templates/_provider_status.html:16
+msgid "Your API key no longer works"
+msgstr "מפתח ה-API שלך כבר לא עובד"
+
+#: templates/_provider_status.html:28
+msgid "Reconnect"
+msgstr "התחברות מחדש"
+
+#: app/routes/subtitles.py:1600
+#, python-format
+msgid "%(provider)s: daily download limit reached. It renews in about %(hours)s h."
+msgstr "%(provider)s: הגעת למגבלת ההורדות היומית. היא תתחדש בעוד כ-%(hours)s שעות."
+
+#: app/routes/subtitles.py:1601
+#, python-format
+msgid "%(provider)s: daily download limit reached. Try again tomorrow."
+msgstr "%(provider)s: הגעת למגבלת ההורדות היומית. יש לנסות שוב מחר."

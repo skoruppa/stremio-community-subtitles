@@ -804,7 +804,7 @@ async def unified_download(manifest_token: str, download_identifier: str):
         if subtitle_id:
             try:
                 from ..providers.registry import ProviderRegistry
-                from ..providers.base import ProviderDownloadError
+                from ..providers.base import ProviderDownloadError, ProviderLimitError
                 
                 provider = ProviderRegistry.get(provider_name)
                 if not provider or not await provider.is_authenticated(user):
@@ -849,6 +849,11 @@ async def unified_download(manifest_token: str, download_identifier: str):
                                 message_key = 'error'
                         else:
                             current_app.logger.info(f"Got download URL from {provider_name}")
+                    except ProviderLimitError as e:
+                        current_app.logger.info(f"{provider_name}: {e}")
+                        message_key = 'provider_limit'
+                        failed_provider_name = provider.display_name
+                        failed_provider_error = f"It renews in about {e.hours} h" if e.hours else "Try again tomorrow"
                     except ProviderDownloadError as e:
                         error_msg = str(e)
                         # Log as warning for client errors (4xx), error for server errors
@@ -971,6 +976,7 @@ async def unified_download(manifest_token: str, download_identifier: str):
         'provider_error': f"SCS: Error fetching from {failed_provider_name or 'provider'}. Please reconnect in account settings or try again later.",
         'provider_timeout': f"SCS: {failed_provider_name or 'Provider'} timeout. The service is slow or unavailable, try again later.",
         'provider_download_error': f"SCS: {failed_provider_name or 'Provider'} error: {failed_provider_error or 'Download failed'}.",
+        'provider_limit': f"SCS: {failed_provider_name or 'Provider'}: daily download limit reached. {failed_provider_error}.",
         'provider_no_subtitle_in_archive': f"SCS: {failed_provider_name or 'Provider'} archive does not contain any subtitle files.",
         'provider_auth_expired': f"SCS: {failed_provider_name or 'Provider'} authentication expired. Please log in again in account settings."
     }
@@ -1533,7 +1539,7 @@ async def download_subtitle(subtitle_id):
         
         try:
             from ..providers.registry import ProviderRegistry
-            from ..providers.base import ProviderDownloadError
+            from ..providers.base import ProviderDownloadError, ProviderLimitError
             
             # Get full user object for provider authentication
             async with async_session_maker() as session:
@@ -1559,6 +1565,9 @@ async def download_subtitle(subtitle_id):
                         current_app.logger.error(f"Error processing {provider_name} download: {e}", exc_info=True)
                         await flash(_("Error downloading from %(provider)s: %(error)s", provider=provider_name, error=str(e)), "danger")
                         return redirect(request.referrer or url_for('main.dashboard'))
+            except ProviderLimitError as e:
+                await flash(_limit_message(provider, e), "warning")
+                return redirect(request.referrer or url_for('main.dashboard'))
             except ProviderDownloadError as e:
                 error_msg = str(e)
                 # Special handling for 401 Unauthorized
@@ -1584,6 +1593,12 @@ async def download_subtitle(subtitle_id):
     else:
         current_app.logger.error(f"Subtitle {subtitle.id} has no file_path and is not a valid OS link.")
         abort(404)
+
+
+def _limit_message(provider, error):
+    if error.hours:
+        return _('%(provider)s: daily download limit reached. It renews in about %(hours)s h.', provider=provider.display_name, hours=error.hours)
+    return _('%(provider)s: daily download limit reached. Try again tomorrow.', provider=provider.display_name)
 
 
 async def _watched_episode(activity_id):
@@ -1627,7 +1642,7 @@ async def download_provider_subtitle(provider_name, subtitle_id):
 
     try:
         from ..providers.registry import ProviderRegistry
-        from ..providers.base import ProviderDownloadError
+        from ..providers.base import ProviderDownloadError, ProviderLimitError
 
         provider = ProviderRegistry.get(provider_name)
         if not provider:
@@ -1679,6 +1694,8 @@ async def download_provider_subtitle(provider_name, subtitle_id):
                 # Direct file — redirect client
                 return no_cache_redirect(download_url, code=302)
 
+        except ProviderLimitError as e:
+            await flash(_limit_message(provider, e), 'warning')
         except ProviderDownloadError as e:
             current_app.logger.warning(f"Provider download error: {e}")
             await flash(_('Error downloading from %(provider)s: %(error)s', provider=provider.display_name, error=str(e)), 'danger')

@@ -46,8 +46,8 @@
                     <span class="muted small-text">{{ _('Connect to external subtitle providers for enhanced search capabilities.') }}</span>
                 </div>
                 <ul class="plain-list">
-                    {% for provider, is_authenticated in all_providers %}
-                    {{ render_provider_status(provider, user, is_authenticated) }}
+                    {% for provider, is_authenticated, rejected in all_providers %}
+                    {{ render_provider_status(provider, user, is_authenticated, rejected) }}
                     {% endfor %}
                 </ul>
             </section>
@@ -73,7 +73,7 @@
     </div>
 </div>
 
-{% for provider, is_authenticated in all_providers %}
+{% for provider, is_authenticated, _rejected in all_providers %}
 {{ render_provider_modals(provider, user, is_authenticated) }}
 {% endfor %}
 
