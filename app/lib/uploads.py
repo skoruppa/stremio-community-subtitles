@@ -32,7 +32,7 @@ MAX_SUBTITLE_BYTES = 15 * 1024 * 1024
 MAX_ARCHIVE_BYTES = 100 * 1024 * 1024
 LARGE_SUBTITLE_BYTES = 1024 * 1024
 
-_LANGUAGE_TAG = re.compile(r'[._ \-\[(](pt-br|[a-z]{2,})[\])]?(?:[._ -](?:forced|sdh|cc|hi))*\.[a-z]+$', re.IGNORECASE)
+_LANGUAGE_TAG = re.compile(r'[._ \-\[(](pt-br|es[-_](?:419|la|lat|latam|mx|ar|cl|co|pe|us)|[a-z]{2,})[\])]?(?:[._ -](?:forced|sdh|cc|hi))*\.[a-z]+$', re.IGNORECASE)
 
 
 class UploadError(Exception):
@@ -44,9 +44,9 @@ def extension_of(name):
 
 
 def _language_tags():
-    tags = {'pob': 'pob', 'pt-br': 'pob'}
+    tags = {'pob': 'pob', 'pt-br': 'pob', 'spl': 'spl', 'latino': 'spl', 'latam': 'spl'}
     for code in LANGUAGE_DICT:
-        if code == 'pob':
+        if code in ('pob', 'spl'):
             continue
         lang = Lang(code)
         for tag in (lang.pt1, lang.pt2b, lang.pt3, lang.name.lower()):
@@ -60,7 +60,10 @@ _TAGS = _language_tags()
 
 def language_from_name(name):
     match = _LANGUAGE_TAG.search(name)
-    return _TAGS.get(match.group(1).lower()) if match else None
+    if not match:
+        return None
+    tag = match.group(1).lower()
+    return 'spl' if tag.startswith(('es-', 'es_')) else _TAGS.get(tag)
 
 
 def open_archive(data):

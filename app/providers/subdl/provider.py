@@ -89,6 +89,8 @@ class SubDLProvider(BaseSubtitleProvider):
         
         # Convert languages to 2-letter codes
         subdl_languages = self._convert_languages(languages) if languages else None
+        if languages and not subdl_languages:
+            return []
         
         # Determine type
         subdl_type = None
@@ -178,7 +180,7 @@ class SubDLProvider(BaseSubtitleProvider):
             'ukr': 'uk', 'urd': 'ur', 'bos': 'bs', 'mal': 'ml',
             'pus': 'ps', 'eus': 'eu', 'tel': 'te', 'sin': 'si', 'mon': 'mn'
         }
-        return [subdl_map.get(lang, lang[:2] if len(lang) >= 2 else lang) for lang in languages]
+        return [subdl_map.get(lang, lang[:2] if len(lang) >= 2 else lang) for lang in languages if lang != 'spl']
     
     def _convert_from_provider_language(self, lang_code: str) -> str:
         """Convert SubDL format to ISO 639-3"""

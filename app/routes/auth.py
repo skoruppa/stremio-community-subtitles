@@ -90,7 +90,7 @@ async def register():
     if not form.is_submitted:
         browser_codes = [code for tag in request.accept_languages.values() for code in subtitle_codes(tag) if code in LANGUAGE_DICT]
         if browser_codes:
-            form.preferred_languages.data = browser_codes[:1]
+            form.preferred_languages.data = browser_codes[:2] if browser_codes[0] == 'spl' else browser_codes[:1]
 
     if await form.validate_on_submit():
         # Additional async validation

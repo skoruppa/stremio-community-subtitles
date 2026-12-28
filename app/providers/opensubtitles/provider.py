@@ -8,6 +8,8 @@ from ..base import BaseSubtitleProvider, SubtitleResult, ProviderAuthError, Prov
 from . import client as opensubtitles_client
 
 _DOWNLOAD_LINK_TTL = 900
+_TO_OPENSUBTITLES = {'pob': 'pt-br', 'por': 'pt-pt', 'spl': 'ea', 'zho': 'zh-cn,zh-tw'}
+_FROM_OPENSUBTITLES = {'pt-br': 'pob', 'pt-pt': 'por', 'ea': 'spl', 'zh-cn': 'zho', 'zh-tw': 'zho'}
 
 
 class OpenSubtitlesProvider(BaseSubtitleProvider):
@@ -346,10 +348,8 @@ class OpenSubtitlesProvider(BaseSubtitleProvider):
         """Convert ISO 639-3 to ISO 639-1 for OpenSubtitles"""
         converted = []
         for lang in languages:
-            if lang == 'pob':
-                converted.append('pt-br')
-            elif lang == 'por':
-                converted.append('pt-pt')
+            if lang in _TO_OPENSUBTITLES:
+                converted.append(_TO_OPENSUBTITLES[lang])
             else:
                 try:
                     converted.append(Lang(lang).pt1)
@@ -360,10 +360,8 @@ class OpenSubtitlesProvider(BaseSubtitleProvider):
     
     def _convert_from_provider_language(self, lang_code: str) -> str:
         """Convert OpenSubtitles ISO 639-1 to ISO 639-3"""
-        if lang_code.lower() == 'pt-br':
-            return 'pob'
-        elif lang_code.lower() == 'pt-pt':
-            return 'por'
+        if lang_code.lower() in _FROM_OPENSUBTITLES:
+            return _FROM_OPENSUBTITLES[lang_code.lower()]
         elif len(lang_code) == 2:
             try:
                 return Lang(lang_code).pt3

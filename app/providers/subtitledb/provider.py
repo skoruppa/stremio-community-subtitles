@@ -19,6 +19,7 @@ from . import client
 _TO_SUBTITLEDB = {
     'pob': 'pb',
     'por': 'pt',
+    'spl': 'ea',
     'zho': 'zh',
     'zht': 'zt',
 }
@@ -27,6 +28,7 @@ _TO_SUBTITLEDB = {
 _FROM_SUBTITLEDB = {
     'pb': 'pob',
     'pt': 'por',
+    'ea': 'spl',
     'zh': 'zho',
     'zt': 'zht',
     'ze': 'zho',

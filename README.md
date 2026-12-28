@@ -42,7 +42,7 @@ Every subtitle you upload helps build a community database that benefits all use
 - **🏷️ Clearer labels** - See where each subtitle comes from and whether it was selected automatically or by you, and reset your choice with one click
 - **🗣️ Your language first** - The subtitle language you most likely want opens first, based on the website and browser language
 - **⬇️ Install in Nuvio** - One click installation in Nuvio, next to Stremio
-- **🌍 More subtitle languages** - Bosnian and Malayalam
+- **🌍 More subtitle languages** - Bosnian, Malayalam and Latin American Spanish
 - **🌐 Website in 16 languages** - German, Russian, Japanese and Romanian are new
 - **🚀 Performance** - Faster pages, subtitle lists and downloads
 

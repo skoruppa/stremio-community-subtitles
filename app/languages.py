@@ -10,6 +10,7 @@ LANGUAGES = [
     ('eng', 'English'),
     ('pol', 'Polski'),
     ('spa', 'Español'),
+    ('spl', 'Español (Latinoamérica)'),
     ('fra', 'Français'),
     ('deu', 'Deutsch'),
     ('ita', 'Italiano'),
@@ -67,7 +68,7 @@ LANGUAGE_DICT = dict(LANGUAGES)
 
 # ISO 639-3 code → flag emoji (for UI display)
 LANGUAGE_FLAGS = {
-    'eng': '🇬🇧', 'pol': '🇵🇱', 'spa': '🇪🇸', 'fra': '🇫🇷', 'deu': '🇩🇪',
+    'eng': '🇬🇧', 'pol': '🇵🇱', 'spa': '🇪🇸', 'spl': '🇲🇽', 'fra': '🇫🇷', 'deu': '🇩🇪',
     'ita': '🇮🇹', 'por': '🇵🇹', 'pob': '🇧🇷', 'rus': '🇷🇺', 'jpn': '🇯🇵',
     'zho': '🇨🇳', 'kor': '🇰🇷', 'ara': '🇸🇦', 'hin': '🇮🇳', 'tur': '🇹🇷',
     'nld': '🇳🇱', 'swe': '🇸🇪', 'nor': '🇳🇴', 'dan': '🇩🇰', 'fin': '🇫🇮',
@@ -88,12 +89,15 @@ def get_language_name(code):
 
 LANGUAGE_ERRORS = (DeprecatedLanguageValue, InvalidLanguageValue)
 _BROWSER_CODES = {'in': 'id', 'iw': 'he', 'nb': 'no', 'nn': 'no'}
+_EUROPEAN_SPANISH = ('', 'ES', 'EA', 'IC')
 
 
 def subtitle_codes(tag):
     language, _, territory = tag.replace('_', '-').partition('-')
     if language == 'pt':
         return ['pob', 'por'] if territory.upper() == 'BR' else ['por', 'pob']
+    if language == 'es':
+        return ['spa', 'spl'] if territory.upper() in _EUROPEAN_SPANISH else ['spl', 'spa']
     try:
         return [Lang(_BROWSER_CODES.get(language, language)).pt3]
     except LANGUAGE_ERRORS:
@@ -102,7 +106,11 @@ def subtitle_codes(tag):
 
 def likely_first(codes):
     translated = {code for tag in current_app.config['LANGUAGES'] for code in subtitle_codes(tag)}
-    browser = [subtitle_codes(tag) for tag in request.accept_languages.values()]
+    tags = list(request.accept_languages.values())
+    browser = [subtitle_codes(tag) for tag in tags]
     missing_on_site = takewhile(translated.isdisjoint, browser)
-    likely = list(chain(*missing_on_site, subtitle_codes(request.cookies.get('lang', '')), *browser))
+    chosen = request.cookies.get('lang', '')
+    if chosen == 'es':
+        chosen = next((tag for tag in tags if tag.startswith('es')), chosen)
+    likely = list(chain(*missing_on_site, subtitle_codes(chosen), *browser))
     return sorted(codes, key=lambda code: likely.index(code) if code in likely else len(likely))
