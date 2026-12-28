@@ -151,7 +151,9 @@
                 place && el('span', {text: place})
             ),
             el('div', {class: 'names title-card-info'},
-                el('span', {class: 'tags muted'}, kindTag(title), describe(title), el('span', {class: 'id-chip', text: title.id}))
+                context.file && el('span', {class: 'id-chip file-chip', title: context.file}, el('i', {class: 'fas fa-film', 'aria-hidden': 'true'}), context.file),
+                el('span', {class: 'tags muted'}, kindTag(title), describe(title), el('span', {class: 'id-chip', text: title.id}),
+                    context.hash && el('span', {class: 'id-chip'}, el('i', {class: 'fas fa-hashtag', 'aria-hidden': 'true'}), context.hash))
             ),
             el('button', {type: 'button', class: 'btn btn-outline-warning', onclick: reset},
                 el('i', {class: 'fas fa-pen', 'aria-hidden': 'true'}), text.changeTitle)
@@ -171,7 +173,8 @@
         title = item;
         context = {
             season: place.season ?? null, episode: place.episode ?? null,
-            activity: place.activity || null, version: place.version || '', fixed: Boolean(place.fixed)
+            activity: place.activity || null, version: place.version || '',
+            file: place.file || '', hash: place.hash || '', fixed: Boolean(place.fixed)
         };
         clearFiles();
         show('uploadSearch', false);
@@ -549,7 +552,7 @@
     });
     $('uploadForm').addEventListener('submit', submit);
     $('uploadAgain').addEventListener('click', () => {
-        context = {...context, season: null, episode: null, activity: null, version: ''};
+        context = {...context, season: null, episode: null, activity: null, version: '', file: '', hash: ''};
         show('uploadDone', false);
         show('uploadDrop', true);
         renderTitle();
@@ -565,7 +568,7 @@
             pick(placeholder, start);
         } else {
             title = placeholder;
-            context = {season: start.season, episode: start.episode};
+            context = {season: start.season, episode: start.episode, file: start.file, hash: start.hash};
             renderTitle();
             loadDetails(start.id, start.type).catch(() => [placeholder]).then(([full]) => pick(full, start));
         }

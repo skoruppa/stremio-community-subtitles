@@ -39,6 +39,14 @@ def _file_stem(name):
     return os.path.splitext(re.split(r'[\\/]', name)[-1])[0]
 
 
+def _watched_file(activity):
+    return {
+        'version': _file_stem(activity.video_filename) if activity.video_filename else '',
+        'file': sanitize_filename(activity.video_filename) or '',
+        'hash': activity.video_hash or ''
+    }
+
+
 @upload_bp.route('/content/<uuid:activity_id>/upload')
 @upload_bp.route('/content/upload')
 @login_required
@@ -57,7 +65,7 @@ async def upload_page(activity_id=None):
             'season': season,
             'episode': episode,
             'fixed': parsed is None,
-            'version': _file_stem(activity.video_filename) if activity.video_filename else '',
+            **_watched_file(activity),
             'back': url_for('content.content_detail', activity_id=activity.id)
         }
     elif request.args.get('content_id'):
@@ -104,7 +112,7 @@ async def recent_titles():
             'poster': resize_poster(metadata[title_id].get('poster_url'), 'w154') or None,
             'season': season,
             'episode': episode,
-            'version': _file_stem(activity.video_filename) if activity.video_filename else ''
+            **_watched_file(activity)
         }
         for title_id, (activity, (_id, season, episode)) in recent.items()
         if metadata.get(title_id, {}).get('title')

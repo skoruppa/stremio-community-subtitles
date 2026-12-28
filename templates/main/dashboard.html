@@ -1,5 +1,5 @@
 {% extends "base.html" %}
-{% from "_ui.html" import delete_button, heading, kind_tag, place, poster, when %}
+{% from "_ui.html" import delete_button, file_line, heading, kind_tag, place, poster, when %}
 
 {% block title %}{{ _('Dashboard') }} - {{ super() }}{% endblock %}
 
@@ -17,6 +17,7 @@
             <span class="muted small-text">{{ _('Last played') }}, {{ when(latest.timestamp, true) }}</span>
             <h2><a href="{{ url_for('content.content_detail', activity_id=latest.id) }}">{{ heading(title) }}</a></h2>
             <div class="tags fs-6">{{ kind_tag(latest.content_id, latest.content_type) }}{% if where %}<span>{{ where }}</span>{% endif %}</div>
+            {{ file_line(latest, url_for('content.content_detail', activity_id=latest.id)) }}
         </div>
         <div class="buttons">
             <a href="{{ url_for('content.content_detail', activity_id=latest.id) }}" class="btn btn-primary"><i class="fas fa-closed-captioning" aria-hidden="true"></i>{{ _('Choose subtitles') }}</a>
@@ -49,7 +50,8 @@
                             <span class="row-body">
                                 <span class="names">
                                     <span class="row-title">{{ heading(title) }}</span>
-                                    <span class="tags">{{ kind_tag(activity.content_id, activity.content_type) }}{% if where %}<span>{{ where }}</span>{% endif %}{% if title.name != activity.content_id %}<span class="id-text">{{ activity.content_id }}</span>{% endif %}</span>
+                                    <span class="tags">{{ kind_tag(activity.content_id, activity.content_type) }}{% if where %}<span>{{ where }}</span>{% endif %}{% if title.name != activity.content_id %}<span class="id-chip">{{ activity.content_id }}</span>{% endif %}</span>
+                                    {{ file_line(activity) }}
                                 </span>
                                 <span class="muted small-text">{{ when(activity.timestamp, true) }}</span>
                             </span>

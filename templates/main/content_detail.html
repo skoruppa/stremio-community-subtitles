@@ -1,5 +1,5 @@
 {% extends "base.html" %}
-{% from "_ui.html" import ai_tag, csrf, delete_button, forced_tag, heading, kind_tag, own_tag, place, poster, provider_tag, source_tags, tag, vote_buttons, voting_script, when %}
+{% from "_ui.html" import ai_tag, csrf, delete_button, file_chip, forced_tag, hash_chip, heading, kind_tag, own_tag, place, poster, provider_tag, source_tags, tag, vote_buttons, voting_script, when %}
 
 {% block title %}{{ metadata.display_title if metadata else activity.content_id }} - {{ super() }}{% endblock %}
 
@@ -132,11 +132,11 @@
             {% if where %}<span>{{ where }}</span>{% endif %}
         </div>
         <div class="title-card-info names">
-            {% if activity.video_filename %}<span class="muted small-text">{{ _('Your file:') }} {{ activity.video_filename|sanitize_filename }}</span>{% endif %}
+            {{ file_chip(activity) }}
             <div class="tags">
                 {{ kind_tag(activity.content_id, activity.content_type) }}
                 <span class="id-chip">{{ activity.content_id }}</span>
-                {% if activity.video_hash %}<span class="id-chip" title="{{ _('Video Hash: %(hash)s', hash=activity.video_hash) }}"><i class="fas fa-hashtag" aria-hidden="true"></i>{{ activity.video_hash }}</span>{% endif %}
+                {{ hash_chip(activity) }}
             </div>
         </div>
         <a href="{{ upload_url }}" class="btn btn-success btn-lg"><i class="fas fa-arrow-up-from-bracket" aria-hidden="true"></i>{{ _('Upload Subtitles') }}</a>

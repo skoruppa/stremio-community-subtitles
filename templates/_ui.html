@@ -57,6 +57,20 @@
 </div>
 {% endmacro %}
 
+{% macro file_chip(activity) %}{% if activity.video_filename %}<span class="id-chip file-chip" title="{{ activity.video_filename|sanitize_filename }}"><i class="fas fa-film" aria-hidden="true"></i>{{ activity.video_filename|sanitize_filename }}</span>{% endif %}{% endmacro %}
+
+{% macro file_line(activity, url=none) %}
+{% if activity.video_filename or activity.video_hash %}
+{% set name = activity.video_filename|sanitize_filename %}
+<span class="tags file-line">
+    {% if name %}<{{ 'a tabindex="-1" href="%s"'|safe|format(url) if url else 'span' }} class="id-chip file-chip" title="{{ name }}"><i class="fas fa-film" aria-hidden="true"></i><span class="file-name">{% if name|length > 18 %}<span>{{ name[:-12] }}</span><span>{{ name[-12:] }}</span>{% else %}{{ name }}{% endif %}</span></{{ 'a' if url else 'span' }}>{% endif %}
+    {{ hash_chip(activity) }}
+</span>
+{% endif %}
+{% endmacro %}
+
+{% macro hash_chip(activity) %}{% if activity.video_hash %}<span class="id-chip" title="{{ _('Video Hash: %(hash)s', hash=activity.video_hash) }}"><i class="fas fa-hashtag" aria-hidden="true"></i>{{ activity.video_hash }}</span>{% endif %}{% endmacro %}
+
 {% macro delete_button(action, label, question, activity_id=none) %}
 <form action="{{ action }}" method="POST" data-confirm="{{ question }}">
     {{ csrf() }}
