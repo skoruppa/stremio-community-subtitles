@@ -31,35 +31,38 @@
                 <a href="{{ url_for('auth.login') }}" class="btn btn-primary btn-lg"><i class="fas fa-right-to-bracket" aria-hidden="true"></i>{{ _('Login') }}</a>
             </div>
         </div>
-        <div id="showcase" class="panel showcase" aria-hidden="true">
-            {% for slide in slides %}
-            <div class="showcase-slide{% if loop.first %} is-shown{% endif %}">
-                <div class="showcase-title">
-                    {{ poster(slide.poster, 'lg') }}
-                    <div class="names">
-                        <div class="fw-bold">{{ heading(slide) }}</div>
-                        {% set where = place(slide) %}
-                        <div class="title-place">{{ kind_badge(slide.kind) }}{% if where %} <span>{{ where }}</span>{% endif %}</div>
+        <div id="showcase" class="showcase" aria-hidden="true">
+            <div class="showcase-cards">
+                {% for slide in slides %}
+                <div class="panel showcase-slide" data-depth="{{ loop.index0 }}">
+                    <div class="showcase-title">
+                        {{ poster(slide.poster, 'lg') }}
+                        <div class="names">
+                            <div class="fw-bold">{{ heading(slide) }}</div>
+                            {% set where = place(slide) %}
+                            <div class="title-place">{{ kind_badge(slide.kind) }}{% if where %} <span>{{ where }}</span>{% endif %}</div>
+                        </div>
                     </div>
-                </div>
-                <div class="home-choice">
-                    <div class="showcase-head">
-                        <span class="connected fw-semibold small-text">{{ _('First in the list in Nuvio/Stremio') }}</span>
-                        {% if slide.picked == 'auto' %}
-                        <span class="choice-state choice-auto"><i class="fas fa-bolt" aria-hidden="true"></i>{{ _('Auto Selected') }}</span>
-                        {% else %}
-                        <span class="choice-state choice-manual"><i class="fas fa-user" aria-hidden="true"></i>{{ _('User Selected') }}</span>
-                        {% endif %}
+                    <div class="home-choice">
+                        <div class="showcase-head">
+                            <span class="connected fw-semibold small-text">{{ _('First in the list in Nuvio/Stremio') }}</span>
+                            {% if slide.picked == 'auto' %}
+                            <span class="choice-state choice-auto"><i class="fas fa-bolt" aria-hidden="true"></i>{{ _('Auto Selected') }}</span>
+                            {% else %}
+                            <span class="choice-state choice-manual"><i class="fas fa-user" aria-hidden="true"></i>{{ _('User Selected') }}</span>
+                            {% endif %}
+                        </div>
+                        {{ example(slide.chosen) }}
                     </div>
-                    {{ example(slide.chosen) }}
+                    <ul class="rows plain-list">
+                        {% for subtitle in slide.others %}
+                        <li><div class="d-flex flex-column gap-1">{{ example(subtitle) }}</div></li>
+                        {% endfor %}
+                    </ul>
                 </div>
-                <ul class="rows plain-list">
-                    {% for subtitle in slide.others %}
-                    <li><div class="d-flex flex-column gap-1">{{ example(subtitle) }}</div></li>
-                    {% endfor %}
-                </ul>
+                {% endfor %}
             </div>
-            {% endfor %}
+            <div class="showcase-dots">{% for slide in slides %}<span{% if loop.first %} class="is-on"{% endif %}></span>{% endfor %}</div>
         </div>
     </section>
 
