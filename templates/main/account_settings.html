@@ -1,211 +1,81 @@
 {% extends "base.html" %}
-{% from "_form_helpers.html" import render_field, render_submit_button, render_checkbox_field %}
+{% from "_provider_status.html" import render_provider_modals, render_provider_status %}
+{% from "_ui.html" import when %}
 
 {% block title %}{{ _('Account Settings') }} - {{ super() }}{% endblock %}
 
-{% block extra_css %}
-<link rel="stylesheet" href="{{ url_for('static', filename='vendor/bootstrap-select-1.14.0-beta2/bootstrap-select.min.css') }}">
-{% endblock %}
+{% macro option(name, enabled, label, hint) %}
+<label class="option">
+    <span><span class="fw-semibold">{{ label }}</span><span class="muted small-text">{{ hint }}</span></span>
+    <span class="form-check form-switch p-0 m-0"><input class="form-check-input" type="checkbox" role="switch" data-setting="{{ name }}"{% if enabled %} checked{% endif %}></span>
+</label>
+{% endmacro %}
 
 {% block content %}
-<div class="row mb-4">
-    <div class="col">
-        <h1 class="mb-3">{{ _('Account Settings') }}</h1>
-        <p class="lead">
-            {{ _('Manage your account preferences and settings.') }}
-        </p>
-    </div>
-</div>
-
-<div class="row">
-    <div class="col-lg-8">
-        <div class="card shadow-sm mb-4">
-            <div class="card-header bg-primary text-white">
-                <h5 class="mb-0">{{ _('Language Preferences') }}</h5>
-            </div>
-            <div class="card-body">
-                <form method="POST" action="{{ url_for('main.account_settings') }}" novalidate>
+<div class="page">
+    <h1>{{ _('Account Settings') }}</h1>
+    <div class="columns">
+        <div class="column-main">
+            <section class="panel" aria-label="{{ _('Preferred Subtitle Languages') }}">
+                <div>
+                    <h2 class="fs-5">{{ _('Preferred Subtitle Languages') }}</h2>
+                    <span class="muted small-text">{{ _('We search for subtitles in these languages for every video.') }}</span>
+                </div>
+                <form id="languageForm" method="POST" action="{{ url_for('main.account_settings') }}" novalidate>
                     {{ lang_form.hidden_tag() }}
-                    
-                    {{ render_field(lang_form.preferred_languages) }}
-                    
-                    <div class="alert alert-info">
-                        <i class="fas fa-info-circle me-2"></i>
-                        {{ _('This setting determines which languages will be used to search subtitles by the addon.') }}
-                    </div>
-                    
-                    {{ render_submit_button(lang_form.submit_language) }}
+                    {{ lang_form.preferred_languages(class='form-select', size=8, **{'data-languages': _('Add a language'), 'data-remove': _('Remove {name}')}) }}
+                    {% for error in lang_form.preferred_languages.errors %}<div class="text-danger mt-2">{{ error }}</div>{% endfor %}
+                    <button type="submit" class="btn btn-primary mt-3"><i class="fas fa-check" aria-hidden="true"></i>{{ _('Save') }}</button>
                 </form>
-            </div>
-        </div>
+            </section>
 
-        <div class="card shadow-sm mb-4">
-            <div class="card-header bg-secondary text-white">
-                <h5 class="mb-0">{{ _('Options') }}</h5>
-            </div>
-            <div class="card-body">
-                <div class="d-flex justify-content-between align-items-center mb-3 pb-3 border-bottom">
-                    <div style="max-width: 75%;">
-                        <strong>{{ _('Show no subtitles message') }}</strong>
-                        <div class="form-text small">{{ _('When enabled, subtitles entry will always appear in Stremio, even if there are no subtitles available') }}</div>
-                    </div>
-                    <div class="form-check form-switch">
-                        <input class="form-check-input" type="checkbox" id="show_no_subtitles" 
-                               data-account-url="{{ url_for('main.account_settings') }}" 
-                               data-success-msg="{{ _('Setting updated successfully') }}"
-                               data-error-msg="{{ _('Failed to update setting') }}"
-                               data-error-general="{{ _('Error updating setting') }}"
-                               style="width: 3rem; height: 1.5rem; cursor: pointer;" 
-                               {% if user.show_no_subtitles %}checked{% endif %}>
-                    </div>
-                </div>
-                <div class="d-flex justify-content-between align-items-center mb-3 pb-3 border-bottom">
-                    <div style="max-width: 75%;">
-                        <strong>{{ _('Prioritize .ass subtitles') }}</strong>
-                        <div class="form-text small">{{ _('When enabled, .ass/.ssa subtitles will appear first in Stremio\'s subtitle list') }}</div>
-                    </div>
-                    <div class="form-check form-switch">
-                        <input class="form-check-input" type="checkbox" id="prioritize_ass_subtitles" 
-                               data-account-url="{{ url_for('main.account_settings') }}" 
-                               data-success-msg="{{ _('Setting updated successfully') }}"
-                               data-error-msg="{{ _('Failed to update setting') }}"
-                               data-error-general="{{ _('Error updating setting') }}"
-                               style="width: 3rem; height: 1.5rem; cursor: pointer;" 
-                               {% if user.prioritize_ass_subtitles %}checked{% endif %}>
-                    </div>
-                </div>
-                <div class="d-flex justify-content-between align-items-center">
-                    <div style="max-width: 75%;">
-                        <strong>{{ _('Prioritize forced subtitles') }}</strong>
-                        <div class="form-text small">{{ _('When enabled, forced/foreign parts subtitles will be prioritized') }}</div>
-                    </div>
-                    <div class="form-check form-switch">
-                        <input class="form-check-input" type="checkbox" id="prioritize_forced_subtitles" 
-                               data-account-url="{{ url_for('main.account_settings') }}" 
-                               data-success-msg="{{ _('Setting updated successfully') }}"
-                               data-error-msg="{{ _('Failed to update setting') }}"
-                               data-error-general="{{ _('Error updating setting') }}"
-                               style="width: 3rem; height: 1.5rem; cursor: pointer;" 
-                               {% if user.prioritize_forced_subtitles %}checked{% endif %}>
-                    </div>
-                </div>
-                <div class="d-flex justify-content-between align-items-center mt-3 pt-3 border-top">
-                    <div style="max-width: 75%;">
-                        <strong>{{ _('Ignore AI-translated subtitles') }}</strong>
-                        <div class="form-text small">{{ _('When enabled, AI/machine translated subtitles will be completely excluded from auto-selection') }}</div>
-                    </div>
-                    <div class="form-check form-switch">
-                        <input class="form-check-input" type="checkbox" id="ignore_ai_subtitles" 
-                               data-account-url="{{ url_for('main.account_settings') }}" 
-                               data-success-msg="{{ _('Setting updated successfully') }}"
-                               data-error-msg="{{ _('Failed to update setting') }}"
-                               data-error-general="{{ _('Error updating setting') }}"
-                               style="width: 3rem; height: 1.5rem; cursor: pointer;" 
-                               {% if user.ignore_ai_subtitles %}checked{% endif %}>
-                    </div>
-                </div>
-                <div class="d-flex justify-content-between align-items-center mt-3 pt-3 border-top">
-                    <div style="max-width: 75%;">
-                        <strong>{{ _('Return all results') }}</strong>
-                        <div class="form-text small">{{ _('When enabled, all found subtitles will be returned instead of just the best match. Your auto/manual selection stays as #1, additional results appear as separate entries.') }}</div>
-                    </div>
-                    <div class="form-check form-switch">
-                        <input class="form-check-input" type="checkbox" id="return_all_results" 
-                               data-account-url="{{ url_for('main.account_settings') }}" 
-                               data-success-msg="{{ _('Setting updated successfully') }}"
-                               data-error-msg="{{ _('Failed to update setting') }}"
-                               data-error-general="{{ _('Error updating setting') }}"
-                               style="width: 3rem; height: 1.5rem; cursor: pointer;" 
-                               {% if user.return_all_results %}checked{% endif %}>
-                    </div>
-                </div>
-            </div>
-        </div>
+            <section id="settings" class="panel panel-list" aria-label="{{ _('Options') }}"
+                     data-url="{{ url_for('main.account_settings') }}" data-csrf="{{ csrf_token() }}"
+                     data-saved="{{ _('Setting updated successfully') }}" data-failed="{{ _('Failed to update setting') }}">
+                <h2 class="fs-5">{{ _('Subtitle list in Nuvio/Stremio') }}</h2>
+                {{ option('return_all_results', user.return_all_results, _('Return all results'), _('When enabled, all found subtitles will be returned instead of just the best match. Your auto/manual selection stays as #1, additional results appear as separate entries.')) }}
+                {{ option('prioritize_ass_subtitles', user.prioritize_ass_subtitles, _('Prioritize .ass subtitles'), _('When enabled, .ass/.ssa subtitles will appear first in the Nuvio/Stremio subtitle list')) }}
+                {{ option('prioritize_forced_subtitles', user.prioritize_forced_subtitles, _('Prioritize forced subtitles'), _('When enabled, forced/foreign parts subtitles will be prioritized')) }}
+                {{ option('ignore_ai_subtitles', user.ignore_ai_subtitles, _('Ignore AI-translated subtitles'), _('When enabled, AI/machine translated subtitles will be completely excluded from auto-selection')) }}
+                {{ option('show_no_subtitles', user.show_no_subtitles, _('Show no subtitles message'), _('When enabled, subtitles entry will always appear in Nuvio/Stremio, even if there are no subtitles available')) }}
+            </section>
 
-        <!-- Subtitle Providers -->
-        <div class="card shadow-sm mb-4">
-            <div class="card-header bg-success text-white">
-                <h5 class="mb-0">{{ _('Subtitle Providers') }}</h5>
-            </div>
-            <div class="card-body">
-                <p class="text-muted">{{ _('Connect to external subtitle providers for enhanced search capabilities.') }}</p>
-                
-                {% from "_provider_status.html" import render_provider_status %}
-                {% if not all_providers is defined %}{% set all_providers = get_all_providers() %}{% endif %}
-                
-                {% for provider, is_authenticated in all_providers %}
+            <section class="panel panel-list" aria-label="{{ _('Subtitle Providers') }}">
+                <div class="panel-head">
+                    <h2 class="fs-5">{{ _('Subtitle Providers') }}</h2>
+                    <span class="muted small-text">{{ _('Connect to external subtitle providers for enhanced search capabilities.') }}</span>
+                </div>
+                <ul class="plain-list">
+                    {% for provider, is_authenticated in all_providers %}
                     {{ render_provider_status(provider, user, is_authenticated) }}
-                {% endfor %}
-            </div>
-        </div>
-    </div>
-
-    <div class="col-lg-4">
-        <div class="card shadow-sm mb-4">
-            <div class="card-header bg-info text-white">
-                <h5 class="mb-0">{{ _('Account Information') }}</h5>
-            </div>
-            <div class="card-body">
-                <ul class="list-group list-group-flush">
-                    <li class="list-group-item">
-                        <strong>{{ _('Username:') }}</strong> {{ user.username }}
-                    </li>
-                    <li class="list-group-item">
-                        <strong>{{ _('Email:') }}</strong> {{ user.email }}
-                    </li>
-                    <li class="list-group-item">
-                        <strong>{{ _('Member Since:') }}</strong> {{ user.created_at.strftime('%Y-%m-%d') }}
-                    </li>
-                    <li class="list-group-item">
-                        <strong>{{ _('Current Languages:') }}</strong>
-                        {% if user.preferred_languages %}
-                            {% for lang_code in user.preferred_languages %}
-                                <span class="badge bg-secondary me-1">{{ LANGUAGE_DICT.get(lang_code, lang_code) }}</span>
-                            {% endfor %}
-                        {% else %}
-                            <span class="text-muted">{{ _('No languages selected') }}</span>
-                        {% endif %}
-                    </li>
+                    {% endfor %}
                 </ul>
-            </div>
+            </section>
         </div>
 
-        <div class="card shadow-sm mb-4">
-            <div class="card-header bg-success text-white">
-                <h5 class="mb-0">{{ _('Addon Installation') }}</h5>
-            </div>
-            <div class="card-body">
-                <p>{{ _('Need to install your addon in Stremio?') }}</p>
-                <a href="{{ url_for('main.configure') }}" class="btn btn-primary d-block">{{ _('Install Addon') }}</a>
-            </div>
-        </div>
-
-        <div class="card shadow-sm mb-4">
-            <div class="card-header bg-warning text-dark">
-                <h5 class="mb-0">{{ _('Security') }}</h5>
-            </div>
-            <div class="card-body">
-                <p>{{ _('Manage your account security settings:') }}</p>
-                <div class="d-grid gap-2">
-                    <a href="{{ url_for('auth.change_password') }}" class="btn btn-outline-primary">
-                        <i class="fas fa-key me-2"></i>{{ _('Change Password') }}</a>
+        <div>
+            <section class="panel" aria-label="{{ _('Account Information') }}">
+                <h2>{{ _('Account Information') }}</h2>
+                <div class="names small-text">
+                    <div class="row-title">{{ user.username }}</div>
+                    <div class="muted">{{ user.email }}</div>
+                    <div class="muted">{{ _('Member Since:') }} {{ when(user.created_at) }}</div>
                 </div>
-            </div>
-        </div>
-
-        <div class="card shadow-sm border-danger">
-            <div class="card-header bg-danger text-white">
-                <h5 class="mb-0">{{ _('Danger Zone') }}</h5>
-            </div>
-            <div class="card-body">
-                <p class="text-danger"><strong>{{ _('Warning:') }}</strong> {{ _('This action cannot be undone.') }}</p>
-                <p class="small text-muted">{{ _('Deleting your account will permanently remove all your data including uploaded subtitles, selections, and votes.') }}</p>
-                <button type="button" class="btn btn-danger" data-bs-toggle="modal" data-bs-target="#deleteAccountModal">
-                    <i class="fas fa-trash me-2"></i>{{ _('Delete Account') }}</button>
-            </div>
+                <a href="{{ url_for('auth.change_password') }}" class="btn btn-outline-warning"><i class="fas fa-key" aria-hidden="true"></i>{{ _('Change Password') }}</a>
+            </section>
+            {% include "main/_addon_panel.html" %}
+            <section class="panel" aria-label="{{ _('Danger Zone') }}">
+                <h2>{{ _('Danger Zone') }}</h2>
+                <p class="muted small-text">{{ _('Deleting your account will permanently remove all your data including uploaded subtitles, selections, and votes.') }} {{ _('This action cannot be undone.') }}</p>
+                <button type="button" class="btn btn-outline-danger" data-bs-toggle="modal" data-bs-target="#deleteAccountModal"><i class="fas fa-trash-can" aria-hidden="true"></i>{{ _('Delete Account') }}</button>
+            </section>
         </div>
     </div>
 </div>
+
+{% for provider, is_authenticated in all_providers %}
+{{ render_provider_modals(provider, user, is_authenticated) }}
+{% endfor %}
 
 <!-- Delete Account Modal -->
 <div class="modal fade" id="deleteAccountModal" tabindex="-1" aria-labelledby="deleteAccountModalLabel" aria-hidden="true">
@@ -230,14 +100,14 @@
                     <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
                     <div class="mb-3">
                         <label for="confirmUsername" class="form-label">{{ _('Type your username %(username)s to confirm:', username='<strong>' + user.username + '</strong>') }}</label>
-                        <input type="text" class="form-control" id="confirmUsername" name="confirm_username" required>
+                        <input type="text" class="form-control" id="confirmUsername" name="confirm_username" autocomplete="off" data-expected="{{ user.username }}" required>
                     </div>
                 </form>
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">{{ _('Cancel') }}</button>
+                <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">{{ _('Cancel') }}</button>
                 <button type="submit" form="deleteAccountForm" class="btn btn-danger" id="confirmDeleteBtn" disabled>
-                    <i class="fas fa-trash me-2"></i>{{ _('Delete My Account') }}</button>
+                    <i class="fas fa-trash-can" aria-hidden="true"></i>{{ _('Delete My Account') }}</button>
             </div>
         </div>
     </div>
@@ -246,15 +116,6 @@
 
 {% block scripts %}
 {{ super() }}
-<script src="{{ url_for('static', filename='vendor/jquery-3.6.0/jquery.min.js') }}"></script>
-<script src="{{ url_for('static', filename='vendor/bootstrap-select-1.14.0-beta2/bootstrap-select.min.js') }}"></script>
-<script src="{{ url_for('static', filename='js/utils.js') }}?v={{ js_versions['utils.js'] }}"></script>
+<script src="{{ url_for('static', filename='js/languages.js') }}?v={{ js_versions['languages.js'] }}"></script>
 <script src="{{ url_for('static', filename='js/account_settings.js') }}?v={{ js_versions['account_settings.js'] }}"></script>
-<script>
-// Enable delete button only when username matches
-document.getElementById('confirmUsername').addEventListener('input', function(e) {
-    const confirmBtn = document.getElementById('confirmDeleteBtn');
-    confirmBtn.disabled = e.target.value !== '{{ user.username }}';
-});
-</script>
 {% endblock %}

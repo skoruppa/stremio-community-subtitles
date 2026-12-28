@@ -1,6 +1,6 @@
 {% extends "base.html" %}
 
-{% block title %}{{ error_code }} — {{ error_title }}{% endblock %}
+{% block title %}{{ error_code }} - {{ error_title }}{% endblock %}
 
 {% block content %}
 <div class="px-4 py-5 my-5 text-center">
@@ -9,11 +9,11 @@
     <p class="lead text-muted mb-4">{{ error_message }}</p>
     <div class="d-flex justify-content-center gap-3">
         <a href="{{ url_for('main.index') }}" class="btn btn-primary">
-            <i class="fas fa-home me-1"></i>{{ _('Home') }}
+            <i class="fas fa-house" aria-hidden="true"></i>{{ _('Home') }}
         </a>
         {% if request.referrer %}
         <a href="{{ request.referrer }}" class="btn btn-outline-secondary">
-            <i class="fas fa-arrow-left me-1"></i>{{ _('Go Back') }}
+            <i class="fas fa-arrow-left" aria-hidden="true"></i>{{ _('Go Back') }}
         </a>
         {% endif %}
     </div>

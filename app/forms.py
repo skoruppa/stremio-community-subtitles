@@ -3,7 +3,7 @@ from wtforms import StringField, PasswordField, BooleanField, SubmitField, Selec
 from wtforms.validators import DataRequired, Email, EqualTo, Length
 from .models import User
 from .languages import LANGUAGES
-from quart_babel import lazy_gettext as _l
+from quart_babel import gettext as _, lazy_gettext as _l
 
 
 class LoginForm(QuartForm):
@@ -30,13 +30,13 @@ class RegistrationForm(QuartForm):
             # Check username
             result = await session.execute(select(User).filter_by(username=self.username.data))
             if result.scalar_one_or_none():
-                self.username.errors.append('Username already taken. Please choose a different one.')
+                self.username.errors.append(_('Username already taken. Please choose a different one.'))
                 return False
             
             # Check email
             result = await session.execute(select(User).filter_by(email=self.email.data))
             if result.scalar_one_or_none():
-                self.email.errors.append('Email already registered. Please use a different email or sign in.')
+                self.email.errors.append(_('Email already registered. Please use a different email or sign in.'))
                 return False
         
         return True

@@ -1,80 +1,45 @@
 // Voting functionality for subtitles
-function initVoting(csrfToken, voteUrlTemplate, messages = {}) {
-    const msg = {
-        removed: messages.removed || 'Vote removed.',
-        recorded: messages.recorded || 'Vote recorded.',
-        updated: messages.updated || 'Vote updated.',
-        error: messages.error || 'Error processing vote.'
+function initVoting(csrfToken, voteUrlTemplate, messages) {
+    const paint = (container, value) => {
+        container.dataset.currentVote = value;
+        for (const [type, vote, color] of [['up', 1, 'success'], ['down', -1, 'danger']]) {
+            const button = container.querySelector(`[data-vote-type="${type}"]`);
+            button.classList.toggle(`btn-${color}`, value === vote);
+            button.classList.toggle(`btn-outline-${color}`, value !== vote);
+            button.setAttribute('aria-pressed', value === vote);
+        }
     };
-    
-    document.querySelectorAll('.vote-btn').forEach(function(btn) {
-        btn.addEventListener('click', function(e) {
-            this.blur();
-            const container = this.closest('[data-subtitle-id]') || this.closest('.list-group-item');
-            const subtitleId = container.dataset.subtitleId;
-            const voteType = this.dataset.voteType;
-            const currentVote = parseInt(container.dataset.currentVote || '0');
-            const newVote = voteType === 'up' ? 1 : -1;
-            const isRemoved = container.dataset.removed === 'true';
-            
-            const url = voteUrlTemplate.replace('SUBTITLE_ID', subtitleId).replace('VOTE_TYPE', voteType);
-            
-            fetch(url, {
-                method: 'POST',
-                headers: {
-                    'Content-Type': 'application/x-www-form-urlencoded',
-                    'X-Requested-With': 'XMLHttpRequest'
-                },
-                body: 'csrf_token=' + csrfToken
-            }).then(response => response.json())
-            .then(data => {
-                const upBtn = container.querySelector('[data-vote-type="up"]');
-                const downBtn = container.querySelector('[data-vote-type="down"]');
-                
-                if (data.removed) {
-                    // Vote removed
-                    if (container.classList.contains('list-group-item') && container.dataset.voteId) {
-                        // In voted-subtitles page
-                        container.style.opacity = '0.5';
-                        container.dataset.removed = 'true';
-                        container.dataset.currentVote = '0';
-                    } else {
-                        // In my-subtitles page
-                        container.dataset.currentVote = '0';
-                    }
-                    upBtn.className = 'btn btn-sm vote-btn btn-outline-success';
-                    downBtn.className = 'btn btn-sm vote-btn btn-outline-danger';
-                    upBtn.blur();
-                    downBtn.blur();
-                    showToast(msg.removed, 'info');
-                } else {
-                    // Vote added/changed
-                    if (container.classList.contains('list-group-item') && container.dataset.voteId) {
-                        // In voted-subtitles page
-                        container.style.opacity = '1';
-                        container.dataset.removed = 'false';
-                    }
-                    container.dataset.currentVote = newVote;
-                    
-                    if (newVote === 1) {
-                        upBtn.className = 'btn btn-sm vote-btn btn-success';
-                        downBtn.className = 'btn btn-sm vote-btn btn-outline-danger';
-                    } else {
-                        upBtn.className = 'btn btn-sm vote-btn btn-outline-success';
-                        downBtn.className = 'btn btn-sm vote-btn btn-danger';
-                    }
-                    
-                    if (currentVote === 0) {
-                        showToast(msg.recorded, 'success');
-                    } else {
-                        showToast(msg.updated, 'success');
-                    }
-                }
-            }).catch(error => {
-                console.error('Error:', error);
-                showToast(msg.error, 'danger');
-            });
-        });
-    });
-}
 
+    const vote = async (button) => {
+        const container = button.closest('[data-subtitle-id]');
+        if (container.dataset.busy) return;
+        container.dataset.busy = 'true';
+        const type = button.dataset.voteType;
+        const before = Number(container.dataset.currentVote);
+        try {
+            const response = await fetch(voteUrlTemplate.replace('SUBTITLE_ID', container.dataset.subtitleId).replace('VOTE_TYPE', type), {
+                method: 'POST',
+                headers: {'Content-Type': 'application/x-www-form-urlencoded', 'X-Requested-With': 'XMLHttpRequest'},
+                body: new URLSearchParams({csrf_token: csrfToken})
+            });
+            if (!response.ok) throw new Error(response.status);
+            const data = await response.json();
+            const now = data.removed ? 0 : type === 'up' ? 1 : -1;
+            for (const same of document.querySelectorAll(`[data-subtitle-id="${container.dataset.subtitleId}"]`)) {
+                paint(same, now);
+                same.querySelector('[data-vote-count]').textContent = data.votes;
+            }
+            if (data.removed) showToast(messages.removed, 'info');
+            else showToast(before === 0 ? messages.recorded : messages.updated, 'success');
+        } catch (error) {
+            console.error('Error:', error);
+            showToast(messages.error, 'danger');
+        } finally {
+            delete container.dataset.busy;
+        }
+    };
+
+    for (const button of document.querySelectorAll('.vote-btn')) {
+        button.addEventListener('click', () => vote(button));
+    }
+}

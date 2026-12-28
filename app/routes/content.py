@@ -1,18 +1,80 @@
 from quart_babel import gettext as _
-from quart import Blueprint, render_template, flash, current_app, url_for
+from quart import Blueprint, render_template, flash, current_app
 from quart_auth import login_required, current_user
-from markupsafe import Markup
 from sqlalchemy.orm import joinedload
 from sqlalchemy import select
-from ..models import UserActivity, Subtitle, UserSubtitleSelection, SubtitleVote, User
-from iso639 import Lang
-from ..lib.metadata import display_title, get_metadata
+from ..models import UserActivity, Subtitle, User
+from ..lib.metadata import display_title, get_metadata, title_parts
 from ..lib.tvdb import stored_content_ids
-from ..languages import LANGUAGES, LANGUAGE_DICT, LANGUAGE_FLAGS
+from ..languages import LANGUAGE_DICT, LANGUAGE_FLAGS
 from ..extensions import async_session_maker
 from .utils import get_active_subtitle_details, check_opensubtitles_token
 
 content_bp = Blueprint('content', __name__)
+
+
+def _community_entry(subtitle, activity, user_id, vote=None):
+    uploader = subtitle.uploader.username if subtitle.uploader else None
+    match = None
+    if activity.video_hash:
+        match = 'fits' if subtitle.video_hash == activity.video_hash else 'other' if subtitle.video_hash else 'nohash'
+    return {
+        'id': subtitle.id,
+        'source': subtitle.source_type,
+        'name': subtitle.version_info,
+        'uploader': uploader,
+        'author': subtitle.author if subtitle.author != uploader else None,
+        'votes': subtitle.votes,
+        'vote': vote,
+        'date': subtitle.upload_timestamp,
+        'match': match,
+        'forced': subtitle.forced,
+        'own': subtitle.is_upload and subtitle.uploader_id == user_id,
+        'can_delete': subtitle.uploader_id == user_id,
+        'can_vote': subtitle.is_community and subtitle.video_hash == activity.video_hash,
+        'can_confirm': subtitle.source_type == 'community' and match in ('other', 'nohash'),
+        'community': True
+    }
+
+
+def _provider_entry(provider_name, result):
+    metadata = result.metadata or {}
+    fits = bool(metadata.get('hash_match'))
+    return {
+        'id': str(result.subtitle_id),
+        'source': provider_name,
+        'language': result.language.lower(),
+        'name': result.release_name,
+        'uploader': result.uploader,
+        'rating': result.rating,
+        'downloads': result.download_count,
+        'match': 'fits' if fits else None,
+        'ai': result.ai_translated,
+        'hi': result.hearing_impaired,
+        'forced': result.forced,
+        'url': metadata.get('url') or ''
+    }
+
+
+def _active_provider_entry(active, language):
+    return {
+        'id': str(active['provider_subtitle_id'] or active['details']['file_id']),
+        'source': active['provider_name'],
+        'language': language,
+        'name': active['release_name'],
+        'uploader': active['uploader'],
+        'rating': active['rating'],
+        'downloads': active['download_count'],
+        'match': 'fits' if active['moviehash_match'] else None,
+        'ai': active['ai_translated'],
+        'hi': active['hearing_impaired'],
+        'forced': active['forced'],
+        'url': active['url'] or ''
+    }
+
+
+def _fits(entry):
+    return entry['match'] == 'fits'
 
 
 @content_bp.route('/content/<uuid:activity_id>')
@@ -73,18 +135,12 @@ async def content_detail(activity_id):
                 season = None
                 episode = None
 
-    active_details_by_lang = {}
-    all_subs_matching_hash = []
-    all_subs_other_hash = []
-    all_subs_no_hash = []
-    
     async with async_session_maker() as session:
         result = await session.execute(select(User).filter_by(id=user_id))
         user = result.scalar_one_or_none()
         preferred_languages = user.preferred_languages if user else []
     
-    provider_results_by_lang = {lang: [] for lang in preferred_languages}
-    all_subtitle_ids_for_voting = set()
+    languages = []
 
     # Fetch all available local subtitles for all preferred languages in one query
     async with async_session_maker() as session:
@@ -95,46 +151,22 @@ async def content_detail(activity_id):
                 Subtitle.language.in_(preferred_languages)
             )
             .options(joinedload(Subtitle.uploader))
+            .order_by(Subtitle.votes.desc(), Subtitle.upload_timestamp.desc())
         )
         all_local_subs = result.scalars().all()
 
-    # Group local subtitles by language and hash
-    # Track file_paths already in matching_hash to deduplicate linked copies
-    matching_hash_file_paths = set()
-    temp_grouped_local_subs = {lang: {'matching_hash': [], 'other_hash': [], 'no_hash': []} for lang in preferred_languages}
-    
-    # First pass: collect matching hash subtitles
-    for sub in all_local_subs:
-        if sub.language in temp_grouped_local_subs:
-            if activity.video_hash and sub.video_hash == activity.video_hash:
-                temp_grouped_local_subs[sub.language]['matching_hash'].append(sub)
-                all_subs_matching_hash.append(sub)
-                if sub.file_path:
-                    matching_hash_file_paths.add(sub.file_path)
-            all_subtitle_ids_for_voting.add(sub.id)
-    
-    # Second pass: other hash and no hash (skip duplicates already linked to current hash)
-    seen_file_paths = set(matching_hash_file_paths)  # Start with matching hash paths
-    for sub in all_local_subs:
-        if sub.language in temp_grouped_local_subs:
-            if activity.video_hash and sub.video_hash == activity.video_hash:
-                continue  # Already handled above
-            
-            # Skip if same file_path already seen (deduplicate linked copies)
-            if sub.file_path and sub.file_path in seen_file_paths:
-                all_subtitle_ids_for_voting.add(sub.id)
-                continue
-            
-            if sub.file_path:
-                seen_file_paths.add(sub.file_path)
-            
-            if sub.video_hash is None:
-                temp_grouped_local_subs[sub.language]['no_hash'].append(sub)
-                all_subs_no_hash.append(sub)
-            else:
-                temp_grouped_local_subs[sub.language]['other_hash'].append(sub)
-                all_subs_other_hash.append(sub)
-            all_subtitle_ids_for_voting.add(sub.id)
+    # Skip linked copies of the same file, keeping the ones that match this video
+    def matches_video(sub):
+        return bool(activity.video_hash) and sub.video_hash == activity.video_hash
+
+    local_subs = []
+    seen_file_paths = set()
+    for sub in sorted(all_local_subs, key=matches_video, reverse=True):
+        if sub.file_path in seen_file_paths and not matches_video(sub):
+            continue
+        if sub.file_path:
+            seen_file_paths.add(sub.file_path)
+        local_subs.append(sub)
 
     # Determine imdb_id for provider search
     imdb_id = None
@@ -171,6 +203,7 @@ async def content_detail(activity_id):
     # Single provider search for both active selection and display
     current_app.logger.debug(f"[TIMING] Metadata and prep done in {time.time() - start_time:.2f}s")
     provider_results_raw = {}
+    has_providers = True
     if preferred_languages and (imdb_id or search_query):
         try:
             from ..providers.registry import ProviderRegistry
@@ -181,7 +214,8 @@ async def content_detail(activity_id):
                 result = await session.execute(select(User).filter_by(id=user_id))
                 user = result.scalar_one_or_none()
                 active_providers = await ProviderRegistry.get_active_for_user(user)
-            
+            has_providers = bool(active_providers)
+
             search_params = {
                 'imdb_id': imdb_id,
                 'query': search_query,
@@ -196,33 +230,6 @@ async def content_detail(activity_id):
             
             provider_results_raw = await search_providers_parallel(user, active_providers, search_params, timeout=10)
             current_app.logger.debug(f"[TIMING] Provider search done in {time.time() - start_time:.2f}s")
-            
-            # Process for display
-            for provider_name, results in provider_results_raw.items():
-                for result in results:
-                    if result.language.lower() in provider_results_by_lang:
-                        item = {
-                            'provider_name': provider_name,
-                            'attributes': {
-                                'language': result.language,
-                                'language_3letter': result.language,
-                                'files': [{
-                                    'file_id': result.subtitle_id,
-                                    'file_name': result.release_name
-                                }],
-                                'uploader': {'name': result.uploader} if result.uploader else None,
-                                'moviehash_match': result.metadata.get('hash_match', False) if result.metadata else False,
-                                'ai_translated': result.ai_translated,
-                                'machine_translated': False,
-                                'ratings': result.rating,
-                                'votes': None,
-                                'download_count': result.download_count,
-                                'hearing_impaired': result.hearing_impaired,
-                                'forced': result.forced,
-                                'url': result.metadata.get('url', '') if result.metadata else ''
-                            }
-                        }
-                        provider_results_by_lang[result.language].append(item)
         except Exception as e:
             current_app.logger.error(f"Error fetching provider results: {e}", exc_info=True)
             await flash(_("An error occurred while searching for subtitles."), "warning")
@@ -246,88 +253,47 @@ async def content_detail(activity_id):
                 cached_provider_results=provider_results_raw
             )
 
-            active_subtitle = None
-            active_provider_details = None
-            user_vote_value = None
-            user_selection = active_subtitle_info.get('user_selection_record')
-            auto_selected = False
+            current = None
+            if active_subtitle_info['type'] == 'local' and active_subtitle_info['subtitle']:
+                current = _community_entry(active_subtitle_info['subtitle'], activity, int(user_id), active_subtitle_info['user_vote_value'])
+            elif active_subtitle_info['provider_name']:
+                current = _active_provider_entry(active_subtitle_info, lang_code)
 
-            if active_subtitle_info:
-                auto_selected = active_subtitle_info['auto']
+            community = [_community_entry(sub, activity, int(user_id)) for sub in local_subs if sub.language == lang_code]
+            providers = [
+                _provider_entry(provider_name, result)
+                for provider_name, results in provider_results_raw.items()
+                for result in results if result.language.lower() == lang_code
+            ]
+            if current:
+                same = lambda entry: (entry['source'], entry['id']) == (current['source'], current['id'])
+                if not current.get('community'):
+                    current = next(filter(same, providers), current)
+                community = [entry for entry in community if entry['id'] != current['id']]
+                providers = [entry for entry in providers if not same(entry)]
 
-            if active_subtitle_info['type'] == 'local':
-                active_subtitle = active_subtitle_info['subtitle']
-                user_vote_value = active_subtitle_info['user_vote_value']
-                if active_subtitle:
-                    all_subtitle_ids_for_voting.add(active_subtitle.id)
-            elif active_subtitle_info['type'] and ('_selection' in active_subtitle_info['type'] or '_auto' in active_subtitle_info['type']):
-                active_provider_details = active_subtitle_info
+            languages.append({
+                'code': lang_code,
+                'name': LANGUAGE_DICT.get(lang_code, lang_code),
+                'flag': LANGUAGE_FLAGS.get(lang_code, ''),
+                'count': len(community) + len(providers) + bool(current),
+                'current': current,
+                'auto': active_subtitle_info['auto'],
+                'community': sorted(community, key=lambda entry: (not entry['own'], not _fits(entry))),
+                'providers': sorted(providers, key=lambda entry: not _fits(entry)),
+                'sources': list(dict.fromkeys(entry['source'] for entry in providers))
+            })
 
-            active_details_by_lang[lang_code] = {
-                'active_subtitle': active_subtitle,
-                'active_provider_details': active_provider_details,
-                'user_selection': user_selection,
-                'user_vote_value': user_vote_value,
-                'auto_selected': auto_selected
-            }
-    
     current_app.logger.debug(f"[TIMING] After get_active_subtitle_details in {time.time() - start_time:.2f}s")
-    # Calculate has_any_user_selection
-    has_any_user_selection = any(details.get('user_selection') is not None for details in active_details_by_lang.values())
 
-    # Fetch all user votes for all collected subtitle IDs
-    user_votes = {}
-    if all_subtitle_ids_for_voting:
-        async with async_session_maker() as session:
-            result = await session.execute(
-                select(SubtitleVote).filter(
-                    SubtitleVote.user_id == user_id,
-                    SubtitleVote.subtitle_id.in_(list(all_subtitle_ids_for_voting))
-                )
-            )
-            votes = result.scalars().all()
-            for vote in votes:
-                user_votes[vote.subtitle_id] = vote.vote_value
+    return await render_template(
+        'main/content_detail.html',
+        activity=activity,
+        metadata=metadata,
+        title=title_parts(metadata, activity.content_id),
+        languages=languages,
+        has_providers=has_providers
+    )
 
-    # Calculate has_provider_results
-    has_provider_results = any(results for results in provider_results_by_lang.values())
-
-    # Prepare preferred languages for display
-    preferred_languages_display = ", ".join([LANGUAGE_DICT.get(lang_code, lang_code) for lang_code in preferred_languages])
-
-    # Check if no providers are active and show info message
-    try:
-        from ..providers.registry import ProviderRegistry
-        async with async_session_maker() as session:
-            result = await session.execute(select(User).filter_by(id=user_id))
-            user = result.scalar_one_or_none()
-            active_providers = await ProviderRegistry.get_active_for_user(user)
-            if not active_providers:
-                await flash(Markup('You don\'t have any active provider connections. To fully utilize the addon features, <a href="{}" class="alert-link">activate providers in your account settings</a>.'.format(url_for('main.account_settings'))), 'info')
-    except:
-        pass
-
-    # Pass context to the template
-    context = {
-        'activity': activity,
-        'season': season,
-        'episode': episode,
-        'active_details_by_lang': active_details_by_lang,
-        'all_subs_matching_hash': all_subs_matching_hash,
-        'all_subs_other_hash': all_subs_other_hash,
-        'all_subs_no_hash': all_subs_no_hash,
-        'user_votes': user_votes,
-        'language_list': LANGUAGES,
-        'LANGUAGE_DICT': LANGUAGE_DICT,
-        'LANGUAGE_FLAGS': LANGUAGE_FLAGS,
-        'metadata': metadata,
-        'provider_results_by_lang': provider_results_by_lang,
-        'preferred_languages': preferred_languages,
-        'has_any_user_selection': has_any_user_selection,
-        'has_provider_results': has_provider_results,
-        'preferred_languages_display': preferred_languages_display
-    }
-
-    return await render_template('main/content_detail.html', **context)
 
 

@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="{{ (current_language or 'en')|replace('_', '-') }}">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -83,7 +83,7 @@
                 "eagerness": "moderate"
             },
             {
-                "where": {"selector_matches": ".list-group-item > div > a[href^='/content/']"},
+                "where": {"selector_matches": ".recent-link, .latest .btn-primary"},
                 "eagerness": "conservative"
             }
         ]
@@ -355,6 +355,8 @@
             renderThemeControls();
         })();
     </script>
+
+    <script src="{{ url_for('static', filename='js/utils.js') }}?v={{ js_versions['utils.js'] }}"></script>
 
     {% block scripts %}
     <script>

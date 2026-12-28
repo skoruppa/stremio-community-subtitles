@@ -425,6 +425,14 @@ class Subtitle(Base):
     source_metadata = Column(MutableDict.as_mutable(JSONType), nullable=True)
     forced = Column(Boolean, default=False)
 
+    @property
+    def is_community(self):
+        return self.source_type == 'community' or self.source_type.endswith('_community_link')
+
+    @property
+    def is_upload(self):
+        return self.source_type == 'community' and 'linked_from_subtitle_id' not in (self.source_metadata or {})
+
     uploader = relationship('User', back_populates='uploaded_subtitles')
     user_votes = relationship('SubtitleVote', back_populates='subtitle')
 

@@ -1,335 +1,216 @@
 {% extends "base.html" %}
+{% from "_ui.html" import ai_tag, csrf, delete_button, forced_tag, heading, kind_tag, own_tag, place, poster, provider_tag, source_tags, tag, vote_buttons, voting_script, when %}
 
 {% block title %}{{ metadata.display_title if metadata else activity.content_id }} - {{ super() }}{% endblock %}
 
-{% from "_subtitle_list_item.html" import render_subtitle_item %}
-{% from "_provider_subtitle_list_item.html" import render_provider_subtitle_item %}
+{% macro details(entry, voting=false) %}
+<span class="row-title">{{ entry.name|truncate(150) if entry.name else _('Subtitles by %(name)s', name=entry.uploader or 'N/A') }}</span>
+<div class="tags">
+    {% if entry.own %}{{ own_tag() }}{% endif %}
+    {{ source_tags(entry.source) }}
+    {% if entry.match == 'fits' %}{{ tag('green', 'check', _('Matches Current Video')) }}
+    {% elif entry.match == 'other' %}{{ tag('yellow', 'triangle-exclamation', _('Different Video Version')) }}
+    {% elif entry.match == 'nohash' %}{{ tag('gray', 'hashtag', _('No Hash Specific')) }}{% endif %}
+    {% if entry.ai %}{{ ai_tag() }}{% endif %}
+    {% if entry.hi %}{{ tag('cyan', 'ear-deaf', _('Hearing Impaired')) }}{% endif %}
+    {% if entry.forced %}{{ forced_tag() }}{% endif %}
+    {% if entry.uploader and not entry.own %}<span class="muted">{{ entry.uploader }}</span>{% endif %}
+    {% if entry.author %}<span class="muted">{{ _('Author:') }} {{ entry.author }}</span>{% endif %}
+    {% if entry.rating is number %}<span class="muted">{{ _('Rating:') }} {{ (entry.rating|round(1))|numberformat }}</span>{% endif %}
+    {% if entry.downloads %}<span class="muted">{{ _('Downloads:') }} {{ entry.downloads|numberformat }}</span>{% endif %}
+    {% if entry.community and not voting %}<span class="muted">{{ _('Votes:') }} {{ entry.votes }}</span>{% endif %}
+    {% if entry.date %}<span class="muted">{{ when(entry.date) }}</span>{% endif %}
+</div>
+{% endmacro %}
 
-{% block content %}
-<div class="row mb-4">
-    <div class="col-md-4">
-        <div class="card shadow-sm mb-4">
-            <div class="poster-wrapper poster-wrapper-card"
-                 data-poster="{{ (metadata.poster_url or '')|poster('w500') }}">
-                <img class="poster-image card-img-top poster-img">
-                <div class="poster-fallback poster-fallback-card">
-                    <i class="fa fa-film"></i>
-                </div>
-            </div>
-        </div>
-        
-        <div class="card shadow-sm">
-            <div class="card-header bg-primary text-white">
-                <h5 class="mb-0">{{ _('Content Information') }}</h5>
-            </div>
-            <div class="card-body">
-                <ul class="list-group list-group-flush">
-                    <li class="list-group-item">
-                        <strong>{{ _('Type:') }}</strong> 
-                        <span class="badge {% if activity.content_type == 'movie' %}bg-info{% else %}bg-warning{% endif %}">
-                            {% if activity.content_type == 'movie' %}{{ _('Movie') }}{% elif activity.content_type == 'series' %}{{ _('Series') }}{% else %}{{ activity.content_type|capitalize }}{% endif %}
-                        </span>
-                    </li>
-                    <li class="list-group-item">
-                        <strong>{{ _('ID:') }}</strong> {{ activity.content_id }}
-                    </li>
-                    {% if activity.video_hash %}
-                    <li class="list-group-item">
-                        <strong>{{ _('Video Hash:') }}</strong> 
-                        <span class="text-monospace">{{ activity.video_hash }}</span>
-                    </li>
-                    {% endif %}
-                    {% if activity.video_filename %}
-                    <li class="list-group-item">
-                        <strong>{{ _('Filename:') }}</strong> 
-                        <span class="text-break">{{ activity.video_filename|sanitize_filename }}</span>
-                    </li>
-                    {% endif %}
-                    {% if season is not none %}
-                    <li class="list-group-item">
-                        <strong>{{ _('Season:') }}</strong> {{ season }}
-                    </li>
-                    {% endif %}
-                    {% if episode is not none %}
-                    <li class="list-group-item">
-                        <strong>{{ _('Episode:') }}</strong> {{ episode }}
-                    </li>
-                    {% endif %}
-                    {% if metadata %}
-                    {% if metadata.year %}
-                    <li class="list-group-item">
-                        <strong>{{ _('Year:') }}</strong> {{ metadata.year }}
-                    </li>
-                    {% endif %}
-                    {% if metadata.runtime %}
-                    <li class="list-group-item">
-                        <strong>{{ _('Runtime:') }}</strong> {{ metadata.runtime }} min
-                    </li>
-                    {% endif %}
-                    {% if metadata.genres %}
-                    <li class="list-group-item">
-                        <strong>{{ _('Genres:') }}</strong> 
-                        {% for genre in metadata.genres %}
-                        <span class="badge bg-secondary">{{ genre }}</span>
-                        {% endfor %}
-                    </li>
-                    {% endif %}
-                    {% endif %}
-                </ul>
-            </div>
+{% macro provider_fields(entry) %}
+<input type="hidden" name="provider_name" value="{{ entry.source }}">
+<input type="hidden" name="subtitle_id" value="{{ entry.id }}">
+<input type="hidden" name="language" value="{{ entry.language }}">
+<input type="hidden" name="release_name" value="{{ entry.name|truncate(250) if entry.name else 'N/A' }}">
+<input type="hidden" name="uploader" value="{{ entry.uploader or 'N/A' }}">
+<input type="hidden" name="ai_translated" value="{{ 'true' if entry.ai else 'false' }}">
+{% endmacro %}
+
+{% macro row(entry, hidden=false) %}
+<li class="{{ 'is-own' if entry.own }}" data-source="{{ 'community' if entry.community else entry.source }}"{% if hidden %} hidden{% endif %}>
+    <div class="row-body">
+        <div class="names">{{ details(entry) }}</div>
+        <div class="row-actions">
+            {% if entry.can_delete %}
+            {{ delete_button(url_for('subtitles.delete_subtitle', subtitle_id=entry.id), _('Delete Subtitle'), _('Are you sure you want to delete this subtitle? This action cannot be undone.'), activity.id) }}
+            {% endif %}
+            {% if entry.community %}
+            <form action="{{ url_for('subtitles.select_subtitle', activity_id=activity.id, subtitle_id=entry.id) }}" method="POST">
+                {{ csrf() }}
+            {% else %}
+            <form action="{{ url_for('providers.select_provider_subtitle', activity_id=activity.id) }}" method="POST">
+                {{ csrf() }}
+                {{ provider_fields(entry) }}
+                <input type="hidden" name="hash_match" value="{{ 'true' if entry.match == 'fits' else 'false' }}">
+            {% endif %}
+                <button type="submit" class="btn btn-outline-primary"><i class="fas fa-check" aria-hidden="true"></i>{{ _('Select') }}</button>
+            </form>
         </div>
     </div>
-    
-    <div class="col-md-8">
-        <div class="card shadow-sm mb-4">
-            <div class="card-header bg-dark text-white">
-                <h2 class="mb-0">
-                    {% if metadata and metadata.display_title %}
-                    {{ metadata.display_title }}
-                    {% else %}
-                    {{ activity.content_id }}
-                    {% endif %}
-                </h2>
-            </div>
-            {% if metadata and metadata.overview %}
-            <div class="card-body">
-                <h5>{{ _('Overview') }}</h5>
-                <p>{{ metadata.overview }}</p>
-            </div>
+</li>
+{% endmacro %}
+
+{% macro choice(entry, language) %}
+<section class="panel choice" aria-label="{{ _('Selected Subtitles') }}">
+    <div class="page-head">
+        <div>
+            {% if user.return_all_results %}
+            <h2>{{ _('First in the list in Nuvio/Stremio') }}</h2>
+            <span class="muted small-text">{{ _('The others are in the list below them.') }}</span>
+            {% else %}
+            <h2>{{ _('Nuvio/Stremio will show these subtitles') }}</h2>
             {% endif %}
         </div>
-        
-        {# Community Subtitles Section #}
-        <div class="card shadow-sm mb-4">
-            <div class="card-header d-flex justify-content-between align-items-center">
-                <h5 class="mb-0">{{ _('Community Subtitles') }}</h5>
-                <div class="text-end d-flex gap-2 justify-content-end">
-                    {% if has_any_user_selection %}
-                        <form method="POST" action="{{ url_for('subtitles.reset_selection', activity_id=activity.id) }}" class="d-inline-block">
-                            <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
-                            <button type="submit" class="btn btn-sm btn-outline-danger" onclick="return confirm('Are you sure you want to reset ALL your subtitle selections for this content?')">
-                                <i class="fas fa-times me-1"></i><span class="d-none d-md-inline">{{ _('Reset All Selections') }}</span><span class="d-md-none">{{ _('Reset') }}</span></button>
-                        </form>
-                    {% endif %}
-                    <a href="{{ url_for('upload.upload_page', activity_id=activity.id) }}" class="btn btn-sm btn-success d-inline-block">
-                        <i class="fas fa-upload me-1"></i><span class="d-none d-md-inline">{{ _('Upload New') }}</span><span class="d-md-none">{{ _('Upload') }}</span></a>
-                </div>
-            </div>
-            <div class="card-body p-0">
-                {# Display Active Subtitle (either local or OpenSubtitle) for each preferred language #}
-                {% for lang_code in preferred_languages %}
-                    {% set active_details = active_details_by_lang.get(lang_code) %}
-                    {% set active_subtitle = active_details.active_subtitle if active_details else none %}
-                    {% set active_provider_details = active_details.active_provider_details if active_details else none %}
-                    {% set user_selection = active_details.user_selection if active_details else none %}
-                    {% set user_vote_value = active_details.user_vote_value if active_details else none %}
-                    {% set auto_selected = active_details.auto_selected if active_details else false %}
-
-                    <div class="list-group list-group-flush">
-                        <h6 class="list-group-item bg-light d-flex justify-content-between align-items-center">
-                            <span><strong>{{ LANGUAGE_FLAGS.get(lang_code, '') }} {{ _('Currently Selected') }} ({{ LANGUAGE_DICT.get(lang_code, lang_code) }})</strong></span>
-                            <div class="text-nowrap">
-                                {% if active_subtitle %}
-                                    {% if auto_selected %}
-                                    <span class="badge bg-info ms-1">{{ _('Auto Selected') }}</span>
-                                    {% else %}
-                                    <span class="badge bg-success ms-1">{{ _('User Selected') }}</span>
-                                    {% endif %}
-                                {% elif active_provider_details %}
-                                    <span class="badge bg-warning ms-1">{{ _('Provider') }}</span>
-                                    {% if auto_selected %}
-                                    <span class="badge bg-info ms-1">{{ _('Auto Selected') }}</span>
-                                    {% else %}
-                                    <span class="badge bg-success ms-1">{{ _('User Selected') }}</span>
-                                    {% endif %}
-                                {% endif %}
-                            </div>
-                        </h6>
-                        {% if active_subtitle %}
-                            <div class="list-group-item active-subtitle">
-                                {{ render_subtitle_item(active_subtitle, user_votes, user_selection, activity.id, activity.video_hash, current_user, LANGUAGE_DICT, is_active_subtitle=true, get_provider=get_provider) }}
-                            </div>
-                        {% elif active_provider_details %}
-                            <div class="list-group-item active-subtitle">
-                                {% set provider_result = namespace(
-                                    provider_name=active_provider_details.provider_name,
-                                    subtitle_id=active_provider_details.subtitle_id or active_provider_details.details.file_id|string,
-                                    language=lang_code,
-                                    release_name=active_provider_details.release_name,
-                                    uploader=active_provider_details.uploader,
-                                    ai_translated=active_provider_details.ai_translated,
-                                    rating=active_provider_details.rating if active_provider_details.rating else None,
-                                    download_count=active_provider_details.download_count if active_provider_details.download_count else None,
-                                    hearing_impaired=active_provider_details.hearing_impaired if active_provider_details.hearing_impaired else False,
-                                    metadata={'hash_match': active_provider_details.moviehash_match or active_provider_details.hash_match, 'url': active_provider_details.url}
-                                ) %}
-                                {{ render_provider_subtitle_item(activity, provider_result, lang_code, active_provider_details, LANGUAGE_DICT, is_active_selection=true, get_provider=get_provider) }}
-                            </div>
-                        {% else %}
-                            <div class="p-3 text-muted">
-                                <small>{{ _('No subtitle selected for this language.') }}</small>
-                            </div>
-                        {% endif %}
-                    </div>
-                {% endfor %} {# End loop for preferred_languages for "Currently Selected" #}
-
-                {# Display aggregated available subtitles #}
-                {% if all_subs_matching_hash %}
-                <div class="card shadow-sm mt-3 mx-2">
-                    <div class="card-header">
-                        <h6 class="mb-0">Subtitles Matching Video Hash ({{ preferred_languages_display }})</h6>
-                    </div>
-                    <div class="list-group list-group-flush">
-                        {% for subtitle in all_subs_matching_hash %}
-                            {{ render_subtitle_item(subtitle, user_votes, user_selection, activity.id, activity.video_hash, current_user, LANGUAGE_DICT, is_active_subtitle=(active_details_by_lang.get(subtitle.language) and active_details_by_lang.get(subtitle.language).active_subtitle and active_details_by_lang.get(subtitle.language).active_subtitle.id == subtitle.id), get_provider=get_provider) }}
-                        {% endfor %}
-                    </div>
-                </div>
-                {% endif %}
-                
-                {% if all_subs_no_hash %}
-                <div class="card shadow-sm mt-3 mx-2">
-                    <div class="card-header">
-                        <h6 class="mb-0">General Subtitles (No Hash, {{ preferred_languages_display }})</h6>
-                     </div>
-                    <div class="list-group list-group-flush">
-                        {% for subtitle in all_subs_no_hash %}
-                            {{ render_subtitle_item(subtitle, user_votes, user_selection, activity.id, activity.video_hash, current_user, LANGUAGE_DICT, is_active_subtitle=(active_details_by_lang.get(subtitle.language) and active_details_by_lang.get(subtitle.language).active_subtitle and active_details_by_lang.get(subtitle.language).active_subtitle.id == subtitle.id), get_provider=get_provider) }}
-                        {% endfor %}
-                    </div>
-                </div>
-                {% endif %}
-                
-                {% if all_subs_other_hash %}
-                <div class="card shadow-sm mt-3 mx-2">
-                    <div class="card-header">
-                        <h6 class="mb-0">Other Subtitles (Different Hash, {{ preferred_languages_display }})</h6>
-                    </div>
-                    <div class="list-group list-group-flush">
-                        {% for subtitle in all_subs_other_hash %}
-                            {{ render_subtitle_item(subtitle, user_votes, user_selection, activity.id, activity.video_hash, current_user, LANGUAGE_DICT, is_active_subtitle=(active_details_by_lang.get(subtitle.language) and active_details_by_lang.get(subtitle.language).active_subtitle and active_details_by_lang.get(subtitle.language).active_subtitle.id == subtitle.id), get_provider=get_provider) }}
-                        {% endfor %}
-                    </div>
-                </div>
-                {% endif %}
-                
-                {% if not active_details_by_lang and not all_subs_matching_hash and not all_subs_no_hash and not all_subs_other_hash and not provider_results_by_lang %}
-                <div class="p-4 text-center">
-                    <p class="mb-3">{{ _('No community subtitles available for this content yet.') }}</p>
-                    <a href="{{ url_for('upload.upload_page', activity_id=activity.id) }}" class="btn btn-primary">
-                        <i class="fas fa-upload me-1"></i>{{ _('Be the first to upload subtitles') }}</a>
-                </div>
-                {% endif %}
-            </div>
-        </div>
-
-        {# Provider Results Section - Displayed once for all languages #}
-        <div class="card shadow-sm mb-4">
-            <div class="card-header d-flex justify-content-between align-items-center">
-                <h5 class="mb-0">{{ _('Provider Results') }}</h5>
-            </div>
-            <div class="card-body p-0">
-                <div class="list-group list-group-flush">
-                {% for lang_code, provider_results in provider_results_by_lang.items() %}
-                    {% if provider_results %}
-                        <h6 class="list-group-item bg-light mb-0"><strong>{{ LANGUAGE_FLAGS.get(lang_code, '') }} {{ LANGUAGE_DICT.get(lang_code, lang_code) }}</strong></h6>
-                            {% for provider_item in provider_results %}
-                                {% set attrs = provider_item.attributes %}
-                                {% set file = attrs.files[0] if attrs.files else none %}
-                                {% if file %}
-                                    {% set provider_result = namespace(
-                                        provider_name=provider_item.provider_name,
-                                        subtitle_id=file.file_id|string,
-                                        language=attrs.language_3letter,
-                                        release_name=file.file_name,
-                                        uploader=attrs.uploader.name if attrs.uploader else none,
-                                        download_count=attrs.download_count,
-                                        rating=attrs.ratings,
-                                        ai_translated=attrs.ai_translated or attrs.machine_translated,
-                                        hearing_impaired=attrs.hearing_impaired,
-                                        forced=attrs.forced if attrs.forced is defined else false,
-                                        metadata={'hash_match': attrs.moviehash_match, 'url': attrs.url, 'original_file_id': file.file_id}
-                                    ) %}
-                                    {% set active_details = active_details_by_lang.get(lang_code) %}
-                                    {% set active_provider_details = active_details.active_provider_details if active_details else none %}
-                                    {% set is_active = active_provider_details and active_provider_details.details.file_id|string == file.file_id|string %}
-                                    {{ render_provider_subtitle_item(activity, provider_result, lang_code, active_provider_details, LANGUAGE_DICT, is_active_selection=is_active, get_provider=get_provider) }}
-                                {% endif %}
-                            {% endfor %}
-
-                    {% endif %}
-                {% endfor %}
-                </div>
-                {% if not has_provider_results %}
-                    <div class="p-3 text-center text-muted">
-                        <p class="mb-0">{{ _('No subtitles found from providers for your criteria and preferred languages.') }} <a href="{{ url_for('main.account_settings') }}">{{ _('Configure providers in your account settings') }}</a> {{ _('to see results here.') }}</p>
-                    </div>
-                {% endif %}
-            </div>
-        </div>
-
+        {% if language.auto %}
+        <span class="choice-state choice-auto"><i class="fas fa-bolt" aria-hidden="true"></i>{{ _('Auto Selected') }}</span>
+        {% else %}
+        <span class="choice-state choice-manual"><i class="fas fa-user" aria-hidden="true"></i>{{ _('User Selected') }}</span>
+        {% endif %}
     </div>
+    <div class="row-body">
+        <div class="names">{{ details(entry, entry.can_vote) }}</div>
+        <div class="buttons">
+            {% set confirmable = entry.can_confirm or (activity.video_hash and not entry.community and entry.match != 'fits') %}
+            {% if entry.can_vote or confirmable or entry.can_delete %}
+            <div class="choice-actions">
+            {% if entry.can_vote %}{{ vote_buttons(entry.id, entry.votes, entry.vote) }}{% endif %}
+            {% if confirmable %}
+            {% if entry.community and entry.match == 'other' %}
+            <form action="{{ url_for('subtitles.mark_compatible_hash', subtitle_id=entry.id) }}" method="POST">
+                <input type="hidden" name="target_video_hash" value="{{ activity.video_hash }}">
+                <input type="hidden" name="activity_id" value="{{ activity.id }}">
+            {% elif entry.community %}
+            <form action="{{ url_for('subtitles.link_subtitle_to_hash', activity_id=activity.id, subtitle_id=entry.id) }}" method="POST">
+            {% else %}
+            <form action="{{ url_for('providers.link_provider_subtitle', activity_id=activity.id) }}" method="POST">
+                {{ provider_fields(entry) }}
+                <input type="hidden" name="url" value="{{ entry.url }}">
+            {% endif %}
+                {{ csrf() }}
+                <button type="submit" class="btn btn-outline-warning" title="{{ _('Link this subtitle to the current video version for the community') }}"><i class="fas fa-link" aria-hidden="true"></i>{{ _('They fit my file') }}</button>
+            </form>
+            {% endif %}
+            {% if entry.can_delete %}
+            {{ delete_button(url_for('subtitles.delete_subtitle', subtitle_id=entry.id), _('Delete Subtitle'), _('Are you sure you want to delete this subtitle? This action cannot be undone.'), activity.id) }}
+            {% endif %}
+            </div>
+            {% endif %}
+            <div class="choice-actions">
+            <a class="btn btn-outline-info" href="{{ url_for('subtitles.download_subtitle', subtitle_id=entry.id) if entry.community else url_for('subtitles.download_provider_subtitle', provider_name=entry.source, subtitle_id=entry.id|b64encode) }}"><i class="fas fa-download" aria-hidden="true"></i>{{ _('Download') }}</a>
+            {% if not language.auto %}
+            <form action="{{ url_for('subtitles.reset_selection', activity_id=activity.id) }}" method="POST">
+                {{ csrf() }}
+                <input type="hidden" name="language" value="{{ language.code }}">
+                <button type="submit" class="btn btn-outline-danger"><i class="fas fa-rotate-left" aria-hidden="true"></i>{{ _('Reset choice') }}</button>
+            </form>
+            {% endif %}
+            </div>
+        </div>
+    </div>
+</section>
+{% endmacro %}
+
+{% block content %}
+{% set limit = 10 %}
+{% set upload_url = url_for('upload.upload_page', activity_id=activity.id) %}
+<div class="page" data-activity="{{ activity.id }}">
+    <section class="panel title-card" aria-label="{{ _('Content Information') }}">
+        {{ poster(title.poster, 'lg', 'w342') }}
+        <div class="names">
+            <h1>{{ heading(title) }}</h1>
+            {% set where = place(title) %}
+            {% if where %}<span>{{ where }}</span>{% endif %}
+        </div>
+        <div class="title-card-info names">
+            {% if activity.video_filename %}<span class="muted small-text">{{ _('Your file:') }} {{ activity.video_filename|sanitize_filename }}</span>{% endif %}
+            <div class="tags">
+                {{ kind_tag(activity.content_id, activity.content_type) }}
+                <span class="id-chip">{{ activity.content_id }}</span>
+                {% if activity.video_hash %}<span class="id-chip" title="{{ _('Video Hash: %(hash)s', hash=activity.video_hash) }}"><i class="fas fa-hashtag" aria-hidden="true"></i>{{ activity.video_hash }}</span>{% endif %}
+            </div>
+        </div>
+        <a href="{{ upload_url }}" class="btn btn-success btn-lg"><i class="fas fa-arrow-up-from-bracket" aria-hidden="true"></i>{{ _('Upload Subtitles') }}</a>
+    </section>
+
+    {% if languages|length > 1 %}
+    <div id="languageTabs" class="pills" role="group" aria-label="{{ _('Subtitle Language') }}">
+        {% for language in languages %}
+        <button type="button" class="pill pill-lg" data-language="{{ language.code }}" aria-pressed="{{ 'true' if loop.first else 'false' }}"><span aria-hidden="true">{{ language.flag }}</span>{{ language.name }}<span class="pill-count">{{ language.count }}</span></button>
+        {% endfor %}
+    </div>
+    {% elif not languages %}
+    <section class="panel empty">
+        <i class="fas fa-language" aria-hidden="true"></i>
+        <h2>{{ _('No languages selected') }}</h2>
+        <a href="{{ url_for('main.account_settings') }}" class="btn btn-primary"><i class="fas fa-gear" aria-hidden="true"></i>{{ _('Account Settings') }}</a>
+    </section>
+    {% endif %}
+
+    {% for language in languages %}
+    <div class="page p-0" data-language-panel="{{ language.code }}"{% if not loop.first %} hidden{% endif %}>
+        {% if language.current %}
+        {{ choice(language.current, language) }}
+        {% elif not language.count %}
+        <section class="panel empty">
+            <i class="fas fa-closed-captioning" aria-hidden="true"></i>
+            <h2>{{ _('No subtitles in this language yet') }}</h2>
+            <a href="{{ upload_url }}" class="btn btn-success"><i class="fas fa-arrow-up-from-bracket" aria-hidden="true"></i>{{ _('Be the first to upload subtitles') }}</a>
+        </section>
+        {% endif %}
+        {% if language.count or not has_providers %}
+        <section class="panel" aria-label="{{ _('Other subtitles') }}">
+            {% if language.count %}
+            <h2 class="fs-5">{{ _('Other subtitles') }}</h2>
+            {% endif %}
+            {% if (language.community and language.sources) or language.sources|length > 1 %}
+            <div class="pills" role="group" aria-label="{{ _('Source') }}">
+                <button type="button" class="pill" data-filter="" aria-pressed="true">{{ _('All') }}</button>
+                {% if language.community %}<button type="button" class="pill" data-filter="community" aria-pressed="false">{{ _('Community') }}</button>{% endif %}
+                {% for source in language.sources %}
+                <button type="button" class="pill" data-filter="{{ source }}" aria-pressed="false">{{ get_provider(source).display_name if get_provider(source) else source|capitalize }}</button>
+                {% endfor %}
+            </div>
+            {% endif %}
+            {% if language.count %}
+            <div class="group" data-group="community">
+                <h3>{{ _('Community') }} <span class="title-year">{{ language.community|length }}</span></h3>
+                {% if language.community %}
+                <ul class="rows plain-list">
+                    {% for entry in language.community %}{{ row(entry) }}{% endfor %}
+                </ul>
+                {% else %}
+                <p class="muted">{{ _('The community has not added any other subtitles here yet.') }} <a href="{{ upload_url }}">{{ _('Add yours') }}</a></p>
+                {% endif %}
+            </div>
+            {% endif %}
+            <div class="group" data-group="providers">
+                <h3>{{ _('Providers') }} <span class="title-year" data-total>{{ language.providers|length }}</span></h3>
+                {% if language.providers %}
+                <ul class="rows plain-list" data-limit="{{ limit }}">
+                    {% for entry in language.providers %}{{ row(entry, loop.index > limit) }}{% endfor %}
+                </ul>
+                <button type="button" class="btn btn-outline-primary" data-more="{{ _('Show the rest ({n})') }}"{% if language.providers|length <= limit %} hidden{% endif %}><i class="fas fa-chevron-down" aria-hidden="true"></i><span>{{ _('Show the rest ({n})').format(n=language.providers|length - limit) }}</span></button>
+                {% elif not has_providers %}
+                <p class="muted">{{ _('You have no connected providers.') }} <a href="{{ url_for('main.account_settings') }}">{{ _('Configure providers in your account settings') }}</a></p>
+                {% else %}
+                <p class="muted">{{ _('No subtitles found from providers for your criteria and preferred languages.') }}</p>
+                {% endif %}
+            </div>
+        </section>
+        {% endif %}
+    </div>
+    {% endfor %}
 </div>
-<script src="{{ url_for('static', filename='js/utils.js') }}?v={{ js_versions['utils.js'] }}"></script>
-<script src="{{ url_for('static', filename='js/voting.js') }}?v={{ js_versions['voting.js'] }}"></script>
-<script>
-    document.addEventListener('DOMContentLoaded', function() {
-    document.querySelectorAll('.poster-wrapper').forEach(function(wrapper) {
-        const img = wrapper.querySelector('.poster-image');
-        const fallback = wrapper.querySelector('.poster-fallback');
-        const posterUrl = wrapper.dataset.poster;
+{% endblock %}
 
-        if (posterUrl) {
-            img.src = posterUrl;
-
-            img.onload = function() {
-                this.classList.add('loaded');
-                fallback.classList.add('hidden');
-            };
-
-            img.onerror = function() {
-                this.style.display = 'none';
-            };
-        } else {
-            img.style.display = 'none';
-        }
-    });
-
-    // Handle pulsating effect for matching subtitle pairs
-    document.querySelectorAll('.list-group-item[data-language]').forEach(item => {
-        item.addEventListener('mouseover', function() {
-            const hoveredLang = this.dataset.language;
-            const hoveredSubtitleId = this.dataset.subtitleId;
-            const hoveredOpensubFileId = this.dataset.opensubFileId;
-
-            document.querySelectorAll('.list-group-item[data-language]').forEach(potentialMatch => {
-                if (potentialMatch.dataset.language === hoveredLang) {
-                    let isMatch = false;
-                    if (hoveredSubtitleId && potentialMatch.dataset.subtitleId === hoveredSubtitleId) {
-                        isMatch = true;
-                    } else if (hoveredOpensubFileId && potentialMatch.dataset.opensubFileId === hoveredOpensubFileId) {
-                        isMatch = true;
-                    }
-
-                    if (isMatch) {
-                        potentialMatch.classList.add('highlighted');
-                    }
-                }
-            });
-        });
-
-        item.addEventListener('mouseout', function() {
-            document.querySelectorAll('.list-group-item.highlighted').forEach(highlightedItem => {
-                highlightedItem.classList.remove('highlighted');
-            });
-        });
-    });
-        initVoting('{{ csrf_token() }}', '{{ url_for("subtitles.vote_subtitle", subtitle_id="SUBTITLE_ID", vote_type="VOTE_TYPE") }}', {
-            removed: '{{ _("Vote removed.") }}',
-            recorded: '{{ _("Vote recorded.") }}',
-            updated: '{{ _("Vote updated.") }}',
-            error: '{{ _("Error processing vote.") }}'
-        });
-});
-</script>
+{% block scripts %}
+{{ super() }}
+<script src="{{ url_for('static', filename='js/content.js') }}?v={{ js_versions['content.js'] }}"></script>
+{{ voting_script() }}
 {% endblock %}

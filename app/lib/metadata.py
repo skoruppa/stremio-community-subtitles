@@ -349,6 +349,37 @@ def display_title(meta, fallback):
     return f"{title} ({meta['year']})" if meta.get('year') else title
 
 
+_ANIME_IDS = ('kitsu:', 'mal:', 'anilist:', 'anidb:')
+_EPISODE_TITLE = re.compile(r'(?P<name>.+?) (?:S\d+E\d+ - (?P<title>.+)|- Ep \d+ - (?P<anime_title>.+)|- Episode \d+)')
+
+
+def content_kind(content_id, content_type):
+    return 'anime' if content_id.startswith(_ANIME_IDS) else content_type
+
+
+def _place_from_id(content_id):
+    parts = content_id.split(':')
+    numbers = [int(part) for part in parts[1 if content_id.startswith('tt') else 2:] if part.isdigit()]
+    if len(numbers) >= 2:
+        return numbers[0], numbers[1]
+    return None, numbers[0] if numbers else None
+
+
+def title_parts(meta, content_id):
+    if not meta or not meta.get('title'):
+        season, episode = _place_from_id(content_id)
+        return {'name': content_id, 'year': None, 'poster': None, 'season': season, 'episode': episode, 'episode_title': None}
+    name, episode_title = meta['title'], None
+    found = _EPISODE_TITLE.fullmatch(name) if meta.get('episode') is not None else None
+    if found:
+        name = found['name']
+        episode_title = found['title'] or found['anime_title']
+    return {
+        'name': name, 'year': meta.get('year'), 'poster': meta.get('poster_url'),
+        'season': meta.get('season'), 'episode': meta.get('episode'), 'episode_title': episode_title
+    }
+
+
 async def get_metadata_batch(content_types):
     results = await asyncio.gather(
         *[get_metadata(content_id, content_type) for content_id, content_type in content_types.items()],

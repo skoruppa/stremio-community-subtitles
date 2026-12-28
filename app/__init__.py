@@ -102,11 +102,11 @@ def create_app():
     _static_versions = {}
     css_path = os.path.join(app.static_folder, 'css', 'style.css')
     _static_versions['css'] = int(os.path.getmtime(css_path)) if os.path.exists(css_path) else 0
-    js_files = ['utils.js', 'account_settings.js', 'voting.js', 'upload.js']
-    _static_versions['js'] = {}
-    for js_file in js_files:
-        js_path = os.path.join(app.static_folder, 'js', js_file)
-        _static_versions['js'][js_file] = int(os.path.getmtime(js_path)) if os.path.exists(js_path) else 0
+    js_folder = os.path.join(app.static_folder, 'js')
+    _static_versions['js'] = {
+        js_file: int(os.path.getmtime(os.path.join(js_folder, js_file)))
+        for js_file in os.listdir(js_folder) if js_file.endswith('.js')
+    }
 
     from .routes.auth import auth_bp
     from .routes.main import main_bp
@@ -182,8 +182,16 @@ def create_app():
 
     # Register custom Jinja filters
     from .routes.utils import sanitize_filename
-    from .lib.metadata import resize_poster
+    from .lib.metadata import content_kind, resize_poster, title_parts
+    from .languages import LANGUAGE_DICT
+    from .providers.registry import ProviderRegistry
     app.jinja_env.filters['poster'] = resize_poster
+    app.jinja_env.filters['language_name'] = lambda code: LANGUAGE_DICT.get(code, code)
+    app.jinja_env.globals.update(
+        content_kind=content_kind, title_parts=title_parts,
+        get_provider=ProviderRegistry.get, get_all_providers=ProviderRegistry.get_all,
+        css_version=_static_versions['css'], js_versions=_static_versions['js']
+    )
     app.jinja_env.filters['sanitize_filename'] = lambda s: sanitize_filename(s) or ''
     
     import base64
@@ -199,20 +207,6 @@ def create_app():
             'registration_enabled': not app.config.get('DISABLE_REGISTRATION', False),
         }
 
-    @app.context_processor
-    def inject_providers():
-        try:
-            from .providers.registry import ProviderRegistry
-            return {
-                'get_all_providers': ProviderRegistry.get_all,
-                'get_provider': ProviderRegistry.get
-            }
-        except:
-            return {
-                'get_all_providers': lambda: [],
-                'get_provider': lambda x: None
-            }
-    
     @app.context_processor
     async def inject_user():
         from quart_auth import current_user
@@ -276,8 +270,6 @@ def create_app():
             'language_map': lang_map,
             'current_language': current_lang,
             'supported_languages': _available_languages,
-            'css_version': _static_versions.get('css', 0),
-            'js_versions': _static_versions.get('js', {}),
         }
 
     return app

@@ -37,7 +37,8 @@ class SubtitleDBProvider(BaseSubtitleProvider):
 
     name = 'subtitledb'
     display_name = 'TheSubtitleDB'
-    badge_color = 'info'
+    badge_color = '#e07b39'
+    badge_text_color = '#1a1a1a'
     requires_auth = False
     supports_search = True
     supports_hash_matching = False

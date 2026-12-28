@@ -3,25 +3,25 @@
 {% block title %}{{ _('Upload Subtitles') }} - {{ super() }}{% endblock %}
 
 {% block content %}
-<div id="upload" class="upload">
-    <div class="mb-4">
+<div id="upload" class="page upload">
+    <div>
         <h1 class="mb-1">{{ _('Upload Subtitles') }}</h1>
-        <p class="upload-muted fs-5 mb-0">{{ _('Find the title, then add one file or an archive with the whole season.') }}</p>
+        <p class="muted fs-5 mb-0">{{ _('Find the title, then add one file or an archive with the whole season.') }}</p>
     </div>
     <noscript><div class="alert alert-warning">{{ _('This page needs JavaScript.') }}</div></noscript>
 
-    <section id="uploadSearch" class="upload-card" aria-label="{{ _('Choose a title') }}" {% if start %}hidden{% endif %}>
+    <section id="uploadSearch" class="panel" aria-label="{{ _('Choose a title') }}" {% if start %}hidden{% endif %}>
         <label for="uploadQuery" class="fw-semibold">{{ _('What are these subtitles for?') }}</label>
         <div class="upload-query">
             <i class="fas fa-magnifying-glass" aria-hidden="true"></i>
             <input id="uploadQuery" type="search" class="form-control" autocomplete="off" maxlength="200" placeholder="{{ _('Title, ID or link from IMDb or Kitsu') }}">
             <span id="uploadSearching" class="spinner-border spinner-border-sm" aria-hidden="true" hidden></span>
         </div>
-        <div id="uploadFilters" class="d-flex flex-wrap gap-2" role="group" aria-label="{{ _('Type') }}">
-            <button type="button" class="upload-filter" data-kind="all" aria-pressed="true">{{ _('All') }}</button>
-            <button type="button" class="upload-filter" data-kind="movie" aria-pressed="false">{{ _('Movies') }}</button>
-            <button type="button" class="upload-filter" data-kind="series" aria-pressed="false">{{ _('TV series') }}</button>
-            <button type="button" class="upload-filter" data-kind="anime" aria-pressed="false">{{ _('Anime') }}</button>
+        <div id="uploadFilters" class="pills" role="group" aria-label="{{ _('Type') }}">
+            <button type="button" class="pill" data-kind="all" aria-pressed="true">{{ _('All') }}</button>
+            <button type="button" class="pill" data-kind="movie" aria-pressed="false">{{ _('Movies') }}</button>
+            <button type="button" class="pill" data-kind="series" aria-pressed="false">{{ _('TV series') }}</button>
+            <button type="button" class="pill" data-kind="anime" aria-pressed="false">{{ _('Anime') }}</button>
         </div>
         <div id="uploadRecent" class="upload-divided" hidden>
             <h2 class="h6 mb-3">{{ _('Recently watched') }}</h2>
@@ -31,26 +31,26 @@
         <p id="uploadMessage" class="upload-divided mb-0" role="status" hidden></p>
     </section>
 
-    <section id="uploadTitle" class="upload-card upload-title" aria-label="{{ _('Chosen title') }}" hidden></section>
+    <section id="uploadTitle" class="panel title-card" aria-label="{{ _('Chosen title') }}" hidden></section>
 
     <label id="uploadDrop" class="upload-drop" hidden>
         <i class="fas fa-arrow-up-from-bracket" aria-hidden="true"></i>
         <span id="uploadDropTitle" class="h4 mb-0"></span>
-        <span id="uploadDropHint" class="upload-muted"></span>
+        <span id="uploadDropHint" class="muted"></span>
         <input id="uploadFiles" type="file" class="visually-hidden" multiple accept="{% for ext in extensions %}.{{ ext }},{% endfor %}.zip,.rar">
-        <span class="btn btn-primary btn-lg mt-2"><span id="uploadReading" class="spinner-border spinner-border-sm me-2" aria-hidden="true" hidden></span>{{ _('Choose files') }}</span>
-        <span class="upload-muted small">{{ extensions|join(', ')|upper }}, ZIP, RAR, {{ _('up to %(size)s MB', size=max_bytes // 1048576) }}</span>
+        <span class="btn btn-primary btn-lg mt-2"><span id="uploadReading" class="spinner-border spinner-border-sm" aria-hidden="true" hidden></span><i class="fas fa-folder-open" aria-hidden="true"></i>{{ _('Choose files') }}</span>
+        <span class="muted small">{{ extensions|join(', ')|upper }}, ZIP, RAR, {{ _('up to %(size)s MB', size=max_bytes // 1048576) }}</span>
     </label>
     <div id="uploadErrors" class="alert alert-warning mb-0" role="alert" hidden></div>
 
     <form id="uploadForm" class="upload-work" novalidate hidden>
-        <section id="uploadMatch" class="upload-card" aria-label="{{ _('Files') }}">
-            <div class="d-flex flex-wrap align-items-center justify-content-between gap-2">
-                <div class="upload-names">
+        <section id="uploadMatch" class="panel" aria-label="{{ _('Files') }}">
+            <div class="page-head">
+                <div class="names">
                     <h2 id="uploadArchive" class="h5 mb-0"></h2>
-                    <span id="uploadSummary" class="upload-muted"></span>
+                    <span id="uploadSummary" class="muted"></span>
                 </div>
-                <button id="uploadChangeFiles" type="button" class="btn btn-outline-secondary">{{ _('Change file') }}</button>
+                <button id="uploadChangeFiles" type="button" class="btn btn-outline-warning"><i class="fas fa-rotate" aria-hidden="true"></i>{{ _('Change file') }}</button>
             </div>
             <div id="uploadMovieFile" hidden>
                 <label for="uploadMovieSelect" class="form-label fw-semibold">{{ _('Which file?') }}</label>
@@ -69,7 +69,7 @@
             </div>
         </section>
 
-        <section id="uploadDetails" class="upload-card" aria-label="{{ _('Details') }}">
+        <section id="uploadDetails" class="panel" aria-label="{{ _('Details') }}">
             <h2 class="h5 mb-0">{{ _('Details') }}</h2>
             <div class="upload-fields">
                 <div>
@@ -126,22 +126,22 @@
                     </div>
                 </div>
             </details>
-            <button id="uploadSubmit" type="submit" class="btn btn-primary btn-lg"><span id="uploadSending" class="spinner-border spinner-border-sm me-2" aria-hidden="true" hidden></span><span id="uploadSubmitLabel"></span></button>
-            <p id="uploadSkipped" class="upload-warning mb-0" hidden></p>
+            <button id="uploadSubmit" type="submit" class="btn btn-success btn-lg"><i class="fas fa-arrow-up-from-bracket" aria-hidden="true"></i><span id="uploadSending" class="spinner-border spinner-border-sm" aria-hidden="true" hidden></span><span id="uploadSubmitLabel"></span></button>
+            <p id="uploadSkipped" class="warning mb-0" hidden></p>
         </section>
     </form>
 
-    <section id="uploadDone" class="upload-card upload-done" role="status" hidden>
+    <section id="uploadDone" class="panel empty upload-done" role="status" hidden>
         <i id="uploadDoneIcon" class="fas" aria-hidden="true"></i>
         <h2 id="uploadDoneTitle" class="h3 mb-0"></h2>
-        <p id="uploadDoneText" class="upload-muted mb-0"></p>
+        <p id="uploadDoneText" class="muted mb-0"></p>
         <ul id="uploadFailed" class="upload-failed" hidden></ul>
         <div class="d-flex flex-wrap justify-content-center gap-2 mt-2">
-            <button id="uploadAgain" type="button" class="btn btn-primary btn-lg"></button>
+            <button id="uploadAgain" type="button" class="btn btn-success"><i class="fas fa-plus" aria-hidden="true"></i><span id="uploadAgainLabel"></span></button>
             {% if start and start.back %}
-            <a id="uploadBack" href="{{ start.back }}" class="btn btn-outline-secondary btn-lg">{{ _('Back to Content') }}</a>
+            <a id="uploadBack" href="{{ start.back }}" class="btn btn-outline-info"><i class="fas fa-arrow-left" aria-hidden="true"></i>{{ _('Back to Content') }}</a>
             {% endif %}
-            <button id="uploadOther" type="button" class="btn btn-outline-secondary btn-lg">{{ _('Another title') }}</button>
+            <button id="uploadOther" type="button" class="btn btn-outline-primary"><i class="fas fa-magnifying-glass" aria-hidden="true"></i>{{ _('Another title') }}</button>
         </div>
     </section>
 </div>
@@ -202,7 +202,7 @@
         'added': _('Added: {n}'),
         'existing': _('Already in the database: {n}'),
         'notAdded': _('Not added: {n}'),
-        'selected': _('They are already selected on your account, so Stremio will show them next time you play it.'),
+        'selected': _('They are already selected on your account, so Nuvio/Stremio will show them next time you play it.'),
         'notSelected': _('Subtitle uploaded, but failed to auto-select.'),
         'nextSeason': _('Upload another season'),
         'nextFile': _('Upload another file')

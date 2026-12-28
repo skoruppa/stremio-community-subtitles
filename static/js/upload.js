@@ -35,7 +35,7 @@
     };
 
     const poster = (item, size) => {
-        const box = el('span', {class: `upload-poster ${size}`, 'aria-hidden': 'true'}, el('i', {class: 'fas fa-film'}));
+        const box = el('span', {class: `poster poster-${size}`, 'aria-hidden': 'true'}, el('i', {class: 'fas fa-film'}));
         if (item.poster) {
             const image = el('img', {alt: '', decoding: 'async', onerror: () => image.remove()});
             image.src = item.poster;
@@ -51,18 +51,21 @@
 
     const heading = (item, className) => {
         const node = el('span', {class: className, text: item.name});
-        if (item.year) node.append(' ', el('span', {class: 'upload-year', text: `(${item.year})`}));
+        if (item.year) node.append(' ', el('span', {class: 'title-year', text: `(${item.year})`}));
         return node;
     };
 
     const describe = (item) => {
-        const parts = [text.kinds[item.kind]];
+        const parts = [];
         const seasons = (item.seasons || []).filter((entry) => entry.number > 0).length;
         if (seasons) parts.push(fill(text.seasons, {n: seasons}));
         if (item.episodes) parts.push(fill(text.episodes, {n: item.episodes}));
         if (item.alt) parts.push(item.alt);
         return parts.join(' \u00b7 ');
     };
+
+    const kindTag = (item) => el('span', {class: `tag tag-${item.kind}`, text: text.kinds[item.kind]});
+    const summary = (item) => el('span', {class: 'tags muted'}, kindTag(item), describe(item));
 
     const request = async (url, options = {}) => {
         let response;
@@ -93,10 +96,10 @@
         $('uploadResults').replaceChildren(...found.map((item) => el('button', {
             type: 'button', class: 'upload-result', onclick: () => pick(item, {season: results.season, episode: results.episode})
         },
-            poster(item, 'upload-poster-md'),
+            poster(item, 'md'),
             el('span', {class: 'upload-result-body'},
-                el('span', {class: 'upload-result-name'}, heading(item, 'upload-name'), el('span', {class: 'upload-muted', text: describe(item)})),
-                el('span', {class: 'upload-id', text: item.id})
+                el('span', {class: 'upload-result-name'}, heading(item, 'upload-name'), summary(item)),
+                el('span', {class: 'id-chip', text: item.id})
             )
         )));
         const empty = searching && results && !found.length;
@@ -127,10 +130,10 @@
             $('uploadRecent').querySelector('.upload-recent').replaceChildren(...recent.map((item) => el('button', {
                 type: 'button', class: 'upload-recent-item', onclick: () => pick(item, item)
             },
-                poster(item, 'upload-poster-sm'),
-                el('span', {class: 'upload-names'},
+                poster(item, 'sm'),
+                el('span', {class: 'names'},
                     heading(item, 'fw-semibold d-block'),
-                    el('span', {class: 'upload-muted', text: placeOf(item) || text.kinds[item.kind]})
+                    el('span', {class: 'muted', text: placeOf(item) || text.kinds[item.kind]})
                 )
             )));
             renderResults();
@@ -142,16 +145,16 @@
     const renderTitle = () => {
         const place = placeOf(context);
         $('uploadTitle').replaceChildren(
-            poster(title, 'upload-poster-lg'),
-            el('div', {class: 'upload-title-body'},
-                el('div', {class: 'upload-names'},
-                    el('h2', {class: 'h3 mb-1'}, heading(title, '')),
-                    el('div', {class: 'upload-muted mb-2', text: describe(title)}),
-                    place && el('div', {class: 'mb-2 fw-semibold', text: place}),
-                    el('span', {class: 'upload-id', text: title.id})
-                ),
-                el('button', {type: 'button', class: 'btn btn-outline-secondary', text: text.changeTitle, onclick: reset})
-            )
+            poster(title, 'lg'),
+            el('div', {class: 'names'},
+                el('h2', {}, heading(title, '')),
+                place && el('span', {text: place})
+            ),
+            el('div', {class: 'names title-card-info'},
+                el('span', {class: 'tags muted'}, kindTag(title), describe(title), el('span', {class: 'id-chip', text: title.id}))
+            ),
+            el('button', {type: 'button', class: 'btn btn-outline-warning', onclick: reset},
+                el('i', {class: 'fas fa-pen', 'aria-hidden': 'true'}), text.changeTitle)
         );
         show('uploadTitle', true);
         const isMovie = title.type === 'movie';
@@ -307,7 +310,7 @@
         $('uploadRows').replaceChildren(...rows.map((row) => {
             row.field = episodeField(row);
             row.note = el('div', {class: 'upload-note'});
-            row.caption = el('span', {class: 'upload-muted upload-caption'});
+            row.caption = el('span', {class: 'muted upload-caption'});
             return el('tr', {},
                 el('td', {}, el('div', {class: 'upload-file', text: row.name}), row.note),
                 el('td', {}, el('div', {class: 'upload-pick'}, picksSeason() && seasonField(row), row.field, row.caption))
@@ -344,7 +347,8 @@
                 row.note.textContent = duplicate ? text.duplicate
                     : row.key !== null ? contentId(row.key)
                     : row.otherLanguage ? text.otherLanguage : row.touched ? text.skipped : text.unknownEpisode;
-                row.note.classList.toggle('upload-warning', duplicate || unknown);
+                row.note.classList.toggle('warning', duplicate || unknown);
+                row.note.classList.toggle('is-id', row.key !== null && !duplicate);
                 row.field.classList.toggle('is-unknown', unknown);
                 const [number, episode] = (row.key ?? ':').split(':');
                 row.caption.textContent = episode ? knownEpisodes(number === '' ? null : Number(number)).get(Number(episode)) || '' : '';
@@ -479,7 +483,7 @@
         $('uploadFailed').replaceChildren(...outcome.failed.map((item) => el('li', {text: `${item.name}: ${item.error}`})));
         show('uploadFailed', outcome.failed.length > 0);
         const wholeSeason = hasSeasons() && ready.length > 1;
-        $('uploadAgain').textContent = wholeSeason ? text.nextSeason : text.nextFile;
+        $('uploadAgainLabel').textContent = wholeSeason ? text.nextSeason : text.nextFile;
         clearFiles();
         show('uploadDone', true);
         window.scrollTo({top: 0});

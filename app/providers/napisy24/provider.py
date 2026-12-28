@@ -12,7 +12,7 @@ class Napisy24Provider(BaseSubtitleProvider):
     
     name = 'napisy24'
     display_name = 'Napisy24'
-    badge_color = 'danger'
+    badge_color = '#c52f3d'
     requires_auth = False
     supports_search = True
     supports_hash_matching = True

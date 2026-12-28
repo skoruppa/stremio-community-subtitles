@@ -1,3 +1,4 @@
+{% from "_ui.html" import csrf, provider_tag %}
 {% macro render_provider_status(provider, user, is_authenticated) %}
 {#
     Renders provider connection status
@@ -5,73 +6,42 @@
     - user: Current user object
     - is_authenticated: Boolean indicating if provider is authenticated
 #}
-<div class="card mb-3">
-    <div class="card-body">
-        <div class="d-flex justify-content-between align-items-center">
-            <div>
-                <h6 class="mb-1">{{ provider.display_name }}</h6>
-                <small class="text-muted">
-                    {% if is_authenticated and provider.is_paused(user) %}
-                        <span class="badge bg-warning text-dark">
-                            <i class="fas fa-pause-circle"></i> {{ _('Paused') }}
-                        </span>
-                    {% elif is_authenticated %}
-                        <span class="badge bg-success">
-                            <i class="fas fa-check-circle"></i> {{ _('Connected') }}
-                        </span>
-                    {% else %}
-                        <span class="badge bg-secondary">
-                            <i class="fas fa-times-circle"></i> {{ _('Not Connected') }}
-                        </span>
-                    {% endif %}
-                    {% if provider.supports_hash_matching %}
-                        <span class="badge bg-info">{{ _('Hash Matching') }}</span>
-                    {% endif %}
-                </small>
-            </div>
-            <div>
-                {% if is_authenticated %}
-                    {% if provider.has_additional_settings %}
-                    <button type="button" class="btn btn-sm btn-outline-primary me-1"
-                            data-bs-toggle="modal"
-                            data-bs-target="#settingsModal{{ provider.name }}">
-                        <i class="fas fa-cog"></i><span class="d-none d-sm-inline"> {{ _('Settings') }}</span>
-                    </button>
-                    {% endif %}
-                    <form action="{{ url_for('providers.toggle_provider', provider_name=provider.name) }}" method="POST" class="d-inline">
-                        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
-                        {% if provider.is_paused(user) %}
-                        <button type="submit" class="btn btn-sm btn-outline-success me-1"
-                                title="{{ _('Search this provider again') }}">
-                            <i class="fas fa-play"></i><span class="d-none d-sm-inline"> {{ _('Resume') }}</span>
-                        </button>
-                        {% else %}
-                        <button type="submit" class="btn btn-sm btn-outline-warning me-1"
-                                title="{{ _('Stop searching this provider, keeping the connection') }}">
-                            <i class="fas fa-pause"></i><span class="d-none d-sm-inline"> {{ _('Pause') }}</span>
-                        </button>
-                        {% endif %}
-                    </form>
-                    <form action="{{ url_for('providers.disconnect_provider', provider_name=provider.name) }}" method="POST" class="d-inline">
-                        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
-                        {% set disconnect_msg = _('Disconnect from %(name)s?', name=provider.display_name) %}
-                        <button type="submit" class="btn btn-sm btn-outline-danger"
-                                onclick="return confirm('{{ disconnect_msg }}');">
-                            <i class="fas fa-unlink"></i><span class="d-none d-sm-inline"> {{ _('Disconnect') }}</span>
-                        </button>
-                    </form>
-                {% else %}
-                    <button type="button" class="btn btn-sm btn-primary"
-                            data-bs-toggle="modal"
-                            data-bs-target="#connectModal{{ provider.name }}">
-                        <i class="fas fa-link"></i><span class="d-none d-sm-inline"> {{ _('Connect') }}</span>
-                    </button>
-                {% endif %}
-            </div>
-        </div>
+{% set paused = is_authenticated and provider.is_paused(user) %}
+<li class="option flex-wrap">
+    <div class="d-flex flex-column align-items-start gap-1">
+        {{ provider_tag(provider.name) }}
+        <span class="small-text">
+            {% if paused %}<span class="warning">{{ _('Paused') }}</span>
+            {% elif is_authenticated %}<span class="connected">{{ _('Connected') }}</span>
+            {% else %}<span class="muted">{{ _('Not Connected') }}</span>{% endif %}
+            {% if provider.supports_hash_matching %}<span class="muted">&middot; {{ _('Hash Matching') }}</span>{% endif %}
+        </span>
     </div>
-</div>
+    <div class="buttons">
+        {% if is_authenticated %}
+            {% if provider.has_additional_settings %}
+            <button type="button" class="btn btn-outline-info" data-bs-toggle="modal" data-bs-target="#settingsModal{{ provider.name }}"><i class="fas fa-sliders" aria-hidden="true"></i>{{ _('Options') }}</button>
+            {% endif %}
+            <form action="{{ url_for('providers.toggle_provider', provider_name=provider.name) }}" method="POST">
+                {{ csrf() }}
+                {% if paused %}
+                <button type="submit" class="btn btn-outline-success" title="{{ _('Search this provider again') }}"><i class="fas fa-play" aria-hidden="true"></i>{{ _('Resume') }}</button>
+                {% else %}
+                <button type="submit" class="btn btn-outline-warning" title="{{ _('Stop searching this provider, keeping the connection') }}"><i class="fas fa-pause" aria-hidden="true"></i>{{ _('Pause') }}</button>
+                {% endif %}
+            </form>
+            <form action="{{ url_for('providers.disconnect_provider', provider_name=provider.name) }}" method="POST" data-confirm="{{ _('Disconnect from %(name)s?', name=provider.display_name) }}">
+                {{ csrf() }}
+                <button type="submit" class="btn btn-outline-danger"><i class="fas fa-link-slash" aria-hidden="true"></i>{{ _('Disconnect') }}</button>
+            </form>
+        {% else %}
+            <button type="button" class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#connectModal{{ provider.name }}"><i class="fas fa-link" aria-hidden="true"></i>{{ _('Connect') }}</button>
+        {% endif %}
+    </div>
+</li>
+{% endmacro %}
 
+{% macro render_provider_modals(provider, user, is_authenticated) %}
 {# Connection Modal #}
 <div class="modal fade" id="connectModal{{ provider.name }}" tabindex="-1">
     <div class="modal-dialog">
@@ -82,13 +52,13 @@
             </div>
             <form action="{{ url_for('providers.connect_provider', provider_name=provider.name) }}" method="POST">
                 <div class="modal-body">
-                    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                    {{ csrf() }}
                     {% include provider.get_settings_template() %}
                 </div>
                 <div class="modal-footer">
-                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">{{ _('Cancel') }}</button>
+                    <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">{{ _('Cancel') }}</button>
                     <button type="submit" class="btn btn-primary">
-                        <i class="fas fa-link"></i> {{ _('Connect') }}
+                        <i class="fas fa-link" aria-hidden="true"></i>{{ _('Connect') }}
                     </button>
                 </div>
             </form>
@@ -107,7 +77,7 @@
             </div>
             <form action="{{ url_for('providers.connect_provider', provider_name=provider.name) }}" method="POST">
                 <div class="modal-body">
-                    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                    {{ csrf() }}
                     {% set provider_config = (user.provider_credentials or {}).get(provider.name, {}) %}
                     
                     {% if provider.can_return_ass %}
@@ -134,9 +104,9 @@
                     {% endif %}
                 </div>
                 <div class="modal-footer">
-                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">{{ _('Cancel') }}</button>
+                    <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">{{ _('Cancel') }}</button>
                     <button type="submit" class="btn btn-primary">
-                        <i class="fas fa-save"></i> {{ _('Save') }}
+                        <i class="fas fa-floppy-disk" aria-hidden="true"></i>{{ _('Save') }}
                     </button>
                 </div>
             </form>

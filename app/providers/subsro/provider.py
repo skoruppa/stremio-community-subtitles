@@ -36,7 +36,8 @@ class SubsRoProvider(BaseSubtitleProvider):
 
     name = "subsro"
     display_name = "Subs.ro"
-    badge_color = "info"
+    badge_color = "#0dcaf0"
+    badge_text_color = "#1a1a1a"
     requires_auth = True  # API key
     supports_search = True
     supports_hash_matching = False

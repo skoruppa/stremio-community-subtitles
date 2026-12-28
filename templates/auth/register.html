@@ -1,90 +1,40 @@
 {% extends "base.html" %}
 {% from "_form_helpers.html" import render_field, render_submit_button %}
 
-{% block title %}Register - {{ super() }}{% endblock %}
-
-{% block extra_css %}
-<link rel="stylesheet" href="{{ url_for('static', filename='vendor/bootstrap-select-1.14.0-beta2/bootstrap-select.min.css') }}">
-{% endblock %}
+{% block title %}{{ _('Create an Account') }} - {{ super() }}{% endblock %}
 
 {% block content %}
-<div class="row justify-content-center">
-    <div class="col-md-8 col-lg-6">
-        <div class="card shadow-sm">
-            <div class="card-header bg-success text-white">
-                <h4 class="mb-0">{{ _('Create an Account') }}</h4>
-            </div>
-            <div class="card-body">
-                <form method="POST" action="{{ url_for('auth.register') }}" novalidate>
-                    {{ form.hidden_tag() }}
-                    
-                    {{ render_field(form.username) }}
-                    {{ render_field(form.email) }}
-                    {{ render_field(form.password) }}
-                    {{ render_field(form.password2) }}
-                    {{ render_field(form.preferred_languages) }}
-                    
-                    {{ render_submit_button(form.submit) }}
-                </form>
-                
-                <div class="mt-3 text-center">
-                    <p>
-                        {{ _("Already have an account?") }} <a href="{{ url_for('auth.login') }}">{{ _('Login here') }}</a>
-                    </p>
-                </div>
-            </div>
-        </div>
-    </div>
-</div>
-
-<div class="row mt-4">
-    <div class="col-md-8 offset-md-2">
-        <div class="card">
-            <div class="card-header">
-                <h5 class="mb-0">{{ _('Why Register?') }}</h5>
-            </div>
-            <div class="card-body">
-                <ul class="list-group list-group-flush">
-                    <li class="list-group-item">
-                        <i class="fas fa-check-circle text-success me-2"></i>
-                        {{ _("Get your personal Stremio addon installation link") }}
-                    </li>
-                    <li class="list-group-item">
-                        <i class="fas fa-check-circle text-success me-2"></i>
-                        {{ _("Upload and share subtitles with the community") }}
-                    </li>
-                    <li class="list-group-item">
-                        <i class="fas fa-check-circle text-success me-2"></i>
-                        {{ _("Vote on subtitle quality to help others find the best translations") }}
-                    </li>
-                    <li class="list-group-item">
-                        <i class="fas fa-check-circle text-success me-2"></i>
-                        {{ _("Track your subtitle history and contributions") }}
-                    </li>
-                </ul>
-            </div>
-        </div>
-    </div>
+<div class="columns signup auth">
+    <section class="panel column-main">
+        <h1>{{ _('Create an Account') }}</h1>
+        <form method="POST" action="{{ url_for('auth.register') }}" novalidate>
+            {{ form.hidden_tag() }}
+            {{ render_field(form.username, _('Others see it next to your subtitles.'), autocomplete='username') }}
+            {{ render_field(form.email, _('We will send a link there to confirm your account.'), type='email', autocomplete='email') }}
+            {{ render_field(form.password, _('Use at least 8 characters'), autocomplete='new-password') }}
+            {{ render_field(form.password2, autocomplete='new-password') }}
+            {{ render_field(form.preferred_languages, _('We search for subtitles in these languages for every video.'), size=8, **{'data-languages': _('Add a language'), 'data-remove': _('Remove {name}')}) }}
+            {{ render_submit_button(form.submit, 'user-plus', 'success') }}
+        </form>
+        <p>{{ _("Already have an account?") }} <a href="{{ url_for('auth.login') }}">{{ _('Login here') }}</a></p>
+    </section>
+    <section class="panel">
+        <h2>{{ _('Why Register?') }}</h2>
+        <ul class="check-list plain-list small-text">
+            {% for benefit in [
+                _('Get your personal Nuvio/Stremio addon installation link'),
+                _('Upload and share subtitles with the community'),
+                _('Vote on subtitle quality to help others find the best translations'),
+                _('Track your subtitle history and contributions')
+            ] %}
+            <li><i class="fas fa-check" aria-hidden="true"></i><span>{{ benefit }}</span></li>
+            {% endfor %}
+        </ul>
+    </section>
 </div>
 {% endblock %}
 
 {% block scripts %}
 {{ super() }}
-<script src="{{ url_for('static', filename='vendor/jquery-3.6.0/jquery.min.js') }}"></script>
-<script src="{{ url_for('static', filename='vendor/bootstrap-select-1.14.0-beta2/bootstrap-select.min.js') }}"></script>
-<script>
-    document.addEventListener('DOMContentLoaded', function() {
-        // Initialize Bootstrap-select for the preferred_languages field
-        // Ensure the select element has the ID 'preferred_languages'
-        var preferredLanguagesSelect = document.getElementById('preferred_languages');
-        if (preferredLanguagesSelect) {
-            // Check if selectpicker function exists (meaning the library loaded)
-            if (typeof $(preferredLanguagesSelect).selectpicker === 'function') {
-                $(preferredLanguagesSelect).selectpicker();
-            } else {
-                console.warn('Bootstrap-select library not loaded or selectpicker function not found.');
-            }
-        }
-    });
-</script>
+<script src="{{ url_for('static', filename='js/languages.js') }}?v={{ js_versions['languages.js'] }}"></script>
 {% endblock %}

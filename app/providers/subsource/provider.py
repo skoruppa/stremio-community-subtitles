@@ -67,7 +67,7 @@ LANGUAGE_MAP = {
 class SubSourceProvider(BaseSubtitleProvider):
     name = 'subsource'
     display_name = 'SubSource'
-    badge_color = 'primary'
+    badge_color = '#7647cc'
     requires_auth = True
     supports_search = True
     supports_hash_matching = False

@@ -28,7 +28,8 @@ class BaseSubtitleProvider(ABC):
     
     name: str = None
     display_name: str = None
-    badge_color: str = 'primary'
+    badge_color: str = '#5c6672'
+    badge_text_color: str = '#ffffff'
     requires_auth: bool = True
     supports_search: bool = True
     supports_hash_matching: bool = True

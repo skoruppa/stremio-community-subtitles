@@ -1,0 +1,75 @@
+{% macro csrf() %}<input type="hidden" name="csrf_token" value="{{ csrf_token() }}">{% endmacro %}
+
+{% macro poster(url, size, width='w154') %}
+<span class="poster poster-{{ size }}" aria-hidden="true"><i class="fas fa-film"></i>{% if url %}<img src="{{ url|poster(width) }}" alt="" loading="lazy" decoding="async" onerror="this.remove()">{% endif %}</span>
+{% endmacro %}
+
+{% macro heading(title) %}{{ title.name }}{% if title.year %} <span class="title-year">({{ title.year }})</span>{% endif %}{% endmacro %}
+
+{% macro place(title) %}
+{%- if title.episode is not none -%}
+    {%- if title.season is not none -%}
+        {{ _('Season {season}, episode {episode}').format(season=title.season, episode=title.episode) }}
+    {%- else -%}
+        {{ _('Episode {episode}').format(episode=title.episode) }}
+    {%- endif -%}
+    {%- if title.episode_title %}: {{ title.episode_title }}{% endif -%}
+{%- elif title.season is not none -%}
+    {{ _('Season {season}').format(season=title.season) }}
+{%- endif -%}
+{% endmacro %}
+
+{% macro kind_tag(content_id, content_type) %}
+{% set kind = content_kind(content_id, content_type) %}
+<span class="tag tag-{{ kind }}">{% if kind == 'anime' %}{{ _('Anime') }}{% elif kind == 'movie' %}{{ _('Movie') }}{% elif kind == 'series' %}{{ _('Series') }}{% else %}{{ kind|capitalize }}{% endif %}</span>
+{% endmacro %}
+
+{% macro provider_tag(name) %}
+{% set provider = get_provider(name) %}
+<span class="tag"{% if provider %} style="color: {{ provider.badge_text_color }}; background: {{ provider.badge_color }}"{% endif %}>{{ provider.display_name if provider else name|capitalize }}</span>
+{% endmacro %}
+
+{% macro own_tag() %}<span class="tag tag-own"><i class="fas fa-user-pen" aria-hidden="true"></i>{{ _('Yours') }}</span>{% endmacro %}
+
+{% macro source_tags(source) %}
+{% if source == 'community' or source.endswith('_community_link') %}
+<span class="tag tag-community"><i class="fas fa-users" aria-hidden="true"></i>{{ _('Community') }}</span>
+{% endif %}
+{% if source != 'community' %}{{ provider_tag(source|replace('_community_link', '')) }}{% endif %}
+{% endmacro %}
+
+{% macro tag(tone, icon, label, title='') %}
+<span class="tag tag-outline tone-{{ tone }}"{% if title %} title="{{ title }}"{% endif %}><i class="fas fa-{{ icon }}" aria-hidden="true"></i>{{ label }}</span>
+{% endmacro %}
+
+{% macro forced_tag() %}{{ tag('red', 'flag', _('Forced'), _('Forced/Foreign Parts Only')) }}{% endmacro %}
+
+{% macro ai_tag() %}{{ tag('yellow', 'wand-magic-sparkles', _('AI Translated')) }}{% endmacro %}
+
+{% macro when(moment, with_time=false) %}
+<time datetime="{{ moment.isoformat() }}Z" data-when="{{ 'time' if with_time else 'day' }}">{{ moment.strftime('%Y-%m-%d %H:%M' if with_time else '%Y-%m-%d') }}</time>
+{% endmacro %}
+
+{% macro vote_buttons(subtitle_id, votes, value) %}
+<div class="votes" data-subtitle-id="{{ subtitle_id }}" data-current-vote="{{ value or 0 }}">
+    <button type="button" class="btn vote-btn {{ 'btn-success' if value == 1 else 'btn-outline-success' }}" data-vote-type="up" aria-pressed="{{ 'true' if value == 1 else 'false' }}" aria-label="{{ _('Upvote') }}" title="{{ _('Upvote') }}"><i class="fas fa-thumbs-up" aria-hidden="true"></i><span data-vote-count>{{ votes }}</span></button>
+    <button type="button" class="btn btn-icon vote-btn {{ 'btn-danger' if value == -1 else 'btn-outline-danger' }}" data-vote-type="down" aria-pressed="{{ 'true' if value == -1 else 'false' }}" aria-label="{{ _('Downvote') }}" title="{{ _('Downvote') }}"><i class="fas fa-thumbs-down" aria-hidden="true"></i></button>
+</div>
+{% endmacro %}
+
+{% macro delete_button(action, label, question, activity_id=none) %}
+<form action="{{ action }}" method="POST" data-confirm="{{ question }}">
+    {{ csrf() }}
+    {% if activity_id %}<input type="hidden" name="activity_id" value="{{ activity_id }}">{% endif %}
+    <button type="submit" class="btn btn-icon btn-outline-danger" aria-label="{{ label }}" title="{{ label }}"><i class="fas fa-trash-can" aria-hidden="true"></i></button>
+</form>
+{% endmacro %}
+
+{% macro voting_script() %}
+<script src="{{ url_for('static', filename='js/voting.js') }}?v={{ js_versions['voting.js'] }}"></script>
+<script>
+    initVoting({{ csrf_token()|tojson }}, {{ url_for('subtitles.vote_subtitle', subtitle_id='SUBTITLE_ID', vote_type='VOTE_TYPE')|tojson }}, {{ {
+        'removed': _('Vote removed.'), 'recorded': _('Vote recorded.'), 'updated': _('Vote updated.'), 'error': _('Error processing vote.')
+    }|tojson }});
+</script>
+{% endmacro %}

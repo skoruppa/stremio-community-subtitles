@@ -1,74 +1,75 @@
 {% extends "base.html" %}
-
-{% block title %}Welcome - {{ super() }}{% endblock %}
+{% from "_ui.html" import provider_tag, source_tags, tag %}
 
 {% block content %}
-<div class="px-4 py-5 my-5 text-center">
-    <h1 class="display-5 fw-bold text-body-emphasis">{{ _('Stremio Community Subtitles Addon') }}</h1>
-    <div class="col-lg-8 mx-auto">
-        <p class="lead mb-4">
-            {% if registration_enabled %}
-            {{ _('Find, share, and vote on subtitles provided by the community for Stremio. Log in or register to get started and receive your personalized addon installation link.') }}
-            {% else %}
-            {{ _('Find, share, and vote on subtitles provided by the community for Stremio. Log in to get started and receive your personalized addon installation link.') }}
-            {% endif %}
-        </p>
-        <div class="d-grid gap-2 d-sm-flex justify-content-sm-center">
-            <a href="{{ url_for('auth.login') }}" class="btn btn-primary btn-lg px-4 gap-3">{{ _('Login') }}</a>
-            {% if registration_enabled %}
-            <a href="{{ url_for('auth.register') }}" class="btn btn-outline-primary btn-lg px-4">{{ _('Register') }}</a>
-            {% endif %}
+<div class="page home">
+    <section class="home-hero">
+        <div>
+            <h1>{{ _('Community subtitles in Nuvio/Stremio') }}</h1>
+            <p class="muted">
+                {% if registration_enabled %}
+                {{ _('Find, share, and vote on subtitles provided by the community for Nuvio/Stremio. Log in or register to get started and receive your personalized addon installation link.') }}
+                {% else %}
+                {{ _('Find, share, and vote on subtitles provided by the community for Nuvio/Stremio. Log in to get started and receive your personalized addon installation link.') }}
+                {% endif %}
+            </p>
+            <div class="buttons">
+                {% if registration_enabled %}
+                <a href="{{ url_for('auth.register') }}" class="btn btn-success btn-lg"><i class="fas fa-user-plus" aria-hidden="true"></i>{{ _('Create an Account') }}</a>
+                {% endif %}
+                <a href="{{ url_for('auth.login') }}" class="btn btn-primary btn-lg"><i class="fas fa-right-to-bracket" aria-hidden="true"></i>{{ _('Login') }}</a>
+            </div>
         </div>
-    </div>
-</div>
+        <div class="panel" aria-hidden="true">
+            <div class="d-flex align-items-center gap-3">
+                <span class="poster poster-md"><i class="fas fa-film"></i></span>
+                <div><div class="fs-5 fw-bold">Dark <span class="title-year">(2017)</span></div><span class="small-text">{{ _('Season {season}, episode {episode}').format(season=1, episode=4) }}</span></div>
+            </div>
+            <div class="home-choice">
+                <span class="connected fw-semibold small-text">{{ _('First in the list in Nuvio/Stremio') }}</span>
+                <span class="fw-semibold names">Dark.S01E04.1080p.WEB-DL</span>
+                <div class="tags">{{ source_tags('community') }}{{ tag('green', 'check', _('Matches Current Video')) }}</div>
+            </div>
+            <ul class="rows plain-list">
+                <li><div class="d-flex flex-column gap-1"><span class="fw-semibold names">Dark.S01E04.720p.WEBRip</span><div class="tags">{{ provider_tag('opensubtitles') }}</div></div></li>
+                <li><div class="d-flex flex-column gap-1"><span class="fw-semibold names">Dark 1x04 BluRay 1080p</span><div class="tags">{{ provider_tag('subsource') }}</div></div></li>
+            </ul>
+        </div>
+    </section>
 
-<div class="row mt-5 ">
-    <div class="col-md-4 mb-3 mb-md-0">
-        <div class="card h-100">
-            <div class="card-body text-center">
-                <i class="fas fa-search fa-3x mb-3 text-primary"></i>
-                <h5 class="card-title">{{ _('Find Subtitles') }}</h5>
-                <p class="card-text">{{ _('Easily find subtitles for your favorite movies and TV shows directly in Stremio.') }}</p>
-            </div>
-        </div>
-    </div>
-    <div class="col-md-4 mb-3 mb-md-0">
-        <div class="card h-100">
-            <div class="card-body text-center">
-                <i class="fas fa-upload fa-3x mb-3 text-primary"></i>
-                <h5 class="card-title">{{ _('Share Subtitles') }}</h5>
-                <p class="card-text">{{ _('Upload and share your subtitles with the community to help others enjoy content in their language.') }}</p>
-            </div>
-        </div>
-    </div>
-    <div class="col-md-4">
-        <div class="card h-100">
-            <div class="card-body text-center">
-                <i class="fas fa-thumbs-up fa-3x mb-3 text-primary"></i>
-                <h5 class="card-title">{{ _('Vote on Quality') }}</h5>
-                <p class="card-text">{{ _('Vote on subtitles to help others find the best quality translations for their viewing experience.') }}</p>
-            </div>
-        </div>
-    </div>
-</div>
+    <ul class="home-cards plain-list">
+        <li class="panel">
+            <span class="home-icon btn-primary"><i class="fas fa-magnifying-glass" aria-hidden="true"></i></span>
+            <span class="home-card-title">{{ _('Find Subtitles') }}</span>
+            <span class="muted">{{ _('Easily find subtitles for your favorite movies and TV shows directly in Nuvio/Stremio.') }}</span>
+        </li>
+        <li class="panel">
+            <span class="home-icon btn-success"><i class="fas fa-arrow-up-from-bracket" aria-hidden="true"></i></span>
+            <span class="home-card-title">{{ _('Share Subtitles') }}</span>
+            <span class="muted">{{ _('Upload and share your subtitles with the community to help others enjoy content in their language.') }}</span>
+        </li>
+        <li class="panel">
+            <span class="home-icon btn-warning"><i class="fas fa-thumbs-up" aria-hidden="true"></i></span>
+            <span class="home-card-title">{{ _('Vote on Quality') }}</span>
+            <span class="muted">{{ _('Vote on subtitles to help others find the best quality translations for their viewing experience.') }}</span>
+        </li>
+    </ul>
 
-<div class="row mt-5">
-    <div class="col-12 text-center">
-        <h2 class="mb-4">{{ _('How It Works') }}</h2>
-    </div>
-    <div class="col-md-6 offset-md-3">
-        <div class="card">
-            <div class="card-body">
-                <ol class="list-group list-group-numbered mb-0">
-                    {% if registration_enabled %}
-                    <li class="list-group-item border-0">{{ _('Register for an account') }}</li>
-                    {% endif %}
-                    <li class="list-group-item border-0">{{ _('Install the addon in Stremio using your personal link') }}</li>
-                    <li class="list-group-item border-0">{{ _('Start watching content with community subtitles') }}</li>
-                    <li class="list-group-item border-0">{{ _('Upload your own subtitles or vote on existing ones') }}</li>
-                </ol>
-            </div>
-        </div>
-    </div>
+    <section class="d-flex flex-column gap-3">
+        <h2>{{ _('You can also connect other providers') }}</h2>
+        <div class="tags">{% for provider in get_all_providers() %}{{ provider_tag(provider.name) }}{% endfor %}</div>
+    </section>
+
+    <section class="d-flex flex-column gap-4">
+        <h2>{{ _('How It Works') }}</h2>
+        <ol class="steps plain-list">
+            {% if registration_enabled %}
+            <li><strong>{{ _('Create an Account') }}</strong><span class="muted">{{ _('Choose the languages you watch in.') }}</span></li>
+            {% endif %}
+            <li><strong>{{ _('Install Addon') }}</strong><span class="muted">{{ _('Install the addon in Nuvio/Stremio using your personal link') }}</span></li>
+            <li><strong>{{ _('Play a movie or an episode') }}</strong><span class="muted">{{ _('The subtitle list will include the ones from Community Subtitles.') }}</span></li>
+            <li><strong>{{ _('Add something of your own') }}</strong><span class="muted">{{ _('Upload your own subtitles or vote on existing ones') }}</span></li>
+        </ol>
+    </section>
 </div>
 {% endblock %}

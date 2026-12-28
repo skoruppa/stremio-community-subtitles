@@ -1,41 +1,26 @@
 {% extends "base.html" %}
 {% from "_form_helpers.html" import render_field, render_checkbox_field, render_submit_button %}
 
-{% block title %}Login - {{ super() }}{% endblock %}
+{% block title %}{{ _('Login') }} - {{ super() }}{% endblock %}
 
 {% block content %}
-<div class="row justify-content-center">
-    <div class="col-md-6 col-lg-5">
-        <div class="card shadow-sm">
-            <div class="card-header bg-primary text-white">
-                <h4 class="mb-0">{{ _('Login') }}</h4>
-            </div>
-            <div class="card-body">
-                <form method="POST" action="{{ url_for('auth.login') }}" novalidate>
-                    {{ form.hidden_tag() }}
-                    
-                    {{ render_field(form.email) }}
-                    {{ render_field(form.password) }}
-                    {{ render_checkbox_field(form.remember_me) }}
-                    
-                    {{ render_submit_button(form.submit) }}
-                </form>
-                
-                <div class="mt-3 text-center">
-                    <p>
-                        <a href="{{ url_for('auth.reset_password_request') }}">{{ _('Forgot your password?') }}</a>
-                    </p>
-                    <p>
-                        <a href="{{ url_for('auth.resend_confirmation') }}">{{ _('Didn\'t receive confirmation email?') }}</a>
-                    </p>
-                    {% if registration_enabled %}
-                    <p>
-                        {{ _("Don't have an account?") }} <a href="{{ url_for('auth.register') }}">{{ _('Register here') }}</a>
-                    </p>
-                    {% endif %}
-                </div>
-            </div>
+<div class="page auth">
+    <section class="panel">
+        <h1>{{ _('Login') }}</h1>
+        <form method="POST" action="{{ url_for('auth.login') }}" novalidate>
+            {{ form.hidden_tag() }}
+            {{ render_field(form.email, type='email', autocomplete='email') }}
+            {{ render_field(form.password, autocomplete='current-password') }}
+            {{ render_checkbox_field(form.remember_me) }}
+            {{ render_submit_button(form.submit, 'right-to-bracket') }}
+        </form>
+        <div class="auth-links">
+            <a href="{{ url_for('auth.reset_password_request') }}">{{ _('Forgot your password?') }}</a>
+            <a href="{{ url_for('auth.resend_confirmation') }}">{{ _('Didn\'t receive confirmation email?') }}</a>
+            {% if registration_enabled %}
+            <span>{{ _("Don't have an account?") }} <a href="{{ url_for('auth.register') }}">{{ _('Register here') }}</a></span>
+            {% endif %}
         </div>
-    </div>
+    </section>
 </div>
 {% endblock %}

@@ -11,7 +11,7 @@ class SubDLProvider(BaseSubtitleProvider):
     
     name = 'subdl'
     display_name = 'SubDL'
-    badge_color = 'success'
+    badge_color = '#187a4c'
     requires_auth = True  # Requires API key
     supports_search = True
     supports_hash_matching = False  # SubDL doesn't support hash matching

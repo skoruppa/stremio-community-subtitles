@@ -14,7 +14,8 @@ class OpenSubtitlesProvider(BaseSubtitleProvider):
     
     name = 'opensubtitles'
     display_name = 'OpenSubtitles.com'
-    badge_color = 'warning'
+    badge_color = '#ffc107'
+    badge_text_color = '#1a1a1a'
     requires_auth = True
     supports_search = True
     supports_hash_matching = True

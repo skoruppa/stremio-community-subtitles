@@ -1,152 +1,85 @@
 {% extends "base.html" %}
+{% from "_ui.html" import delete_button, heading, kind_tag, place, poster, when %}
 
 {% block title %}{{ _('Dashboard') }} - {{ super() }}{% endblock %}
 
 {% block content %}
-<div class="row mb-4">
-    <div class="col">
-        <h1 class="mb-3">{{ _('Your Dashboard') }}</h1>
-        <p class="lead">
-            {% if user %}
-                {{ _('Welcome back, %(username)s! Here\'s your recent activity and subtitle history.', username=user.username) }}
-            {% else %}
-                {{ _('Welcome back, Guest! Here\'s your recent activity and subtitle history.') }}
-            {% endif %}
-        </p>
-    </div>
-</div>
+<div class="page">
+    <h1>{{ _('Hi, %(username)s', username=user.username) if user else _('Your Dashboard') }}</h1>
 
-<div class="row mb-4">
-    <div class="col-md-8">
-        <div class="card shadow-sm">
-            <div class="card-header d-flex justify-content-between align-items-center">
-                <h5 class="mb-0">{{ _('Recent Activity') }}</h5>
-                <span class="badge bg-primary">{{ _('Elements:') }} {{ activities|length }}</span>
-            </div>
-            <div class="card-body p-0">
-                <p class="text-muted small mb-0 p-3 border-bottom">{{ _('We store only your last %(max)s activities.', max=max_activities) }}</p>
-                {% if activities %}
-                <div class="list-group list-group-flush">
-                    {% for activity in activities %}
-                    <div class="list-group-item">
-                        <div class="d-flex align-items-center">
-                            <a href="{{ url_for('content.content_detail', activity_id=activity.id) }}" class="flex-grow-1 text-decoration-none text-body">
-                                <div class="d-flex">
+    {% if activities %}
+    {% set latest = activities[0] %}
+    {% set title = title_parts(metadata_map.get(latest.id), latest.content_id) %}
+    {% set where = place(title) %}
+    <section class="panel latest" aria-label="{{ _('Last played') }}">
+        {{ poster(title.poster, 'xl', 'w342') }}
+        <div class="names">
+            <span class="muted small-text">{{ _('Last played') }}, {{ when(latest.timestamp, true) }}</span>
+            <h2>{{ heading(title) }}</h2>
+            <div class="tags fs-6">{{ kind_tag(latest.content_id, latest.content_type) }}{% if where %}<span>{{ where }}</span>{% endif %}</div>
+        </div>
+        <div class="buttons">
+            <a href="{{ url_for('content.content_detail', activity_id=latest.id) }}" class="btn btn-primary"><i class="fas fa-closed-captioning" aria-hidden="true"></i>{{ _('Choose subtitles') }}</a>
+            <a href="{{ url_for('upload.upload_page', activity_id=latest.id) }}" class="btn btn-success"><i class="fas fa-arrow-up-from-bracket" aria-hidden="true"></i>{{ _('Upload Subtitles') }}</a>
+            {{ delete_button(url_for('main.delete_activity', activity_id=latest.id), _('Delete Activity'), _('Are you sure you want to delete this activity record?')) }}
+        </div>
+    </section>
+    {% else %}
+    <section class="panel empty">
+        <i class="fas fa-play" aria-hidden="true"></i>
+        <h2 class="fs-4">{{ _('Nothing has been played yet') }}</h2>
+        <p class="muted">{{ _('Install the addon and play a movie or an episode in Nuvio/Stremio. It will show up here and you will be able to change its subtitles.') }}</p>
+        <a href="{{ url_for('main.configure') }}" class="btn btn-primary btn-lg"><i class="fas fa-download" aria-hidden="true"></i>{{ _('Install Addon') }}</a>
+    </section>
+    {% endif %}
 
-                                    <div class="me-3">
-                                        <div class="poster-wrapper"
-                                             data-poster="{% if activity.id in metadata_map and metadata_map[activity.id].poster_url %}{{ metadata_map[activity.id].poster_url|poster('w154') }}{% endif %}"
-                                             style="height: 80px; width: 57px;">
-                                            <img class="poster-image img-thumbnail" loading="lazy" decoding="async"
-                                                 style="height: 80px; width: auto; max-width: fit-content;">
-                                            <div class="poster-fallback">
-                                                <i class="fa fa-film"></i>
-                                            </div>
-                                        </div>
-                                    </div>
-
-                                    <div class="flex-grow-1">
-                                        <div class="d-flex flex-column flex-sm-row w-100 justify-content-between align-items-start">
-                                            <h5 class="mb-1 me-2">
-                                                {% if activity.id in metadata_map and metadata_map[activity.id].display_title %}
-                                                    {{ metadata_map[activity.id].display_title }}
-                                                {% else %}
-                                                    {{ activity.content_id }}
-                                                {% endif %}
-                                            </h5>
-                                            <small class="text-muted text-nowrap">{{ activity.timestamp.strftime('%Y-%m-%d %H:%M') }}</small>
-                                        </div>
-                                        <!-- New row for Badges (left) and Delete Button (right) -->
-                                        <div class="d-flex justify-content-between align-items-center mt-2">
-                                            <p class="mb-0 me-2"> <!-- Badges -->
-                                                <span class="badge {% if activity.content_type == 'movie' %}bg-info{% else %}bg-warning{% endif %}">
-                                                    {% if activity.content_type == 'movie' %}{{ _('Movie') }}{% elif activity.content_type == 'series' %}{{ _('Series') }}{% else %}{{ activity.content_type|capitalize }}{% endif %}
-                                                </span>
-                                                {% if activity.video_hash %}
-                                                <span class="badge bg-secondary">Hash: {{ activity.video_hash }}</span>
-                                                {% endif %}
-                                                <span class="badge bg-dark">ID: {{ activity.content_id }}</span>
-                                            </p>
-                                            <form action="{{ url_for('main.delete_activity', activity_id=activity.id) }}" method="POST" onsubmit="return confirm('{{ _('Are you sure you want to delete this activity record?') }}');">
-                                                <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
-                                                <button type="submit" class="btn btn-sm btn-outline-danger" title="{{ _('Delete Activity') }}">
-                                                    <i class="fas fa-trash-alt"></i>
-                                                </button>
-                                            </form>
-                                        </div>
-                                    </div>
-                                </div>
+    {% if activities or uploaded_count or selections_count or votes_count %}
+    <div class="columns">
+        {% if activities|length > 1 %}
+        <div class="column-main">
+            <section class="panel" aria-label="{{ _('Earlier') }}">
+                <div>
+                    <h2>{{ _('Earlier') }}</h2>
+                    <ul class="rows plain-list">
+                        {% for activity in activities[1:] %}
+                        {% set title = title_parts(metadata_map.get(activity.id), activity.content_id) %}
+                        {% set where = place(title) %}
+                        <li>
+                            <a class="recent-link" href="{{ url_for('content.content_detail', activity_id=activity.id) }}">
+                                {{ poster(title.poster, 'sm') }}
+                                <span class="row-body">
+                                    <span class="names">
+                                        <span class="row-title">{{ heading(title) }}</span>
+                                        <span class="tags">{{ kind_tag(activity.content_id, activity.content_type) }}{% if where %}<span>{{ where }}</span>{% endif %}{% if title.name != activity.content_id %}<span class="id-text">{{ activity.content_id }}</span>{% endif %}</span>
+                                    </span>
+                                    <span class="muted small-text">{{ when(activity.timestamp, true) }}</span>
+                                </span>
                             </a>
-                            <!-- Original ms-2 div for delete button is removed as it's now inside the text block -->
-                        </div>
-                    </div>
-                    {% endfor %}
+                            {{ delete_button(url_for('main.delete_activity', activity_id=activity.id), _('Delete Activity'), _('Are you sure you want to delete this activity record?')) }}
+                        </li>
+                        {% endfor %}
+                    </ul>
                 </div>
-                {% else %}
-                <div class="p-4 text-center">
-                    <p class="mb-0">{{ _('No recent activity found. Start watching content in Stremio with the addon installed!') }}</p>
-                </div>
-                {% endif %}
-            </div>
+                <p class="muted small-text">{{ _('We store only your last %(max)s activities.', max=max_activities) }}</p>
+            </section>
+        </div>
+        {% endif %}
+        <div>
+            <section class="panel panel-list" aria-label="{{ _('Your subtitles') }}">
+                <h2>{{ _('Your subtitles') }}</h2>
+                {% for endpoint, label, count, color in [
+                    ('subtitles.my_subtitles', _('Uploaded'), uploaded_count, 'btn-success'),
+                    ('subtitles.selected_subtitles', _('Selected'), selections_count, 'btn-primary'),
+                    ('subtitles.voted_subtitles', _('Votes Cast'), votes_count, 'btn-warning')
+                ] %}
+                <a class="count-link" href="{{ url_for(endpoint) }}"><span>{{ label }}</span><span class="count {{ color }}">{{ count }}</span><i class="fas fa-chevron-right muted" aria-hidden="true"></i></a>
+                {% endfor %}
+            </section>
+            {% if activities %}
+            {% include "main/_addon_panel.html" %}
+            {% endif %}
         </div>
     </div>
-    
-    <div class="col-md-4">
-        <div class="card shadow-sm mb-4">
-            <div class="card-header bg-success text-white">
-                <h5 class="mb-0">{{ _('Addon Installation') }}</h5>
-            </div>
-            <div class="card-body">
-                <p>{{ _('Install the addon in Stremio to start using community subtitles:') }}</p>
-                <a href="{{ url_for('main.configure') }}" class="btn btn-primary d-block">{{ _('Install Addon') }}</a>
-            </div>
-        </div>
-        
-        <div class="card shadow-sm">
-            <div class="card-header bg-info text-white">
-                <h5 class="mb-0">{{ _('Your Stats') }}</h5>
-            </div>
-            <div class="card-body">
-                <div class="d-grid gap-2">
-                    <a href="{{ url_for('subtitles.my_subtitles') }}" class="btn btn-outline-primary d-flex justify-content-between align-items-center">
-                        <span>{{ _('Uploaded Subtitles') }}</span>
-                        <span class="badge bg-primary rounded-pill">{{ uploaded_count }}</span>
-                    </a>
-                    <a href="{{ url_for('subtitles.selected_subtitles') }}" class="btn btn-outline-primary d-flex justify-content-between align-items-center">
-                        <span>{{ _('Selected Subtitles') }}</span>
-                        <span class="badge bg-primary rounded-pill">{{ selections_count }}</span>
-                    </a>
-                    <a href="{{ url_for('subtitles.voted_subtitles') }}" class="btn btn-outline-primary d-flex justify-content-between align-items-center">
-                        <span>{{ _('Votes Cast') }}</span>
-                        <span class="badge bg-primary rounded-pill">{{ votes_count }}</span>
-                    </a>
-                </div>
-            </div>
-        </div>
-    </div>
+    {% endif %}
 </div>
-<script>
-    document.addEventListener('DOMContentLoaded', function() {
-    document.querySelectorAll('.poster-wrapper').forEach(function(wrapper) {
-        const img = wrapper.querySelector('.poster-image');
-        const fallback = wrapper.querySelector('.poster-fallback');
-        const posterUrl = wrapper.dataset.poster;
-
-        if (posterUrl) {
-            img.src = posterUrl;
-
-            img.onload = function() {
-                this.classList.add('loaded');
-                fallback.classList.add('hidden');
-            };
-
-            img.onerror = function() {
-                this.style.display = 'none';
-            };
-        } else {
-            img.style.display = 'none';
-        }
-    });
-});
-</script>
 {% endblock %}

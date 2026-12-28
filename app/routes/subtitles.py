@@ -11,7 +11,7 @@ from quart_auth import current_user, login_required
 from sqlalchemy import select, delete as sql_delete, func
 from sqlalchemy.orm import Session, joinedload
 
-from ..lib.metadata import display_title, get_metadata_batch
+from ..lib.metadata import get_metadata_batch
 from ..lib.tvdb import stored_content_ids, to_imdb_content_id
 from ..lib.http import http_session
 from ..lib.provider_async import get_provider_archive
@@ -1006,7 +1006,7 @@ async def link_subtitle_to_hash(activity_id, subtitle_id):
             abort(404)
 
         # Verify content matches
-        if source_subtitle.content_id != activity.content_id:
+        if source_subtitle.content_id not in await stored_content_ids(activity.content_id):
             await flash(_('Subtitle does not match this content'), 'danger')
             return redirect(url_for('content.content_detail', activity_id=activity_id))
 
@@ -1040,6 +1040,7 @@ async def link_subtitle_to_hash(activity_id, subtitle_id):
                     'linked_by_user_id': current_user.auth_id,
                     'original_hash': source_subtitle.video_hash
                 },
+                forced=source_subtitle.forced,
                 votes=1
             )
             session.add(linked_subtitle)
@@ -1192,7 +1193,7 @@ async def vote_subtitle(subtitle_id, vote_type):
             await session.commit()
             
             if is_ajax:
-                return jsonify({'removed': removed})
+                return jsonify({'removed': removed, 'votes': subtitle.votes})
         except Exception as e:
             await session.rollback()
             current_app.logger.error(f"Error processing vote: {e}", exc_info=True)
@@ -1235,6 +1236,8 @@ async def delete_selection(selection_id):
 @subtitles_bp.route('/reset_selection/<uuid:activity_id>', methods=['POST'])
 @login_required
 async def reset_selection(activity_id):
+    language = (await request.form).get('language')
+
     async with async_session_maker() as session:
         # Get activity
         act_result = await session.execute(
@@ -1245,25 +1248,15 @@ async def reset_selection(activity_id):
             from quart import abort
             abort(404)
         
-        # Find all selections for this user and activity
-        content_ids = await stored_content_ids(activity.content_id)
-        sel_result = await session.execute(
-            select(UserSubtitleSelection).filter_by(
-                user_id=(current_user.auth_id),
-                video_hash=activity.video_hash or ''
-            ).filter(UserSubtitleSelection.content_id.in_(content_ids))
+        # Find the selections for this user and activity, also those saved without a hash
+        query = select(UserSubtitleSelection).filter(
+            UserSubtitleSelection.user_id == current_user.auth_id,
+            UserSubtitleSelection.content_id.in_(await stored_content_ids(activity.content_id)),
+            UserSubtitleSelection.video_hash.in_({activity.video_hash or '', ''})
         )
-        selections_to_delete = sel_result.scalars().all()
-
-        # Also get selections with empty hash (if we searched with a specific hash)
-        if activity.video_hash:
-            sel_result2 = await session.execute(
-                select(UserSubtitleSelection).filter_by(
-                    user_id=(current_user.auth_id),
-                    video_hash=''
-                ).filter(UserSubtitleSelection.content_id.in_(content_ids))
-            )
-            selections_to_delete.extend(sel_result2.scalars().all())
+        if language:
+            query = query.filter_by(language=language)
+        selections_to_delete = (await session.execute(query)).scalars().all()
 
         current_app.logger.info(f"Reset: found {len(selections_to_delete)} selections for content={activity.content_id}")
 
@@ -1272,11 +1265,11 @@ async def reset_selection(activity_id):
                 for selection in selections_to_delete:
                     await session.delete(selection)
                 await session.commit()
-                await flash(_('All subtitle selections for this content have been reset.'), 'success')
+                await flash(_('Your choice has been reset.'), 'success')
             except Exception as e:
                 await session.rollback()
                 current_app.logger.error(f"Error resetting selections: {e}", exc_info=True)
-                await flash('Error resetting selections.', 'danger')
+                await flash(_('An error occurred.'), 'danger')
         else:
             await flash(_('No selections to reset for this content.'), 'info')
     return redirect(url_for('content.content_detail', activity_id=activity_id))
@@ -1312,24 +1305,12 @@ async def voted_subtitles():
     metadata_map = {}
     for vote in pagination.items:
         if vote.subtitle and vote.subtitle.content_id in metadata_cache:
-            meta = metadata_cache[vote.subtitle.content_id].copy()
-            meta['display_title'] = display_title(meta, vote.subtitle.content_id)
-            metadata_map[vote.id] = meta
-    
-    
-    # Helper function to get provider
-    from ..providers.registry import ProviderRegistry
-    def get_provider(provider_name):
-        try:
-            return ProviderRegistry.get(provider_name)
-        except:
-            return None
+            metadata_map[vote.id] = metadata_cache[vote.subtitle.content_id]
     
     return await render_template('main/voted_subtitles.html', 
                          votes=pagination.items,
                          pagination=pagination,
-                         metadata_map=metadata_map,
-                         get_provider=get_provider)
+                         metadata_map=metadata_map)
 
 
 @subtitles_bp.route('/selected-subtitles')
@@ -1376,25 +1357,13 @@ async def selected_subtitles():
     metadata_map = {}
     for selection in pagination.items:
         if selection.content_id in metadata_cache:
-            meta = metadata_cache[selection.content_id].copy()
-            meta['display_title'] = display_title(meta, selection.content_id)
-            metadata_map[selection.id] = meta
-    
-    
-    # Helper function to get provider
-    from ..providers.registry import ProviderRegistry
-    def get_provider(provider_name):
-        try:
-            return ProviderRegistry.get(provider_name)
-        except:
-            return None
+            metadata_map[selection.id] = metadata_cache[selection.content_id]
     
     return await render_template('main/selected_subtitles.html', 
                          selections=pagination.items,
                          pagination=pagination,
                          metadata_map=metadata_map,
-                         user_votes=user_votes,
-                         get_provider=get_provider)
+                         user_votes=user_votes)
 @subtitles_bp.route('/my-subtitles')
 @login_required
 async def my_subtitles():
@@ -1435,25 +1404,13 @@ async def my_subtitles():
     metadata_map = {}
     for subtitle in pagination.items:
         if subtitle.content_id in metadata_cache:
-            meta = metadata_cache[subtitle.content_id].copy()
-            meta['display_title'] = display_title(meta, subtitle.content_id)
-            metadata_map[subtitle.id] = meta
-    
-    
-    # Helper function to get provider
-    from ..providers.registry import ProviderRegistry
-    def get_provider(provider_name):
-        try:
-            return ProviderRegistry.get(provider_name)
-        except:
-            return None
+            metadata_map[subtitle.id] = metadata_cache[subtitle.content_id]
     
     return await render_template('main/my_subtitles.html', 
                          subtitles=pagination.items,
                          pagination=pagination,
                          metadata_map=metadata_map,
-                         user_votes=user_votes,
-                         get_provider=get_provider)
+                         user_votes=user_votes)
 
 
 @subtitles_bp.route('/delete_subtitle/<uuid:subtitle_id>', methods=['POST'])
@@ -1750,7 +1707,7 @@ async def mark_compatible_hash(subtitle_id):
             from quart import abort
             abort(404)
 
-        if activity.content_id != original_subtitle.content_id:
+        if original_subtitle.content_id not in await stored_content_ids(activity.content_id):
             await flash(_('Content ID mismatch between subtitle and activity.'), 'danger')
             return redirect(url_for('content.content_detail', activity_id=activity.id))
 
@@ -1791,7 +1748,8 @@ async def mark_compatible_hash(subtitle_id):
                 author=original_subtitle.author,
                 version_info=original_subtitle.version_info,
                 source_type=original_subtitle.source_type,
-                source_metadata=original_subtitle.source_metadata
+                source_metadata=original_subtitle.source_metadata,
+                forced=original_subtitle.forced
             )
             session.add(new_compatible_subtitle_entry)
             newly_created_sub = new_compatible_subtitle_entry
