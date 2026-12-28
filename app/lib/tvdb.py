@@ -8,6 +8,7 @@ from sqlalchemy import select
 from ..extensions import async_session_maker, cache
 from ..models import Subtitle, UserSubtitleSelection
 from ..version import USER_AGENT
+from .anime_episodes import linked_content_ids
 from .http import http_session
 
 _API = 'https://api4.thetvdb.com/v4'
@@ -98,8 +99,9 @@ async def _stored_tvdb_ids():
 
 
 async def stored_content_ids(content_id):
-    if not content_id.startswith('tt') or not current_app.config.get('TVDB_API_KEY'):
-        return [content_id]
-    imdb_id, *numbers = content_id.split(':')
-    titles = (await _stored_tvdb_ids()).get(imdb_id, [])
-    return [content_id, *(':'.join((title, *numbers)) for title in titles)]
+    content_ids = await linked_content_ids(content_id)
+    if current_app.config.get('TVDB_API_KEY'):
+        for imdb_id, *numbers in [linked.split(':') for linked in content_ids if linked.startswith('tt')]:
+            titles = (await _stored_tvdb_ids()).get(imdb_id, [])
+            content_ids += [':'.join((title, *numbers)) for title in titles]
+    return content_ids

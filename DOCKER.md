@@ -64,6 +64,7 @@ docker compose up -d
    - TMDB API (for better metadata)
    - TheTVDB API (for videos opened with a TVDB ID)
    - MAL Client ID (for anime metadata)
+   - Simkl Client ID (for more anime subtitles)
    - Better Stack (for centralized logging)
 
 4. **Build and start:**
@@ -169,6 +170,19 @@ MAL_CLIENT_ID=your-mal-client-id
 ```
 
 Without this, anime metadata falls back to Kitsu or TMDB via ID mapping. Only needed for direct MAL ID lookups.
+
+**To find more anime subtitles (recommended):**
+
+Create an app at [simkl.com/settings/developer](https://simkl.com/settings/developer) and add its Client ID to `.env` (the client secret is not needed):
+```bash
+SIMKL_CLIENT_ID=your-simkl-client-id
+```
+
+Subtitle providers often split long anime into seasons, while Kitsu and MyAnimeList count episodes continuously. With the Client ID, episode 300 of One Piece is also searched as season 11, episode 74, and community subtitles added under a Kitsu, MyAnimeList or IMDb ID are shown for the same episode under the other two.
+
+Series that Simkl keeps as one season, such as Black Clover, are split using TMDB and OpenSubtitles, so set `TMDB_API_KEY` and `OPENSUBTITLES_API_KEY` as well.
+
+Without these keys everything still works, but fewer subtitles are found for long anime.
 
 ## Commands
 

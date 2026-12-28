@@ -37,6 +37,7 @@ Every subtitle you upload helps build a community database that benefits all use
 - **📦 Season uploads** - Add a ZIP or RAR archive, or many files at once, also with several seasons, and correct any match by hand
 - **🔤 Automatic encoding detection** - No more guessing the encoding of your file
 - **🆔 TVDB IDs** - Videos opened with a TVDB ID now find subtitles too
+- **🍥 More anime subtitles** - Long series are also searched by the season numbers that providers use, and community subtitles are shared between Kitsu, MyAnimeList and IMDb IDs
 - **⏸️ Pause a provider** - Turn a provider off without disconnecting it
 - **🏷️ Clearer labels** - See where each subtitle comes from and whether it was selected automatically or by you, and reset your choice with one click
 - **🗣️ Your language first** - The subtitle language you most likely want opens first, based on the website and browser language
@@ -179,6 +180,16 @@ docker compose exec app python run.py init-anime-db
 - Email verification disabled by default
 - Only SECRET_KEY required to start
 
+**Optional API keys** (add them to `.env`):
+
+| Variable | What it adds |
+| --- | --- |
+| `OPENSUBTITLES_API_KEY` | Lets users connect OpenSubtitles |
+| `TMDB_API_KEY` | Posters and titles |
+| `SIMKL_CLIENT_ID` | More subtitles for long anime |
+| `TVDB_API_KEY` | Support for videos opened with a TVDB ID |
+| `MAL_CLIENT_ID` | Titles for videos opened with a MyAnimeList ID |
+
 **Updating:**
 ```bash
 git pull --recurse-submodules
@@ -199,7 +210,7 @@ This product uses the TMDB API but is not endorsed or certified by TMDB.
 
 Metadata provided by [TheTVDB](https://thetvdb.com). Please consider adding missing information or [subscribing](https://thetvdb.com/subscribe).
 
-Titles and anime data also come from [Cinemeta](https://v3-cinemeta.strem.io), [Kitsu](https://kitsu.app), [MyAnimeList](https://myanimelist.net) and [anime-lists](https://github.com/Fribb/anime-lists).
+Titles and anime data also come from [Cinemeta](https://v3-cinemeta.strem.io), [Kitsu](https://kitsu.app), [MyAnimeList](https://myanimelist.net), [Simkl](https://simkl.com) and [anime-lists](https://github.com/Fribb/anime-lists).
 
 **Contributors**
 

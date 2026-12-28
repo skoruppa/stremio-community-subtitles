@@ -12,6 +12,8 @@ from sqlalchemy import select, delete as sql_delete, func
 from sqlalchemy.orm import Session, joinedload
 
 from ..lib.metadata import get_metadata_batch
+from ..lib.anime_episodes import archive_numbering
+from ..lib.titles import split_content_id
 from ..lib.tvdb import stored_content_ids, to_imdb_content_id
 from ..lib.http import http_session
 from ..lib.provider_async import get_provider_archive
@@ -638,8 +640,7 @@ async def unified_download(manifest_token: str, download_identifier: str):
         current_app.logger.error(f"Failed to decode download identifier '{download_identifier}': {e}")
         return NoCacheResponse(generate_vtt_message("Invalid download link."), status=400, mimetype='text/vtt')
 
-    from ..lib.anime_mapping import mapping_for_content_id, to_provider_episode
-    zip_episode = to_provider_episode(mapping_for_content_id(content_id), episode)
+    numbering = await archive_numbering(content_id, season, episode)
 
     # --- Handle rank-specific download (return_all_results mode) ---
     rank_local_id = context.get('_rank_local_id')
@@ -824,7 +825,7 @@ async def unified_download(manifest_token: str, download_identifier: str):
                                     provider_name, subtitle_id, lambda: provider.download_subtitle(user, subtitle_id))
                                 from .utils import extract_subtitle_from_zip, process_subtitle_content
                                 
-                                subtitle_content, filename, extension = extract_subtitle_from_zip(zip_content, episode=zip_episode, video_filename=video_filename, alternate_episode=episode, season=season)
+                                subtitle_content, filename, extension = extract_subtitle_from_zip(zip_content, video_filename=video_filename, alternate_episode=episode, **numbering)
                                 del zip_content  # Free memory immediately
                                 
                                 processed = await process_subtitle_content(subtitle_content, extension)
@@ -908,7 +909,7 @@ async def unified_download(manifest_token: str, download_identifier: str):
                 try:
                     # Extract subtitle from ZIP
                     current_app.logger.info(f"Got ZIP from {provider_subtitle_url}, size={len(raw_bytes)}, first_bytes={raw_bytes[:20].hex()}")
-                    subtitle_content, filename, extension = extract_subtitle_from_zip(raw_bytes, episode=zip_episode, video_filename=video_filename, alternate_episode=episode, season=season)
+                    subtitle_content, filename, extension = extract_subtitle_from_zip(raw_bytes, video_filename=video_filename, alternate_episode=episode, **numbering)
 
                     # Process subtitle (convert to VTT, handle ASS)
                     processed = await process_subtitle_content(subtitle_content, extension)
@@ -1058,7 +1059,7 @@ async def link_subtitle_to_hash(activity_id, subtitle_id):
             sel_result = await session.execute(
                 select(UserSubtitleSelection).filter_by(
                     user_id=current_user.auth_id,
-                    content_id=source_subtitle.content_id,
+                    content_id=activity.content_id,
                     video_hash=activity.video_hash or '',
                     language=source_subtitle.language
                 )
@@ -1071,7 +1072,7 @@ async def link_subtitle_to_hash(activity_id, subtitle_id):
             else:
                 selection = UserSubtitleSelection(
                     user_id=current_user.auth_id,
-                    content_id=source_subtitle.content_id,
+                    content_id=activity.content_id,
                     video_hash=activity.video_hash or '',
                     selected_subtitle_id=linked_subtitle.id,
                     language=source_subtitle.language
@@ -1585,6 +1586,25 @@ async def download_subtitle(subtitle_id):
         abort(404)
 
 
+async def _watched_episode(activity_id):
+    try:
+        activity_id = uuid.UUID(activity_id or '')
+    except ValueError:
+        return {}
+    async with async_session_maker() as session:
+        activity = (await session.execute(
+            select(UserActivity).filter_by(id=activity_id, user_id=int(current_user.auth_id))
+        )).scalar_one_or_none()
+    numbers = split_content_id(activity.content_id) if activity else None
+    if not numbers:
+        return {}
+    _title_id, season, episode = numbers
+    return {
+        **await archive_numbering(activity.content_id, season, episode),
+        'alternate_episode': episode, 'video_filename': activity.video_filename
+    }
+
+
 @subtitles_bp.route('/download_provider/<provider_name>/<subtitle_id>')
 @login_required
 async def download_provider_subtitle(provider_name, subtitle_id):
@@ -1630,7 +1650,7 @@ async def download_provider_subtitle(provider_name, subtitle_id):
                 zip_content = await get_provider_archive(
                     provider_name, subtitle_id, lambda: provider.download_subtitle(user, subtitle_id))
                 from .utils import extract_subtitle_from_zip
-                subtitle_content, filename, extension = extract_subtitle_from_zip(zip_content)
+                subtitle_content, filename, extension = extract_subtitle_from_zip(zip_content, **await _watched_episode(request.args.get('activity')))
                 del zip_content
 
                 return Response(
@@ -1647,7 +1667,7 @@ async def download_provider_subtitle(provider_name, subtitle_id):
                         zip_content = await r.read()
 
                 from .utils import extract_subtitle_from_zip
-                subtitle_content, filename, extension = extract_subtitle_from_zip(zip_content)
+                subtitle_content, filename, extension = extract_subtitle_from_zip(zip_content, **await _watched_episode(request.args.get('activity')))
                 del zip_content
 
                 return Response(

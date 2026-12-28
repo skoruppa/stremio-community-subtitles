@@ -121,7 +121,7 @@ async def content_detail(activity_id):
         if activity.content_type == 'series':
             content_parts = activity.content_id.split(':')
             try:
-                if activity.content_id.startswith('kitsu:'):
+                if activity.content_id.startswith(('kitsu:', 'mal:')):
                     if len(content_parts) == 3:
                         episode = int(content_parts[2])
                 elif len(content_parts) == 3:

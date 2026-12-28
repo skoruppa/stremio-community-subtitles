@@ -508,12 +508,13 @@ async def _get_user_selection(user, content_id, video_hash, lang, session=None):
         # Normalize video_hash: None -> ''
         vh = video_hash or ''
         content_ids = await stored_content_ids(content_id)
+        exact_id_first = (UserSubtitleSelection.content_id != content_id, UserSubtitleSelection.content_id)
         
         stmt = select(UserSubtitleSelection).filter_by(
             user_id=user.id,
             video_hash=vh,
             language=lang
-        ).filter(UserSubtitleSelection.content_id.in_(content_ids)).order_by(UserSubtitleSelection.content_id).options(selectinload(UserSubtitleSelection.selected_subtitle).selectinload(Subtitle.uploader)).limit(1)
+        ).filter(UserSubtitleSelection.content_id.in_(content_ids)).order_by(*exact_id_first).options(selectinload(UserSubtitleSelection.selected_subtitle).selectinload(Subtitle.uploader)).limit(1)
         
         result = await s.execute(stmt)
         selection = result.scalar_one_or_none()
@@ -526,7 +527,7 @@ async def _get_user_selection(user, content_id, video_hash, lang, session=None):
                 user_id=user.id,
                 video_hash='',
                 language=lang
-            ).filter(UserSubtitleSelection.content_id.in_(content_ids)).order_by(UserSubtitleSelection.content_id).options(selectinload(UserSubtitleSelection.selected_subtitle).selectinload(Subtitle.uploader)).limit(1)
+            ).filter(UserSubtitleSelection.content_id.in_(content_ids)).order_by(*exact_id_first).options(selectinload(UserSubtitleSelection.selected_subtitle).selectinload(Subtitle.uploader)).limit(1)
             result = await s.execute(stmt_fallback)
             return result.scalar_one_or_none()
         
@@ -1000,7 +1001,7 @@ def generate_vtt_message(message: str) -> str:
 
 
 def extract_subtitle_from_zip(zip_content: bytes, episode: int = None, video_filename: str = None,
-                              alternate_episode: int = None, season: int = None):
+                              alternate_episode: int = None, season: int = None, other_numberings=()):
     """
     Extracts subtitle file from ZIP or RAR archive.
     If episode is provided, tries to find file matching episode number; with
@@ -1068,6 +1069,10 @@ def extract_subtitle_from_zip(zip_content: bytes, episode: int = None, video_fil
                 marker = markers[id(f)]
                 if marker and marker[1] == wanted_episode and (season is None or marker[0] == season):
                     return extract(f)
+        for numbering in other_numberings:
+            for f in subtitle_files:
+                if markers[id(f)] == numbering:
+                    return extract(f)
 
         # Leave out files explicitly marked with another season. If that leaves
         # nothing, the archive numbers seasons its own way: keep them all.
@@ -1075,7 +1080,7 @@ def extract_subtitle_from_zip(zip_content: bytes, episode: int = None, video_fil
         if season is not None:
             candidates = [f for f in subtitle_files if not markers[id(f)] or markers[id(f)][0] == season] or subtitle_files
 
-        for wanted_episode in episodes_to_try:
+        for wanted_episode in dict.fromkeys((*episodes_to_try, *(number for _season, number in other_numberings))):
             episode_patterns = build_episode_patterns(wanted_episode)
             for f in candidates:
                 marker = markers[id(f)]
@@ -1090,7 +1095,7 @@ def extract_subtitle_from_zip(zip_content: bytes, episode: int = None, video_fil
             for f in candidates:
                 name_without_ext = os.path.splitext(os.path.basename(name_of(f)))[0]
                 # Match number at end: "Title 4", "Title - 04", "Title_04"
-                match = re.search(r'[\s_\-.](\d+)$', name_without_ext)
+                match = re.search(r'(?:^|[\s_\-.])(\d+)$', name_without_ext)
                 if match and int(match.group(1)) == wanted_episode:
                     return extract(f)
         

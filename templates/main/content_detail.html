@@ -106,7 +106,7 @@
             </div>
             {% endif %}
             <div class="choice-actions">
-            <a class="btn btn-outline-info" href="{{ url_for('subtitles.download_subtitle', subtitle_id=entry.id) if entry.community else url_for('subtitles.download_provider_subtitle', provider_name=entry.source, subtitle_id=entry.id|b64encode) }}"><i class="fas fa-download" aria-hidden="true"></i>{{ _('Download') }}</a>
+            <a class="btn btn-outline-info" href="{{ url_for('subtitles.download_subtitle', subtitle_id=entry.id) if entry.community else url_for('subtitles.download_provider_subtitle', provider_name=entry.source, subtitle_id=entry.id|b64encode, activity=activity.id) }}"><i class="fas fa-download" aria-hidden="true"></i>{{ _('Download') }}</a>
             {% if not language.auto %}
             <form action="{{ url_for('subtitles.reset_selection', activity_id=activity.id) }}" method="POST">
                 {{ csrf() }}

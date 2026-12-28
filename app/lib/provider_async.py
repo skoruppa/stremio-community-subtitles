@@ -123,7 +123,10 @@ async def search_providers_parallel(user, active_providers, search_params, timeo
 
     from ..extensions import cache
 
-    async def search_single_provider(provider):
+    if search_params.get('imdb_id') and search_params.get('episode') and search_params.get('season') is None:
+        search_params = {**search_params, 'season': 1}
+
+    async def search_single_provider(provider, search_params=search_params):
         provider_start = time.time()
 
         # Check cache first
@@ -155,7 +158,20 @@ async def search_providers_parallel(user, active_providers, search_params, timeo
             logger.debug(f"Provider {provider.name} failed after {elapsed:.2f}s: {e}")
             return (provider.name, [])
 
-    tasks = [asyncio.create_task(search_single_provider(p)) for p in active_providers]
+    other_params = asyncio.create_task(_params_for_other_numberings(search_params))
+
+    async def search_numbering(provider, params):
+        name, results = await search_single_provider(provider, params)
+        return (name, _drop_other_episodes(name, results, params))
+
+    async def search_other_numberings(provider):
+        found = []
+        for params in await other_params:
+            found.extend((await search_numbering(provider, params))[1])
+        return (provider.name, found)
+
+    tasks = [asyncio.create_task(search_numbering(p, search_params)) for p in active_providers]
+    tasks += [asyncio.create_task(search_other_numberings(p)) for p in active_providers]
     if soft_timeout:
         results = await _gather_until(tasks, soft_timeout)
     else:
@@ -168,34 +184,46 @@ async def search_providers_parallel(user, active_providers, search_params, timeo
             continue
         if isinstance(result, tuple) and len(result) == 2:
             provider_name, provider_results = result
-            results_by_provider[provider_name] = provider_results
+            kept = results_by_provider.setdefault(provider_name, [])
+            known = {r.subtitle_id for r in kept}
+            kept.extend(r for r in provider_results if r.subtitle_id not in known)
 
-    return _drop_other_episodes(results_by_provider, search_params)
+    return results_by_provider
 
 
-def _drop_other_episodes(results_by_provider, search_params):
+async def _params_for_other_numberings(search_params):
+    from .anime_episodes import other_numberings
+
+    try:
+        numberings = await other_numberings(
+            search_params.get('imdb_id'), search_params.get('season'), search_params.get('episode'))
+    except Exception as e:
+        logger.error(f"Looking up other episode numberings failed: {e}", exc_info=True)
+        return []
+    return [{**search_params, 'season': season, 'episode': episode, 'source_episode': episode}
+            for season, episode in numberings]
+
+
+def _drop_other_episodes(provider_name, results, search_params):
     from .release_episode import release_matches_episode, numbers_outside_episode
 
+    results = results or []
     episode = search_params.get('episode')
     if not episode:
-        return results_by_provider
+        return results
 
     season = search_params.get('season')
     source_episode = search_params.get('source_episode')
     alternate_episode = source_episode if source_episode != episode else None
     ignored_numbers = numbers_outside_episode(search_params.get('video_filename'), episode, alternate_episode)
-    filtered = {}
-    for provider_name, provider_results in results_by_provider.items():
-        kept = [
-            r for r in provider_results or []
-            if (r.metadata or {}).get('hash_match')
-            or release_matches_episode(r.release_name, season, episode, ignored_numbers, alternate_episode)
-        ]
-        dropped = len(provider_results or []) - len(kept)
-        if dropped:
-            logger.info(f"Provider {provider_name}: dropped {dropped} results for other episodes than {episode}")
-        filtered[provider_name] = kept
-    return filtered
+    kept = [
+        r for r in results
+        if (r.metadata or {}).get('hash_match')
+        or release_matches_episode(r.release_name, season, episode, ignored_numbers, alternate_episode)
+    ]
+    if len(kept) < len(results):
+        logger.info(f"Provider {provider_name}: dropped {len(results) - len(kept)} results for other episodes than {episode}")
+    return kept
 
 
 async def search_providers_with_fallback(user, active_providers, search_params, timeout=10.0):
