@@ -29,6 +29,20 @@ jobs:
         CROWDIN_PROJECT_ID: ${{ secrets.CROWDIN_PROJECT_ID }}
         CROWDIN_PERSONAL_TOKEN: ${{ secrets.CROWDIN_PERSONAL_TOKEN }}
 
+    - name: Approve Polish from the repository
+      if: github.event_name == 'push'
+      uses: crowdin/github-action@v1
+      with:
+        upload_sources: false
+        upload_translations: true
+        upload_language: pl
+        auto_approve_imported: true
+        import_eq_suggestions: true
+        download_translations: false
+      env:
+        CROWDIN_PROJECT_ID: ${{ secrets.CROWDIN_PROJECT_ID }}
+        CROWDIN_PERSONAL_TOKEN: ${{ secrets.CROWDIN_PERSONAL_TOKEN }}
+
   download-translations:
     needs: sync-crowdin
     runs-on: ubuntu-latest
