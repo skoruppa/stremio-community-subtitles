@@ -617,6 +617,26 @@ body {
     border-color: var(--bs-body-color);
 }
 
+.pills:has(> .pill-source) > .pill {
+    border-width: 2px;
+}
+
+.pill-source {
+    --pill: #0b5ed7;
+    --pill-text: #fff;
+    border-color: var(--pill);
+}
+
+.pill-source:hover {
+    background: color-mix(in srgb, var(--pill) 18%, transparent);
+}
+
+.pill-source[aria-pressed="true"] {
+    color: var(--pill-text);
+    background: var(--pill);
+    border-color: var(--pill);
+}
+
 .poster {
     position: relative;
     flex: none;

@@ -175,9 +175,10 @@
             {% if (language.community and language.sources) or language.sources|length > 1 %}
             <div class="pills" role="group" aria-label="{{ _('Source') }}">
                 <button type="button" class="pill" data-filter="" aria-pressed="true">{{ _('All') }}</button>
-                {% if language.community %}<button type="button" class="pill" data-filter="community" aria-pressed="false">{{ _('Community') }}</button>{% endif %}
+                {% if language.community %}<button type="button" class="pill pill-source" data-filter="community" aria-pressed="false">{{ _('Community') }}</button>{% endif %}
                 {% for source in language.sources %}
-                <button type="button" class="pill" data-filter="{{ source }}" aria-pressed="false">{{ get_provider(source).display_name if get_provider(source) else source|capitalize }}</button>
+                {% set provider = get_provider(source) %}
+                <button type="button" class="pill pill-source" data-filter="{{ source }}" aria-pressed="false"{% if provider %} style="--pill: {{ provider.badge_color }}; --pill-text: {{ provider.badge_text_color }}"{% endif %}>{{ provider.display_name if provider else source|capitalize }}</button>
                 {% endfor %}
             </div>
             {% endif %}
