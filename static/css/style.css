@@ -97,6 +97,18 @@ body {
     overflow: hidden;
 }
 
+.themeIcon::before {
+    content: "\f390";
+}
+
+[data-theme-preference="light"] .themeIcon::before {
+    content: "\f185";
+}
+
+[data-theme-preference="dark"] .themeIcon::before {
+    content: "\f186";
+}
+
 /* Force flag emoji to fit inside the toggle on all devices */
 .theme-toggle span[aria-hidden] {
     font-size: 0.9rem;
@@ -106,7 +118,7 @@ body {
 
 /* Vertically centre the toggle inside navbar-nav items on desktop */
 .navbar-nav .nav-item .theme-toggle {
-    margin-top: 0.45rem;
+    margin-top: 0.15rem;
 }
 
 .theme-toggle:hover,

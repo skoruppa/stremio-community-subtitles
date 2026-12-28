@@ -103,7 +103,7 @@
                 <!-- Theme + Language: visible only on mobile (before hamburger) -->
                 <div class="dropdown me-2 d-lg-none">
                     <button class="theme-toggle" type="button" id="themeDropdownMobile" data-bs-toggle="dropdown" aria-expanded="false" aria-label="{{ _('Choose appearance') }}" title="{{ _('Appearance') }}">
-                        <i class="themeIcon fas fa-desktop" aria-hidden="true"></i>
+                        <i class="themeIcon fas" aria-hidden="true"></i>
                     </button>
                     <div class="dropdown-menu dropdown-menu-end theme-menu" aria-labelledby="themeDropdownMobile">
                         <div class="dropdown-header">{{ _('Appearance') }}</div>
@@ -158,7 +158,7 @@
                     {# Theme + Language: desktop only (inside collapsed menu, before Upload) #}
                     <li class="nav-item dropdown d-none d-lg-block me-2">
                         <button class="theme-toggle" type="button" id="themeDropdown" data-bs-toggle="dropdown" aria-expanded="false" aria-label="{{ _('Choose appearance') }}" title="{{ _('Appearance') }}">
-                            <i class="themeIcon fas fa-desktop" aria-hidden="true"></i>
+                            <i class="themeIcon fas" aria-hidden="true"></i>
                         </button>
                         <div class="dropdown-menu dropdown-menu-end theme-menu" aria-labelledby="themeDropdown">
                             <div class="dropdown-header">{{ _('Appearance') }}</div>
@@ -288,15 +288,9 @@
 
     <script>
         (() => {
-            const themeIcons = document.querySelectorAll('.themeIcon');
             const themeToggles = document.querySelectorAll('#themeDropdown, #themeDropdownMobile');
             const themeOptions = document.querySelectorAll('[data-theme-value]');
             const systemTheme = window.matchMedia('(prefers-color-scheme: dark)');
-            const iconClasses = {
-                light: ['fas', 'fa-sun'],
-                dark: ['fas', 'fa-moon'],
-                system: ['fas', 'fa-desktop']
-            };
 
             const renderThemeControls = () => {
                 const choice = window.scsTheme.getThemeChoice();
@@ -307,12 +301,6 @@
                     option.classList.toggle('is-active', active);
                     option.setAttribute('aria-pressed', active ? 'true' : 'false');
                 });
-
-                if (themeIcons.length) {
-                    themeIcons.forEach(icon => {
-                        icon.className = 'themeIcon ' + iconClasses[choice].join(' ');
-                    });
-                }
 
                 if (themeToggles.length) {
                     const themeLabelMap = {
