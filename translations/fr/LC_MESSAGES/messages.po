@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version:  stremio-community-subtitles\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-12-28 01:28+0100\n"
+"POT-Creation-Date: 2026-12-28 01:36+0100\n"
 "PO-Revision-Date: 2026-08-27 06:51+0000\n"
 "Last-Translator: \n"
 "Language: fr_FR\n"
@@ -108,43 +108,43 @@ msgstr "Votre mot de passe OpenSubtitles.com"
 msgid "Save OpenSubtitles Settings"
 msgstr "Enregistrer les paramètres OpenSubtitles"
 
-#: app/lib/uploads.py:68
-msgid "This ZIP file is damaged or is not a ZIP file."
-msgstr "Ce fichier ZIP est endommagé ou n'est pas un fichier ZIP."
-
 #: app/lib/uploads.py:70
-msgid "The files in this ZIP are too large."
-msgstr "Les fichiers de ce ZIP sont trop volumineux."
+msgid "This archive is damaged or is not a ZIP or RAR file."
+msgstr "Cette archive est endommagée ou n'est pas un fichier ZIP ou RAR."
 
-#: app/lib/uploads.py:94
-msgid "There are no subtitles in this ZIP file."
-msgstr "Il n'y a aucun sous-titre dans ce fichier ZIP."
+#: app/lib/uploads.py:72
+msgid "The files in this archive are too large."
+msgstr "Les fichiers de cette archive sont trop volumineux."
 
 #: app/lib/uploads.py:96
-msgid "This ZIP file has too many subtitles."
-msgstr "Ce fichier ZIP contient trop de sous-titres."
+msgid "There are no subtitles in this archive."
+msgstr "Il n'y a aucun sous-titre dans cette archive."
 
-#: app/lib/uploads.py:104
+#: app/lib/uploads.py:98
+msgid "This archive has too many subtitles."
+msgstr "Cette archive contient trop de sous-titres."
+
+#: app/lib/uploads.py:106
 msgid "This file is too large."
 msgstr "Ce fichier est trop volumineux."
 
-#: app/lib/uploads.py:111
-msgid "This file cannot be read from the ZIP."
-msgstr "Ce fichier ne peut pas être lu depuis le ZIP."
+#: app/lib/uploads.py:113
+msgid "This file cannot be read from the archive."
+msgstr "Ce fichier ne peut pas être lu depuis l'archive."
 
-#: app/lib/uploads.py:120
+#: app/lib/uploads.py:122
 msgid "Server error: Cloudinary storage is not properly configured."
 msgstr "Erreur serveur : le stockage Cloudinary n'est pas correctement configuré."
 
-#: app/lib/uploads.py:142
+#: app/lib/uploads.py:144
 msgid "Wrong encoding. Try automatic detection."
 msgstr "Mauvais encodage. Essayez la détection automatique."
 
-#: app/lib/uploads.py:144
+#: app/lib/uploads.py:146
 msgid "This is not a subtitle file we can read."
 msgstr "Nous ne pouvons pas lire ce fichier comme des sous-titres."
 
-#: app/lib/uploads.py:146
+#: app/lib/uploads.py:148
 msgid "There are no subtitles in this file."
 msgstr "Il n'y a aucun sous-titre dans ce fichier."
 
@@ -526,11 +526,11 @@ msgstr "Une erreur s'est produite."
 msgid "Search is not responding. Try again in a moment."
 msgstr "La recherche ne répond pas. Réessayez dans un instant."
 
-#: app/routes/upload.py:248
+#: app/routes/upload.py:249
 msgid "This file type is not supported."
 msgstr "Ce type de fichier n'est pas pris en charge."
 
-#: app/routes/upload.py:264
+#: app/routes/upload.py:265
 msgid "Saving failed. Please try again."
 msgstr "Échec de l'enregistrement. Veuillez réessayer."
 
@@ -1600,8 +1600,8 @@ msgid "You haven't selected any subtitles yet."
 msgstr "Vous n'avez pas encore sélectionné de sous-titres."
 
 #: templates/main/upload_subtitle.html:9
-msgid "Find the title, then add one file or a ZIP with the whole season."
-msgstr "Trouvez le titre, puis ajoutez un fichier ou un ZIP avec toute la saison."
+msgid "Find the title, then add one file or an archive with the whole season."
+msgstr "Trouvez le titre, puis ajoutez un fichier ou une archive avec toute la saison."
 
 #: templates/main/upload_subtitle.html:11
 msgid "This page needs JavaScript."
@@ -1787,8 +1787,8 @@ msgid "Drop the subtitle file here"
 msgstr "Déposez le fichier de sous-titres ici"
 
 #: templates/main/upload_subtitle.html:176
-msgid "Drop an episode or a ZIP with the season here"
-msgstr "Déposez ici un épisode ou un ZIP avec la saison"
+msgid "Drop an episode or an archive with the season here"
+msgstr "Déposez ici un épisode ou une archive avec la saison"
 
 #: templates/main/upload_subtitle.html:177
 msgid "We will recognize the encoding and the video version."

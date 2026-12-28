@@ -410,7 +410,7 @@
         if (!picked.length || !title) return;
         clearFiles();
         const current = loadId;
-        const wrong = picked.find((file) => !['zip', ...config.extensions].includes(file.name.split('.').pop().toLowerCase()));
+        const wrong = picked.find((file) => !['zip', 'rar', ...config.extensions].includes(file.name.split('.').pop().toLowerCase()));
         if (wrong) return showErrors([fill(text.wrongType, {name: wrong.name})]);
         if (picked.reduce((sum, file) => sum + file.size, 0) > config.maxBytes - 65536) {
             return showErrors([fill(text.tooLarge, {size: Math.floor(config.maxBytes / 1048576)})]);
@@ -418,7 +418,7 @@
         show('uploadReading', true);
         const body = new FormData();
         for (const file of picked) {
-            body.append('files', /\.zip$/i.test(file.name) ? file : new File([], file.name), file.name);
+            body.append('files', /\.(?:zip|rar)$/i.test(file.name) ? file : new File([], file.name), file.name);
         }
         try {
             const [found] = await Promise.all([post(config.urls.inspect, body), details]);

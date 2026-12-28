@@ -4,7 +4,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: stremio-community-subtitles VERSION\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-12-28 01:28+0100\n"
+"POT-Creation-Date: 2026-12-28 01:36+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: \n"
 "Language: ro\n"
@@ -109,43 +109,43 @@ msgstr "Parola ta OpenSubtitles.com"
 msgid "Save OpenSubtitles Settings"
 msgstr "Salvează setările OpenSubtitles"
 
-#: app/lib/uploads.py:68
-msgid "This ZIP file is damaged or is not a ZIP file."
-msgstr "Acest fișier ZIP este deteriorat sau nu este un fișier ZIP."
-
 #: app/lib/uploads.py:70
-msgid "The files in this ZIP are too large."
-msgstr "Fișierele din acest ZIP sunt prea mari."
+msgid "This archive is damaged or is not a ZIP or RAR file."
+msgstr "Această arhivă este deteriorată sau nu este un fișier ZIP sau RAR."
 
-#: app/lib/uploads.py:94
-msgid "There are no subtitles in this ZIP file."
-msgstr "Nu există subtitrări în acest fișier ZIP."
+#: app/lib/uploads.py:72
+msgid "The files in this archive are too large."
+msgstr "Fișierele din această arhivă sunt prea mari."
 
 #: app/lib/uploads.py:96
-msgid "This ZIP file has too many subtitles."
-msgstr "Acest fișier ZIP conține prea multe subtitrări."
+msgid "There are no subtitles in this archive."
+msgstr "Nu există subtitrări în această arhivă."
 
-#: app/lib/uploads.py:104
+#: app/lib/uploads.py:98
+msgid "This archive has too many subtitles."
+msgstr "Această arhivă conține prea multe subtitrări."
+
+#: app/lib/uploads.py:106
 msgid "This file is too large."
 msgstr "Acest fișier este prea mare."
 
-#: app/lib/uploads.py:111
-msgid "This file cannot be read from the ZIP."
-msgstr "Acest fișier nu poate fi citit din ZIP."
+#: app/lib/uploads.py:113
+msgid "This file cannot be read from the archive."
+msgstr "Acest fișier nu poate fi citit din arhivă."
 
-#: app/lib/uploads.py:120
+#: app/lib/uploads.py:122
 msgid "Server error: Cloudinary storage is not properly configured."
 msgstr "Eroare de server: spațiul de stocare Cloudinary nu este configurat corect."
 
-#: app/lib/uploads.py:142
+#: app/lib/uploads.py:144
 msgid "Wrong encoding. Try automatic detection."
 msgstr "Codificare greșită. Încearcă detectarea automată."
 
-#: app/lib/uploads.py:144
+#: app/lib/uploads.py:146
 msgid "This is not a subtitle file we can read."
 msgstr "Nu putem citi acest fișier ca subtitrare."
 
-#: app/lib/uploads.py:146
+#: app/lib/uploads.py:148
 msgid "There are no subtitles in this file."
 msgstr "Nu există subtitrări în acest fișier."
 
@@ -527,11 +527,11 @@ msgstr "A apărut o eroare."
 msgid "Search is not responding. Try again in a moment."
 msgstr "Căutarea nu răspunde. Încearcă din nou peste câteva momente."
 
-#: app/routes/upload.py:248
+#: app/routes/upload.py:249
 msgid "This file type is not supported."
 msgstr "Acest tip de fișier nu este acceptat."
 
-#: app/routes/upload.py:264
+#: app/routes/upload.py:265
 msgid "Saving failed. Please try again."
 msgstr "Salvarea a eșuat. Încearcă din nou."
 
@@ -1601,8 +1601,8 @@ msgid "You haven't selected any subtitles yet."
 msgstr "Nu ai selectat încă nicio subtitrare."
 
 #: templates/main/upload_subtitle.html:9
-msgid "Find the title, then add one file or a ZIP with the whole season."
-msgstr "Găsește titlul, apoi adaugă un fișier sau un ZIP cu tot sezonul."
+msgid "Find the title, then add one file or an archive with the whole season."
+msgstr "Găsește titlul, apoi adaugă un fișier sau o arhivă cu tot sezonul."
 
 #: templates/main/upload_subtitle.html:11
 msgid "This page needs JavaScript."
@@ -1788,8 +1788,8 @@ msgid "Drop the subtitle file here"
 msgstr "Trage aici fișierul de subtitrare"
 
 #: templates/main/upload_subtitle.html:176
-msgid "Drop an episode or a ZIP with the season here"
-msgstr "Trage aici un episod sau un ZIP cu sezonul"
+msgid "Drop an episode or an archive with the season here"
+msgstr "Trage aici un episod sau o arhivă cu sezonul"
 
 #: templates/main/upload_subtitle.html:177
 msgid "We will recognize the encoding and the video version."

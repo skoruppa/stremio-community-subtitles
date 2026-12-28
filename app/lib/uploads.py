@@ -8,6 +8,7 @@ import uuid
 import zipfile
 
 import aiofiles
+import rarfile
 from iso639 import Lang
 from quart import current_app
 from quart_babel import gettext as _
@@ -25,6 +26,7 @@ except ImportError:
     cloudinary = None
 
 SUBTITLE_EXTENSIONS = ('srt', 'ass', 'ssa', 'sub', 'vtt', 'txt')
+ARCHIVE_EXTENSIONS = ('zip', 'rar')
 MAX_ARCHIVE_FILES = 500
 MAX_SUBTITLE_BYTES = 15 * 1024 * 1024
 MAX_ARCHIVE_BYTES = 100 * 1024 * 1024
@@ -63,16 +65,16 @@ def language_from_name(name):
 
 def open_archive(data):
     try:
-        archive = zipfile.ZipFile(io.BytesIO(data))
-    except (zipfile.BadZipFile, ValueError, OSError):
-        raise UploadError(_('This ZIP file is damaged or is not a ZIP file.'))
-    if sum(i.file_size for i in archive.infolist() if extension_of(i.filename) in SUBTITLE_EXTENSIONS) > MAX_ARCHIVE_BYTES:
-        raise UploadError(_('The files in this ZIP are too large.'))
+        archive = (rarfile.RarFile if data[:4] == b'Rar!' else zipfile.ZipFile)(io.BytesIO(data))
+    except (zipfile.BadZipFile, rarfile.Error, ValueError, OSError):
+        raise UploadError(_('This archive is damaged or is not a ZIP or RAR file.'))
+    if sum(i.file_size or 0 for i in archive.infolist() if extension_of(i.filename) in SUBTITLE_EXTENSIONS) > MAX_ARCHIVE_BYTES:
+        raise UploadError(_('The files in this archive are too large.'))
     return archive
 
 
 def _entry_name(info):
-    if info.flag_bits & 0x800:
+    if isinstance(info, rarfile.RarInfo) or info.flag_bits & 0x800:
         return info.filename
     try:
         return info.filename.encode('cp437').decode('utf-8')
@@ -91,24 +93,24 @@ def list_archive(archive):
             found.append((index, name))
     subtitles = [item for item in found if extension_of(item[1]) != 'txt'] or found
     if not subtitles:
-        raise UploadError(_('There are no subtitles in this ZIP file.'))
+        raise UploadError(_('There are no subtitles in this archive.'))
     if len(subtitles) > MAX_ARCHIVE_FILES:
-        raise UploadError(_('This ZIP file has too many subtitles.'))
+        raise UploadError(_('This archive has too many subtitles.'))
     return subtitles
 
 
 def read_archive(archive, index):
     try:
         info = archive.infolist()[index]
-        if info.file_size > MAX_SUBTITLE_BYTES:
+        if (info.file_size or 0) > MAX_SUBTITLE_BYTES:
             raise UploadError(_('This file is too large.'))
         with archive.open(info) as entry:
             data = entry.read()
     except UploadError:
         raise
     except Exception as e:
-        current_app.logger.warning(f'Reading ZIP entry failed: {type(e).__name__}: {e}')
-        raise UploadError(_('This file cannot be read from the ZIP.'))
+        current_app.logger.warning(f'Reading archive entry failed: {type(e).__name__}: {e}')
+        raise UploadError(_('This file cannot be read from the archive.'))
     return _entry_name(info), data
 
 

@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version:  stremio-community-subtitles\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-12-28 01:28+0100\n"
+"POT-Creation-Date: 2026-12-28 01:36+0100\n"
 "PO-Revision-Date: 2026-08-27 06:51+0000\n"
 "Last-Translator: \n"
 "Language: it_IT\n"
@@ -108,43 +108,43 @@ msgstr "La tua password su OpenSubtitles.com"
 msgid "Save OpenSubtitles Settings"
 msgstr "Salva impostazioni di OpenSubtitles"
 
-#: app/lib/uploads.py:68
-msgid "This ZIP file is damaged or is not a ZIP file."
-msgstr "Questo file ZIP è danneggiato o non è un file ZIP."
-
 #: app/lib/uploads.py:70
-msgid "The files in this ZIP are too large."
-msgstr "I file in questo ZIP sono troppo grandi."
+msgid "This archive is damaged or is not a ZIP or RAR file."
+msgstr "Questo archivio è danneggiato o non è un file ZIP o RAR."
 
-#: app/lib/uploads.py:94
-msgid "There are no subtitles in this ZIP file."
-msgstr "Non ci sono sottotitoli in questo file ZIP."
+#: app/lib/uploads.py:72
+msgid "The files in this archive are too large."
+msgstr "I file in questo archivio sono troppo grandi."
 
 #: app/lib/uploads.py:96
-msgid "This ZIP file has too many subtitles."
-msgstr "Questo file ZIP contiene troppi sottotitoli."
+msgid "There are no subtitles in this archive."
+msgstr "Non ci sono sottotitoli in questo archivio."
 
-#: app/lib/uploads.py:104
+#: app/lib/uploads.py:98
+msgid "This archive has too many subtitles."
+msgstr "Questo archivio contiene troppi sottotitoli."
+
+#: app/lib/uploads.py:106
 msgid "This file is too large."
 msgstr "Questo file è troppo grande."
 
-#: app/lib/uploads.py:111
-msgid "This file cannot be read from the ZIP."
-msgstr "Impossibile leggere questo file dallo ZIP."
+#: app/lib/uploads.py:113
+msgid "This file cannot be read from the archive."
+msgstr "Impossibile leggere questo file dall'archivio."
 
-#: app/lib/uploads.py:120
+#: app/lib/uploads.py:122
 msgid "Server error: Cloudinary storage is not properly configured."
 msgstr "Errore del server: l'archivio cloud non è configurato correttamente."
 
-#: app/lib/uploads.py:142
+#: app/lib/uploads.py:144
 msgid "Wrong encoding. Try automatic detection."
 msgstr "Codifica errata. Prova il rilevamento automatico."
 
-#: app/lib/uploads.py:144
+#: app/lib/uploads.py:146
 msgid "This is not a subtitle file we can read."
 msgstr "Non riusciamo a leggere questo file come sottotitoli."
 
-#: app/lib/uploads.py:146
+#: app/lib/uploads.py:148
 msgid "There are no subtitles in this file."
 msgstr "Non ci sono sottotitoli in questo file."
 
@@ -526,11 +526,11 @@ msgstr "Si è verificato un errore."
 msgid "Search is not responding. Try again in a moment."
 msgstr "La ricerca non risponde. Riprova tra un momento."
 
-#: app/routes/upload.py:248
+#: app/routes/upload.py:249
 msgid "This file type is not supported."
 msgstr "Questo tipo di file non è supportato."
 
-#: app/routes/upload.py:264
+#: app/routes/upload.py:265
 msgid "Saving failed. Please try again."
 msgstr "Salvataggio non riuscito. Riprova."
 
@@ -1600,8 +1600,8 @@ msgid "You haven't selected any subtitles yet."
 msgstr "Non hai ancora selezionato sottotitoli."
 
 #: templates/main/upload_subtitle.html:9
-msgid "Find the title, then add one file or a ZIP with the whole season."
-msgstr "Trova il titolo, poi aggiungi un file o uno ZIP con l'intera stagione."
+msgid "Find the title, then add one file or an archive with the whole season."
+msgstr "Trova il titolo, poi aggiungi un file o un archivio con l'intera stagione."
 
 #: templates/main/upload_subtitle.html:11
 msgid "This page needs JavaScript."
@@ -1787,8 +1787,8 @@ msgid "Drop the subtitle file here"
 msgstr "Trascina qui il file dei sottotitoli"
 
 #: templates/main/upload_subtitle.html:176
-msgid "Drop an episode or a ZIP with the season here"
-msgstr "Trascina qui un episodio o uno ZIP con la stagione"
+msgid "Drop an episode or an archive with the season here"
+msgstr "Trascina qui un episodio o un archivio con la stagione"
 
 #: templates/main/upload_subtitle.html:177
 msgid "We will recognize the encoding and the video version."

@@ -19,7 +19,7 @@ Every subtitle you upload helps build a community database that benefits all use
 - **🌓 Light, Dark & System Themes** – Match the website to your preferred appearance automatically
 - **🤖 Automatic Subtitle Selection** – Subtitles are selected automatically based on your video file
 - **📤 Upload Without Watching** - Find a movie, series or anime by title and upload subtitles without starting playback
-- **📦 Whole Seasons at Once** - Upload a ZIP and every file is matched to its episode
+- **📦 Whole Seasons at Once** - Upload a ZIP or RAR archive and every file is matched to its episode
 - **🎯 Multiple Subtitle Providers** - Connect to six external providers for enhanced subtitle search
 - **🔍 Manual Provider Selection** – Choose any available subtitle from connected providers for a specific video
 - **🔗 Link to Video Version** – Linked subtitles stay synced for future viewers
@@ -33,7 +33,7 @@ Every subtitle you upload helps build a community database that benefits all use
 ### ✅ New in 0.9.0
 
 - **📤 New upload page** - Search by title with posters, pick a recently watched video, or paste an ID or a link
-- **📦 Season uploads** - Add a ZIP or many files at once, also with several seasons, and correct any match by hand
+- **📦 Season uploads** - Add a ZIP or RAR archive, or many files at once, also with several seasons, and correct any match by hand
 - **🔤 Automatic encoding detection** - No more guessing the encoding of your file
 - **🆔 TVDB IDs** - Videos opened with a TVDB ID now find subtitles too
 - **⏸️ Pause a provider** - Turn a provider off without disconnecting it
@@ -85,7 +85,7 @@ Once connected:
 
 1. Open the [upload page](https://stremio-community-subtitles.top/content/upload)
 2. Search for the title, or paste an ID or a link from IMDb or Kitsu
-3. Drop one subtitle file, several files, or a ZIP with the whole season
+3. Drop one subtitle file, several files, or a ZIP or RAR archive with the whole season
 4. Check the matched episodes, correct them if needed, and upload
 
 Later, you can link them to a specific video hash once confirmed in sync.

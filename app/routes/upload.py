@@ -15,7 +15,7 @@ from ..lib.metadata import get_metadata_batch, resize_poster
 from ..lib.release_episode import guess_episodes
 from ..lib.titles import build_content_id, get_titles, is_title_id, search_titles, split_content_id
 from ..lib.uploads import (
-    MAX_ARCHIVE_FILES, SUBTITLE_EXTENSIONS, UploadError, extension_of, language_from_name, list_archive,
+    ARCHIVE_EXTENSIONS, MAX_ARCHIVE_FILES, SUBTITLE_EXTENSIONS, UploadError, extension_of, language_from_name, list_archive,
     open_archive, read_archive, save_subtitle, select_subtitles
 )
 from ..models import User, UserActivity
@@ -151,7 +151,7 @@ async def inspect_files():
     found, errors = [], []
     for index, file in enumerate((await request.files).getlist('files')):
         name = sanitize_filename(file.filename) or 'subtitle'
-        if extension_of(name) != 'zip':
+        if extension_of(name) not in ARCHIVE_EXTENSIONS:
             found.append({'file': index, 'entry': None, 'name': name})
             continue
         try:
@@ -236,13 +236,14 @@ async def submit():
             archives[file_index] = open_archive(files[file_index].read())
         return read_archive(archives[file_index], entry)
 
-    limit = asyncio.Semaphore(_PARALLEL_SAVES)
+    limit, reading = asyncio.Semaphore(_PARALLEL_SAVES), asyncio.Lock()
 
     async def save_item(key, season, episode):
         async with limit:
             name = files[key[0]].filename
             try:
-                name, data = read_item(*key)
+                async with reading:
+                    name, data = await asyncio.to_thread(read_item, *key)
                 extension = extension_of(name)
                 if extension not in SUBTITLE_EXTENSIONS:
                     raise UploadError(_('This file type is not supported.'))
