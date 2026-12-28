@@ -255,7 +255,7 @@
         <!-- Page Content -->
         {% block content %}{% endblock %} {# Corrected syntax #}
 
-        {% if current_user.is_authenticated and (config.TMDB_KEY or config.TVDB_API_KEY) %}
+        {% if (current_user.is_authenticated or request.endpoint == 'main.index') and (config.TMDB_KEY or config.TVDB_API_KEY) %}
         <section class="credits" aria-label="{{ _('Credits') }}">
             {% if config.TMDB_KEY %}
             <div>

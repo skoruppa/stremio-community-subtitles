@@ -19,10 +19,11 @@
 {%- endif -%}
 {% endmacro %}
 
-{% macro kind_tag(content_id, content_type) %}
-{% set kind = content_kind(content_id, content_type) %}
+{% macro kind_badge(kind) %}
 <span class="tag tag-{{ kind }}">{% if kind == 'anime' %}{{ _('Anime') }}{% elif kind == 'movie' %}{{ _('Movie') }}{% elif kind == 'series' %}{{ _('Series') }}{% else %}{{ kind|capitalize }}{% endif %}</span>
 {% endmacro %}
+
+{% macro kind_tag(content_id, content_type) %}{{ kind_badge(content_kind(content_id, content_type)) }}{% endmacro %}
 
 {% macro provider_tag(name) %}
 {% set provider = get_provider(name) %}

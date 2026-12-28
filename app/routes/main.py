@@ -12,6 +12,7 @@ from ..models import User, UserActivity, Subtitle, UserSubtitleSelection, Subtit
 from ..forms import LanguagePreferenceForm
 from ..providers.registry import ProviderRegistry
 from ..lib.metadata import get_metadata
+from ..lib.showcase import random_slides
 from ..extensions import async_session_maker
 from ..languages import LANGUAGES, LANGUAGE_DICT
 from .utils import check_opensubtitles_token
@@ -31,7 +32,7 @@ async def index():
     if await current_user.is_authenticated:
         return redirect(url_for('main.dashboard'))
     else:
-        return await render_template('main/index.html')
+        return await render_template('main/index.html', slides=random_slides([provider.name for provider in ProviderRegistry.get_all()]))
 
 
 @main_bp.route('/dashboard')

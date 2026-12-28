@@ -1,5 +1,5 @@
 {% extends "base.html" %}
-{% from "_ui.html" import provider_tag, source_tags, tag %}
+{% from "_ui.html" import heading, kind_badge, place, poster, provider_tag, source_tags, tag %}
 
 {% block content %}
 <div class="page home">
@@ -20,20 +20,29 @@
                 <a href="{{ url_for('auth.login') }}" class="btn btn-primary btn-lg"><i class="fas fa-right-to-bracket" aria-hidden="true"></i>{{ _('Login') }}</a>
             </div>
         </div>
-        <div class="panel" aria-hidden="true">
-            <div class="d-flex align-items-center gap-3">
-                <span class="poster poster-md"><i class="fas fa-film"></i></span>
-                <div><div class="fs-5 fw-bold">Dark <span class="title-year">(2017)</span></div><span class="small-text">{{ _('Season {season}, episode {episode}').format(season=1, episode=4) }}</span></div>
+        <div id="showcase" class="panel showcase" aria-hidden="true">
+            {% for slide in slides %}
+            <div class="showcase-slide{% if loop.first %} is-shown{% endif %}">
+                <div class="showcase-title">
+                    {{ poster(slide.poster, 'lg') }}
+                    <div class="names">
+                        <div class="fw-bold">{{ heading(slide) }}</div>
+                        {% set where = place(slide) %}
+                        <div class="title-place">{{ kind_badge(slide.kind) }}{% if where %} <span>{{ where }}</span>{% endif %}</div>
+                    </div>
+                </div>
+                <div class="home-choice">
+                    <span class="connected fw-semibold small-text">{{ _('First in the list in Nuvio/Stremio') }}</span>
+                    <span class="fw-semibold names">{{ slide.chosen }}</span>
+                    <div class="tags">{{ source_tags('community') }}{{ tag('green', 'check', _('Matches Current Video')) }}</div>
+                </div>
+                <ul class="rows plain-list">
+                    {% for name, provider in slide.others %}
+                    <li><div class="d-flex flex-column gap-1"><span class="fw-semibold names">{{ name }}</span><div class="tags">{{ provider_tag(provider) }}</div></div></li>
+                    {% endfor %}
+                </ul>
             </div>
-            <div class="home-choice">
-                <span class="connected fw-semibold small-text">{{ _('First in the list in Nuvio/Stremio') }}</span>
-                <span class="fw-semibold names">Dark.S01E04.1080p.WEB-DL</span>
-                <div class="tags">{{ source_tags('community') }}{{ tag('green', 'check', _('Matches Current Video')) }}</div>
-            </div>
-            <ul class="rows plain-list">
-                <li><div class="d-flex flex-column gap-1"><span class="fw-semibold names">Dark.S01E04.720p.WEBRip</span><div class="tags">{{ provider_tag('opensubtitles') }}</div></div></li>
-                <li><div class="d-flex flex-column gap-1"><span class="fw-semibold names">Dark 1x04 BluRay 1080p</span><div class="tags">{{ provider_tag('subsource') }}</div></div></li>
-            </ul>
+            {% endfor %}
         </div>
     </section>
 
@@ -72,4 +81,9 @@
         </ol>
     </section>
 </div>
+{% endblock %}
+
+{% block scripts %}
+{{ super() }}
+<script src="{{ url_for('static', filename='js/home.js') }}?v={{ js_versions['home.js'] }}"></script>
 {% endblock %}
