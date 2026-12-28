@@ -11,7 +11,7 @@ from sqlalchemy import func, select
 from ..models import User, UserActivity, Subtitle, UserSubtitleSelection, SubtitleVote
 from ..forms import LanguagePreferenceForm
 from ..providers.registry import ProviderRegistry
-from ..lib.metadata import get_metadata
+from ..lib.metadata import display_title, get_metadata
 from ..extensions import async_session_maker
 from ..languages import LANGUAGES, LANGUAGE_DICT
 from .utils import check_opensubtitles_token
@@ -63,14 +63,7 @@ async def dashboard():
     async def _fetch_meta(activity):
         meta = await get_metadata(activity.content_id, activity.content_type)
         if meta:
-            title = meta.get('title', activity.content_id)
-            if meta.get('season') is not None and meta.get('episode') is not None:
-                title = f"{title} S{meta['season']:02d}E{meta['episode']:02d}"
-            elif meta.get('season') is not None:
-                title = f"{title} S{meta['season']:02d}"
-            if meta.get('year'):
-                title = f"{title} ({meta['year']})"
-            meta['display_title'] = title
+            meta['display_title'] = display_title(meta, activity.content_id)
             return (activity.id, meta)
         return None
     

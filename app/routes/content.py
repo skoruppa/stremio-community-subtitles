@@ -6,7 +6,7 @@ from sqlalchemy.orm import joinedload
 from sqlalchemy import select
 from ..models import UserActivity, Subtitle, UserSubtitleSelection, SubtitleVote, User
 from iso639 import Lang
-from ..lib.metadata import get_metadata
+from ..lib.metadata import display_title, get_metadata
 from ..languages import LANGUAGES, LANGUAGE_DICT, LANGUAGE_FLAGS
 from ..extensions import async_session_maker
 from .utils import get_active_subtitle_details, check_opensubtitles_token
@@ -49,18 +49,11 @@ async def content_detail(activity_id):
 
     # Add display_title to metadata and extract season/episode
     if metadata:
-        title = metadata.get('title', activity.content_id)
-        if metadata.get('season') is not None and metadata.get('episode') is not None:
-            title = f"{title} S{metadata['season']:02d}E{metadata['episode']:02d}"
-        elif metadata.get('season') is not None:
-            title = f"{title} S{metadata['season']:02d}"
-        if metadata.get('year'):
-            title = f"{title} ({metadata['year']})"
         if metadata.get('season'):
             season = metadata['season']
         if metadata.get('episode'):
             episode = metadata['episode']
-        metadata['display_title'] = title
+        metadata['display_title'] = display_title(metadata, activity.content_id)
     else:
         if activity.content_type == 'series':
             content_parts = activity.content_id.split(':')

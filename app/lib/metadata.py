@@ -339,6 +339,16 @@ async def get_metadata(content_id, content_type=None):
     return result
 
 
+def display_title(meta, fallback):
+    title = meta.get('title') or fallback
+    season, episode = meta.get('season'), meta.get('episode')
+    if season is not None:
+        marker = f'S{season:02d}' if episode is None else f'S{season:02d}E{episode:02d}'
+        if marker not in title:
+            title = f'{title} {marker}'
+    return f"{title} ({meta['year']})" if meta.get('year') else title
+
+
 async def get_metadata_batch(content_types):
     results = await asyncio.gather(
         *[get_metadata(content_id, content_type) for content_id, content_type in content_types.items()],
