@@ -33,13 +33,16 @@
 {% endmacro %}
 
 {% macro row(entry, hidden=false) %}
-<li class="{{ 'is-own' if entry.own }}" data-source="{{ 'community' if entry.community else entry.source }}"{% if hidden %} hidden{% endif %}>
+<li class="{{ ['is-own' if entry.own, 'is-chosen' if entry.chosen]|select|join(' ') }}"{% if entry.chosen %} aria-current="true"{% endif %} data-source="{{ 'community' if entry.community else entry.source }}"{% if hidden %} hidden{% endif %}>
     <div class="row-body">
         <div class="names">{{ details(entry) }}</div>
         <div class="row-actions">
             {% if entry.can_delete %}
             {{ delete_button(url_for('subtitles.delete_subtitle', subtitle_id=entry.id), _('Delete Subtitle'), _('Are you sure you want to delete this subtitle? This action cannot be undone.'), activity.id) }}
             {% endif %}
+            {% if entry.chosen %}
+            <span class="btn btn-success pe-none"><i class="fas fa-circle-check" aria-hidden="true"></i>{{ _('Selected') }}</span>
+            {% else %}
             {% if entry.community %}
             <form action="{{ url_for('subtitles.select_subtitle', activity_id=activity.id, subtitle_id=entry.id) }}" method="POST">
                 {{ csrf() }}
@@ -51,6 +54,7 @@
             {% endif %}
                 <button type="submit" class="btn btn-outline-primary"><i class="fas fa-check" aria-hidden="true"></i>{{ _('Select') }}</button>
             </form>
+            {% endif %}
         </div>
     </div>
 </li>
@@ -164,9 +168,9 @@
         </section>
         {% endif %}
         {% if language.count or not has_providers %}
-        <section class="panel" aria-label="{{ _('Other subtitles') }}">
+        <section class="panel" aria-label="{{ _('All subtitles') }}">
             {% if language.count %}
-            <h2 class="fs-5">{{ _('Other subtitles') }}</h2>
+            <h2 class="fs-5">{{ _('All subtitles') }}</h2>
             {% endif %}
             {% if (language.community and language.sources) or language.sources|length > 1 %}
             <div class="pills" role="group" aria-label="{{ _('Source') }}">
@@ -185,17 +189,18 @@
                     {% for entry in language.community %}{{ row(entry) }}{% endfor %}
                 </ul>
                 {% else %}
-                <p class="muted">{{ _('The community has not added any other subtitles here yet.') }} <a href="{{ upload_url }}">{{ _('Add yours') }}</a></p>
+                <p class="muted">{{ _('The community has not added any subtitles here yet.') }} <a href="{{ upload_url }}">{{ _('Add yours') }}</a></p>
                 {% endif %}
             </div>
             {% endif %}
             <div class="group" data-group="providers">
                 <h3>{{ _('Providers') }} <span class="title-year" data-total>{{ language.providers|length }}</span></h3>
                 {% if language.providers %}
+                {% set rest = language.providers[limit:]|rejectattr('chosen')|list|length %}
                 <ul class="rows plain-list" data-limit="{{ limit }}">
-                    {% for entry in language.providers %}{{ row(entry, loop.index > limit) }}{% endfor %}
+                    {% for entry in language.providers %}{{ row(entry, loop.index > limit and not entry.chosen) }}{% endfor %}
                 </ul>
-                <button type="button" class="btn btn-outline-primary" data-more="{{ _('Show the rest ({n})') }}"{% if language.providers|length <= limit %} hidden{% endif %}><i class="fas fa-chevron-down" aria-hidden="true"></i><span>{{ _('Show the rest ({n})').format(n=language.providers|length - limit) }}</span></button>
+                <button type="button" class="btn btn-outline-primary" data-more="{{ _('Show the rest ({n})') }}"{% if not rest %} hidden{% endif %}><i class="fas fa-chevron-down" aria-hidden="true"></i><span>{{ _('Show the rest ({n})').format(n=rest) }}</span></button>
                 {% elif not has_providers %}
                 <p class="muted">{{ _('You have no connected providers.') }} <a href="{{ url_for('main.account_settings') }}">{{ _('Configure providers in your account settings') }}</a></p>
                 {% else %}

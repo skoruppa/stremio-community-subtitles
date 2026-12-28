@@ -33,7 +33,7 @@
             if (!list) return;
             const rows = [...list.children];
             const found = rows.filter((row) => !source || row.dataset.source === source);
-            const shown = new Set(expanded ? found : found.slice(0, Number(list.dataset.limit)));
+            const shown = new Set(found.filter((row, index) => expanded || index < Number(list.dataset.limit) || row.classList.contains('is-chosen')));
             for (const row of rows) row.hidden = !shown.has(row);
             panel.querySelector('[data-total]').textContent = found.length;
             more.hidden = shown.size === found.length;

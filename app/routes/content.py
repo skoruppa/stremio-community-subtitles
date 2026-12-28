@@ -266,17 +266,20 @@ async def content_detail(activity_id):
                 for result in results if result.language.lower() == lang_code
             ]
             if current:
-                same = lambda entry: (entry['source'], entry['id']) == (current['source'], current['id'])
-                if not current.get('community'):
-                    current = next(filter(same, providers), current)
-                community = [entry for entry in community if entry['id'] != current['id']]
-                providers = [entry for entry in providers if not same(entry)]
+                group = community if current.get('community') else providers
+                listed = next((entry for entry in group if (entry['source'], entry['id']) == (current['source'], current['id'])), None)
+                if listed is None:
+                    listed = current
+                    group.append(listed)
+                elif not current.get('community'):
+                    current = listed
+                listed['chosen'] = True
 
             languages.append({
                 'code': lang_code,
                 'name': LANGUAGE_DICT.get(lang_code, lang_code),
                 'flag': LANGUAGE_FLAGS.get(lang_code, ''),
-                'count': len(community) + len(providers) + bool(current),
+                'count': len(community) + len(providers),
                 'current': current,
                 'auto': active_subtitle_info['auto'],
                 'community': sorted(community, key=lambda entry: (not entry['own'], not _fits(entry))),

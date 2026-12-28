@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version:  stremio-community-subtitles\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-12-28 02:31+0100\n"
+"POT-Creation-Date: 2026-12-28 02:40+0100\n"
 "PO-Revision-Date: 2026-12-28 00:40+0000\n"
 "Last-Translator: \n"
 "Language: vi_VN\n"
@@ -684,8 +684,8 @@ msgstr "Phim bộ"
 msgid "Yours"
 msgstr "Của bạn"
 
-#: templates/_ui.html:36 templates/main/content_detail.html:169
-#: templates/main/content_detail.html:177
+#: templates/_ui.html:36 templates/main/content_detail.html:178
+#: templates/main/content_detail.html:186
 msgid "Community"
 msgstr "Cộng đồng"
 
@@ -746,7 +746,7 @@ msgid "Install Addon"
 msgstr "Cài đặt Addon"
 
 #: templates/base.html:198 templates/main/_library.html:6
-#: templates/main/content_detail.html:133 templates/main/dashboard.html:23
+#: templates/main/content_detail.html:142 templates/main/dashboard.html:23
 #: templates/main/upload_subtitle.html:3 templates/main/upload_subtitle.html:8
 msgid "Upload Subtitles"
 msgstr "Tải lên phụ đề"
@@ -758,7 +758,7 @@ msgstr "Phụ đề của tôi"
 
 #: templates/base.html:208 templates/main/account_settings.html:5
 #: templates/main/account_settings.html:16
-#: templates/main/content_detail.html:146
+#: templates/main/content_detail.html:155
 msgid "Account Settings"
 msgstr "Cài đặt tài khoản"
 
@@ -984,7 +984,8 @@ msgstr "Thiết bị mới? Hãy cài addon bằng liên kết cá nhân của b
 msgid "Uploaded"
 msgstr "Đã tải lên"
 
-#: templates/main/_library.html:11 templates/main/dashboard.html:72
+#: templates/main/_library.html:11 templates/main/content_detail.html:44
+#: templates/main/dashboard.html:72
 msgid "Selected"
 msgstr "Đã chọn"
 
@@ -996,7 +997,7 @@ msgstr "Bình chọn"
 msgid "Hash Match"
 msgstr "Khớp mã Hash"
 
-#: templates/main/_library.html:42 templates/main/content_detail.html:130
+#: templates/main/_library.html:42 templates/main/content_detail.html:139
 #, python-format
 msgid "Video Hash: %(hash)s"
 msgstr "Mã Hash của Video: %(hash)s"
@@ -1251,127 +1252,127 @@ msgstr "Lượt tải:"
 msgid "Votes:"
 msgstr "Lượt bình chọn:"
 
-#: templates/main/content_detail.html:41 templates/main/content_detail.html:106
+#: templates/main/content_detail.html:41 templates/main/content_detail.html:104
 #: templates/main/my_subtitles.html:17
 msgid "Delete Subtitle"
 msgstr "Xóa phụ đề"
 
-#: templates/main/content_detail.html:41 templates/main/content_detail.html:106
+#: templates/main/content_detail.html:41 templates/main/content_detail.html:104
 msgid "Are you sure you want to delete this subtitle? This action cannot be undone."
 msgstr "Bạn có chắc chắn muốn xóa phụ đề này? Hành động này không thể hoàn tác."
 
-#: templates/main/content_detail.html:52
+#: templates/main/content_detail.html:55
 msgid "Select"
 msgstr "Chọn"
 
-#: templates/main/content_detail.html:60
+#: templates/main/content_detail.html:64
 #: templates/main/selected_subtitles.html:6
 #: templates/main/selected_subtitles.html:12
 msgid "Selected Subtitles"
 msgstr "Phụ đề đã chọn"
 
-#: templates/main/content_detail.html:64 templates/main/index.html:29
+#: templates/main/content_detail.html:68 templates/main/index.html:29
 msgid "First in the list in Nuvio/Stremio"
 msgstr "Đứng đầu danh sách trong Nuvio/Stremio"
 
-#: templates/main/content_detail.html:65
+#: templates/main/content_detail.html:69
 msgid "The others are in the list below them."
 msgstr "Các phụ đề khác nằm bên dưới trong danh sách."
 
-#: templates/main/content_detail.html:67
+#: templates/main/content_detail.html:71
 msgid "Nuvio/Stremio will show these subtitles"
 msgstr "Nuvio/Stremio sẽ hiển thị phụ đề này"
 
-#: templates/main/content_detail.html:71
+#: templates/main/content_detail.html:75
 msgid "Auto Selected"
 msgstr "Tự động chọn"
 
-#: templates/main/content_detail.html:73
+#: templates/main/content_detail.html:77
 msgid "User Selected"
 msgstr "Người dùng chọn"
 
-#: templates/main/content_detail.html:94
+#: templates/main/content_detail.html:100
 msgid "Link this subtitle to the current video version for the community"
 msgstr "Liên kết phụ đề này với phiên bản video hiện tại cho cộng đồng"
 
-#: templates/main/content_detail.html:94
+#: templates/main/content_detail.html:100
 msgid "They fit my file"
 msgstr "Khớp với tệp của tôi"
 
-#: templates/main/content_detail.html:97
+#: templates/main/content_detail.html:109
 msgid "Download"
 msgstr "Tải xuống"
 
-#: templates/main/content_detail.html:102
+#: templates/main/content_detail.html:114
 #: templates/main/selected_subtitles.html:31
 msgid "Reset choice"
 msgstr "Đặt lại lựa chọn"
 
-#: templates/main/content_detail.html:118
+#: templates/main/content_detail.html:127
 msgid "Content Information"
 msgstr "Thông tin nội dung"
 
-#: templates/main/content_detail.html:126
+#: templates/main/content_detail.html:135
 msgid "Your file:"
 msgstr "Tệp của bạn:"
 
-#: templates/main/content_detail.html:137
+#: templates/main/content_detail.html:146
 #: templates/main/upload_subtitle.html:76
 msgid "Subtitle Language"
 msgstr "Ngôn ngữ phụ đề"
 
-#: templates/main/content_detail.html:145
+#: templates/main/content_detail.html:154
 msgid "No languages selected"
 msgstr "Chưa chọn ngôn ngữ nào"
 
-#: templates/main/content_detail.html:157
+#: templates/main/content_detail.html:166
 msgid "No subtitles in this language yet"
 msgstr "Chưa có phụ đề bằng ngôn ngữ này"
 
-#: templates/main/content_detail.html:158
+#: templates/main/content_detail.html:167
 msgid "Be the first to upload subtitles"
 msgstr "Hãy là người đầu tiên tải lên phụ đề"
 
-#: templates/main/content_detail.html:162
-#: templates/main/content_detail.html:164
-msgid "Other subtitles"
-msgstr "Phụ đề khác"
+#: templates/main/content_detail.html:171
+#: templates/main/content_detail.html:173
+msgid "All subtitles"
+msgstr "Tất cả phụ đề"
 
-#: templates/main/content_detail.html:167
+#: templates/main/content_detail.html:176
 msgid "Source"
 msgstr "Nguồn"
 
-#: templates/main/content_detail.html:168
+#: templates/main/content_detail.html:177
 #: templates/main/upload_subtitle.html:21
 msgid "All"
 msgstr "Tất cả"
 
-#: templates/main/content_detail.html:183
-msgid "The community has not added any other subtitles here yet."
-msgstr "Cộng đồng chưa thêm phụ đề nào khác ở đây."
+#: templates/main/content_detail.html:192
+msgid "The community has not added any subtitles here yet."
+msgstr "Cộng đồng chưa thêm phụ đề nào ở đây."
 
-#: templates/main/content_detail.html:183
+#: templates/main/content_detail.html:192
 msgid "Add yours"
 msgstr "Thêm phụ đề của bạn"
 
-#: templates/main/content_detail.html:188
+#: templates/main/content_detail.html:197
 msgid "Providers"
 msgstr "Nhà cung cấp"
 
-#: templates/main/content_detail.html:193
+#: templates/main/content_detail.html:203
 #, python-brace-format
 msgid "Show the rest ({n})"
 msgstr "Hiện phần còn lại ({n})"
 
-#: templates/main/content_detail.html:195
+#: templates/main/content_detail.html:205
 msgid "You have no connected providers."
 msgstr "Bạn chưa kết nối nhà cung cấp nào."
 
-#: templates/main/content_detail.html:195
+#: templates/main/content_detail.html:205
 msgid "Configure providers in your account settings"
 msgstr "Cấu hình nhà cung cấp trong cài đặt tài khoản"
 
-#: templates/main/content_detail.html:197
+#: templates/main/content_detail.html:207
 msgid "No subtitles found from providers for your criteria and preferred languages."
 msgstr "Không tìm thấy phụ đề từ nhà cung cấp cho tiêu chí và ngôn ngữ ưu tiên của bạn."
 

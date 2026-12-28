@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version:  stremio-community-subtitles\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-12-28 02:31+0100\n"
+"POT-Creation-Date: 2026-12-28 02:40+0100\n"
 "PO-Revision-Date: 2026-12-28 00:40+0000\n"
 "Last-Translator: \n"
 "Language: de_DE\n"
@@ -684,8 +684,8 @@ msgstr "Serie"
 msgid "Yours"
 msgstr "Deine"
 
-#: templates/_ui.html:36 templates/main/content_detail.html:169
-#: templates/main/content_detail.html:177
+#: templates/_ui.html:36 templates/main/content_detail.html:178
+#: templates/main/content_detail.html:186
 msgid "Community"
 msgstr "Community"
 
@@ -746,7 +746,7 @@ msgid "Install Addon"
 msgstr "Addon installieren"
 
 #: templates/base.html:198 templates/main/_library.html:6
-#: templates/main/content_detail.html:133 templates/main/dashboard.html:23
+#: templates/main/content_detail.html:142 templates/main/dashboard.html:23
 #: templates/main/upload_subtitle.html:3 templates/main/upload_subtitle.html:8
 msgid "Upload Subtitles"
 msgstr "Untertitel hochladen"
@@ -758,7 +758,7 @@ msgstr "Meine Untertitel"
 
 #: templates/base.html:208 templates/main/account_settings.html:5
 #: templates/main/account_settings.html:16
-#: templates/main/content_detail.html:146
+#: templates/main/content_detail.html:155
 msgid "Account Settings"
 msgstr "Kontoeinstellungen"
 
@@ -984,7 +984,8 @@ msgstr "Neues Gerät? Installiere das Addon mit deinem persönlichen Link."
 msgid "Uploaded"
 msgstr "Hochgeladen"
 
-#: templates/main/_library.html:11 templates/main/dashboard.html:72
+#: templates/main/_library.html:11 templates/main/content_detail.html:44
+#: templates/main/dashboard.html:72
 msgid "Selected"
 msgstr "Ausgewählt"
 
@@ -996,7 +997,7 @@ msgstr "Bewertungen"
 msgid "Hash Match"
 msgstr "Hash stimmt überein"
 
-#: templates/main/_library.html:42 templates/main/content_detail.html:130
+#: templates/main/_library.html:42 templates/main/content_detail.html:139
 #, python-format
 msgid "Video Hash: %(hash)s"
 msgstr "Video-Hash: %(hash)s"
@@ -1251,127 +1252,127 @@ msgstr "Downloads:"
 msgid "Votes:"
 msgstr "Bewertungen:"
 
-#: templates/main/content_detail.html:41 templates/main/content_detail.html:106
+#: templates/main/content_detail.html:41 templates/main/content_detail.html:104
 #: templates/main/my_subtitles.html:17
 msgid "Delete Subtitle"
 msgstr "Untertitel löschen"
 
-#: templates/main/content_detail.html:41 templates/main/content_detail.html:106
+#: templates/main/content_detail.html:41 templates/main/content_detail.html:104
 msgid "Are you sure you want to delete this subtitle? This action cannot be undone."
 msgstr "Möchtest du diesen Untertitel wirklich löschen? Das kann nicht rückgängig gemacht werden."
 
-#: templates/main/content_detail.html:52
+#: templates/main/content_detail.html:55
 msgid "Select"
 msgstr "Auswählen"
 
-#: templates/main/content_detail.html:60
+#: templates/main/content_detail.html:64
 #: templates/main/selected_subtitles.html:6
 #: templates/main/selected_subtitles.html:12
 msgid "Selected Subtitles"
 msgstr "Ausgewählte Untertitel"
 
-#: templates/main/content_detail.html:64 templates/main/index.html:29
+#: templates/main/content_detail.html:68 templates/main/index.html:29
 msgid "First in the list in Nuvio/Stremio"
 msgstr "Ganz oben in der Liste in Nuvio/Stremio"
 
-#: templates/main/content_detail.html:65
+#: templates/main/content_detail.html:69
 msgid "The others are in the list below them."
 msgstr "Die anderen stehen in der Liste darunter."
 
-#: templates/main/content_detail.html:67
+#: templates/main/content_detail.html:71
 msgid "Nuvio/Stremio will show these subtitles"
 msgstr "Nuvio/Stremio zeigt diese Untertitel"
 
-#: templates/main/content_detail.html:71
+#: templates/main/content_detail.html:75
 msgid "Auto Selected"
 msgstr "Automatisch ausgewählt"
 
-#: templates/main/content_detail.html:73
+#: templates/main/content_detail.html:77
 msgid "User Selected"
 msgstr "Vom Benutzer ausgewählt"
 
-#: templates/main/content_detail.html:94
+#: templates/main/content_detail.html:100
 msgid "Link this subtitle to the current video version for the community"
 msgstr "Diesen Untertitel für die Community mit der aktuellen Videoversion verknüpfen"
 
-#: templates/main/content_detail.html:94
+#: templates/main/content_detail.html:100
 msgid "They fit my file"
 msgstr "Passen zu meiner Datei"
 
-#: templates/main/content_detail.html:97
+#: templates/main/content_detail.html:109
 msgid "Download"
 msgstr "Herunterladen"
 
-#: templates/main/content_detail.html:102
+#: templates/main/content_detail.html:114
 #: templates/main/selected_subtitles.html:31
 msgid "Reset choice"
 msgstr "Auswahl zurücksetzen"
 
-#: templates/main/content_detail.html:118
+#: templates/main/content_detail.html:127
 msgid "Content Information"
 msgstr "Informationen zum Inhalt"
 
-#: templates/main/content_detail.html:126
+#: templates/main/content_detail.html:135
 msgid "Your file:"
 msgstr "Deine Datei:"
 
-#: templates/main/content_detail.html:137
+#: templates/main/content_detail.html:146
 #: templates/main/upload_subtitle.html:76
 msgid "Subtitle Language"
 msgstr "Sprache der Untertitel"
 
-#: templates/main/content_detail.html:145
+#: templates/main/content_detail.html:154
 msgid "No languages selected"
 msgstr "Keine Sprachen ausgewählt"
 
-#: templates/main/content_detail.html:157
+#: templates/main/content_detail.html:166
 msgid "No subtitles in this language yet"
 msgstr "Noch keine Untertitel in dieser Sprache"
 
-#: templates/main/content_detail.html:158
+#: templates/main/content_detail.html:167
 msgid "Be the first to upload subtitles"
 msgstr "Lade als Erster Untertitel hoch"
 
-#: templates/main/content_detail.html:162
-#: templates/main/content_detail.html:164
-msgid "Other subtitles"
-msgstr "Andere Untertitel"
+#: templates/main/content_detail.html:171
+#: templates/main/content_detail.html:173
+msgid "All subtitles"
+msgstr "Alle Untertitel"
 
-#: templates/main/content_detail.html:167
+#: templates/main/content_detail.html:176
 msgid "Source"
 msgstr "Quelle"
 
-#: templates/main/content_detail.html:168
+#: templates/main/content_detail.html:177
 #: templates/main/upload_subtitle.html:21
 msgid "All"
 msgstr "Alle"
 
-#: templates/main/content_detail.html:183
-msgid "The community has not added any other subtitles here yet."
-msgstr "Die Community hat hier noch keine weiteren Untertitel hinzugefügt."
+#: templates/main/content_detail.html:192
+msgid "The community has not added any subtitles here yet."
+msgstr "Die Community hat hier noch keine Untertitel hinzugefügt."
 
-#: templates/main/content_detail.html:183
+#: templates/main/content_detail.html:192
 msgid "Add yours"
 msgstr "Eigene hinzufügen"
 
-#: templates/main/content_detail.html:188
+#: templates/main/content_detail.html:197
 msgid "Providers"
 msgstr "Anbieter"
 
-#: templates/main/content_detail.html:193
+#: templates/main/content_detail.html:203
 #, python-brace-format
 msgid "Show the rest ({n})"
 msgstr "Weitere anzeigen ({n})"
 
-#: templates/main/content_detail.html:195
+#: templates/main/content_detail.html:205
 msgid "You have no connected providers."
 msgstr "Du hast keine verbundenen Anbieter."
 
-#: templates/main/content_detail.html:195
+#: templates/main/content_detail.html:205
 msgid "Configure providers in your account settings"
 msgstr "Richte Anbieter in deinen Kontoeinstellungen ein,"
 
-#: templates/main/content_detail.html:197
+#: templates/main/content_detail.html:207
 msgid "No subtitles found from providers for your criteria and preferred languages."
 msgstr "Bei den Anbietern wurden keine passenden Untertitel in deinen bevorzugten Sprachen gefunden."
 
