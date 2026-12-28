@@ -8,21 +8,21 @@
   <img src="https://raw.githubusercontent.com/skoruppa/stremio-community-subtitles/refs/heads/main/static/logo.png" alt="SCS Logo" width="256">
 </div>
 
-A Stremio addon that enables you to use custom subtitles on any device – something normally only possible on desktop Stremio. Simply upload your subtitle files for the video you just started watching, and they'll be instantly available across all your devices through the addon.
+A Nuvio/Stremio addon that enables you to use custom subtitles on any device - something normally only possible on a desktop. Simply upload your subtitle files for the video you just started watching, and they'll be instantly available across all your devices through the addon.
 
 Every subtitle you upload helps build a community database that benefits all users. Multiple subtitle provider integrations (OpenSubtitles, SubDL, SubSource, Subs.ro, Napisy24, TheSubtitleDB) allow manual selection of any available subtitles and linking them to specific video versions, ensuring perfectly synchronized subtitles for future viewers.
 
 ## ✨ Features
 
-- **📱 Cross-Device Subtitle Support** – Use custom subtitles on web, mobile, TV, or desktop
-- **🌍 Community Database** – Your uploads help other users watching the same files
-- **🌓 Light, Dark & System Themes** – Match the website to your preferred appearance automatically
-- **🤖 Automatic Subtitle Selection** – Subtitles are selected automatically based on your video file
+- **📱 Cross-Device Subtitle Support** - Use custom subtitles on web, mobile, TV, or desktop
+- **🌍 Community Database** - Your uploads help other users watching the same files
+- **🌓 Light, Dark & System Themes** - Match the website to your preferred appearance automatically
+- **🤖 Automatic Subtitle Selection** - Subtitles are selected automatically based on your video file
 - **📤 Upload Without Watching** - Find a movie, series or anime by title and upload subtitles without starting playback
 - **📦 Whole Seasons at Once** - Upload a ZIP or RAR archive and every file is matched to its episode
 - **🎯 Multiple Subtitle Providers** - Connect to six external providers for enhanced subtitle search
-- **🔍 Manual Provider Selection** – Choose any available subtitle from connected providers for a specific video
-- **🔗 Link to Video Version** – Linked subtitles stay synced for future viewers
+- **🔍 Manual Provider Selection** - Choose any available subtitle from connected providers for a specific video
+- **🔗 Link to Video Version** - Linked subtitles stay synced for future viewers
 - **🧠 Viewing History Integration**
 - **🗳️ Voting System**
 - **🧹 Manage Your Data**
@@ -32,12 +32,14 @@ Every subtitle you upload helps build a community database that benefits all use
 
 ### ✅ New in 0.9.0
 
+- **🎨 New look** - Every page is redesigned, for phones too, with your own subtitles highlighted and community subtitles always first
 - **📤 New upload page** - Search by title with posters, pick a recently watched video, or paste an ID or a link
 - **📦 Season uploads** - Add a ZIP or RAR archive, or many files at once, also with several seasons, and correct any match by hand
 - **🔤 Automatic encoding detection** - No more guessing the encoding of your file
 - **🆔 TVDB IDs** - Videos opened with a TVDB ID now find subtitles too
 - **⏸️ Pause a provider** - Turn a provider off without disconnecting it
-- **🏷️ Clearer labels** - The subtitle list shows where each subtitle comes from
+- **🏷️ Clearer labels** - See where each subtitle comes from and whether it was selected automatically or by you, and reset your choice with one click
+- **⬇️ Install in Nuvio** - One click installation in Nuvio, next to Stremio
 - **🌍 More subtitle languages** - Bosnian and Malayalam
 - **🌐 Website in 16 languages** - German, Russian, Japanese and Romanian are new
 - **🚀 Performance** - Faster pages, subtitle lists and downloads
@@ -49,10 +51,9 @@ Every subtitle you upload helps build a community database that benefits all use
 1. Visit [The Addon Website](https://stremio-community-subtitles.top)
 2. Create an account and confirm your email
 3. Log in
-4. Go to the [configuration page](https://stremio-community-subtitles.top/configure)
-5. Copy your personal manifest URL
-6. Open Stremio and paste it into the addon search box, or click "Install in Stremio"
-7. Done!
+4. Go to the [installation page](https://stremio-community-subtitles.top/configure)
+5. Click "Install in Nuvio" or "Install in Stremio", or copy your personal addon link and add it in the addon settings of your player
+6. Done!
 
 ## 🔐 Subtitle Provider Integration
 
@@ -76,8 +77,8 @@ Once connected:
 
 ### Quick Start
 
-1. Start watching something in Stremio
-2. Visit the addon website – your current video will appear automatically
+1. Start watching something in Nuvio/Stremio
+2. Visit the addon website - your current video will appear automatically
 3. Upload a subtitle or select one from connected providers
 4. The subtitle becomes available instantly across devices
 
@@ -205,4 +206,4 @@ Thanks to [everyone who contributed code](https://github.com/skoruppa/stremio-co
 
 ## 📄 License
 
-MIT License – see [LICENSE](LICENSE) for details.
+MIT License - see [LICENSE](LICENSE) for details.
