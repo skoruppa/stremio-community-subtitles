@@ -254,6 +254,23 @@
 
         <!-- Page Content -->
         {% block content %}{% endblock %} {# Corrected syntax #}
+
+        {% if current_user.is_authenticated and (config.TMDB_KEY or config.TVDB_API_KEY) %}
+        <section class="credits" aria-label="{{ _('Credits') }}">
+            {% if config.TMDB_KEY %}
+            <div>
+                <a href="https://www.themoviedb.org" target="_blank" rel="noopener"><img src="{{ url_for('static', filename='credits/tmdb.svg') }}" alt="TMDB" width="92" height="12" loading="lazy"></a>
+                <span lang="en">This product uses the TMDB API but is not endorsed or certified by TMDB.</span>
+            </div>
+            {% endif %}
+            {% if config.TVDB_API_KEY %}
+            <div>
+                <a href="https://thetvdb.com" target="_blank" rel="noopener"><img class="credits-dark" src="{{ url_for('static', filename='credits/tvdb-dark.png') }}" alt="TheTVDB" width="44" height="24" loading="lazy"><img class="credits-light" src="{{ url_for('static', filename='credits/tvdb-light.png') }}" alt="TheTVDB" width="44" height="24" loading="lazy"></a>
+                <span lang="en">Metadata provided by <a href="https://thetvdb.com" target="_blank" rel="noopener">TheTVDB</a>. Please consider adding missing information or <a href="https://thetvdb.com/subscribe" target="_blank" rel="noopener">subscribing</a>.</span>
+            </div>
+            {% endif %}
+        </section>
+        {% endif %}
     </main>
 
     <!-- Footer -->

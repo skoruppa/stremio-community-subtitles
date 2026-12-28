@@ -11,7 +11,8 @@ from quart_auth import current_user, login_required
 from sqlalchemy import select, delete as sql_delete, func
 from sqlalchemy.orm import Session, joinedload
 
-from ..lib.metadata import get_metadata_batch
+from ..lib.metadata import display_title, get_metadata_batch
+from ..lib.tvdb import to_imdb_content_id
 from ..lib.http import http_session
 from ..lib.provider_async import get_provider_archive
 from ..pagination import paginate_query
@@ -79,6 +80,8 @@ async def addon_stream(manifest_token: str, content_type: str, content_id: str, 
     if video_filename and video_filename.endswith(".docc"):
         current_app.logger.info(f"Ignoring as those are probably from the Docchi extension with hardcoded subs")
         return respond_with({'subtitles': []})
+
+    content_id = await to_imdb_content_id(content_id, content_type)
 
     video_size = None
     if video_size_str:
@@ -1311,14 +1314,7 @@ async def voted_subtitles():
     for vote in pagination.items:
         if vote.subtitle and vote.subtitle.content_id in metadata_cache:
             meta = metadata_cache[vote.subtitle.content_id].copy()
-            title = meta.get('title', vote.subtitle.content_id)
-            if meta.get('season') is not None and meta.get('episode') is not None:
-                title = f"{title} S{meta['season']:02d}E{meta['episode']:02d}"
-            elif meta.get('season') is not None:
-                title = f"{title} S{meta['season']:02d}"
-            if meta.get('year'):
-                title = f"{title} ({meta['year']})"
-            meta['display_title'] = title
+            meta['display_title'] = display_title(meta, vote.subtitle.content_id)
             metadata_map[vote.id] = meta
     
     
@@ -1382,14 +1378,7 @@ async def selected_subtitles():
     for selection in pagination.items:
         if selection.content_id in metadata_cache:
             meta = metadata_cache[selection.content_id].copy()
-            title = meta.get('title', selection.content_id)
-            if meta.get('season') is not None and meta.get('episode') is not None:
-                title = f"{title} S{meta['season']:02d}E{meta['episode']:02d}"
-            elif meta.get('season') is not None:
-                title = f"{title} S{meta['season']:02d}"
-            if meta.get('year'):
-                title = f"{title} ({meta['year']})"
-            meta['display_title'] = title
+            meta['display_title'] = display_title(meta, selection.content_id)
             metadata_map[selection.id] = meta
     
     
@@ -1448,14 +1437,7 @@ async def my_subtitles():
     for subtitle in pagination.items:
         if subtitle.content_id in metadata_cache:
             meta = metadata_cache[subtitle.content_id].copy()
-            title = meta.get('title', subtitle.content_id)
-            if meta.get('season') is not None and meta.get('episode') is not None:
-                title = f"{title} S{meta['season']:02d}E{meta['episode']:02d}"
-            elif meta.get('season') is not None:
-                title = f"{title} S{meta['season']:02d}"
-            if meta.get('year'):
-                title = f"{title} ({meta['year']})"
-            meta['display_title'] = title
+            meta['display_title'] = display_title(meta, subtitle.content_id)
             metadata_map[subtitle.id] = meta
     
     

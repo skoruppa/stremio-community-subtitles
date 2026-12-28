@@ -62,6 +62,7 @@ docker compose up -d
    - Database URL (MariaDB included, can use external MySQL/PostgreSQL)
    - Cloudinary (for cloud storage instead of local files)
    - TMDB API (for better metadata)
+   - TheTVDB API (for videos opened with a TVDB ID)
    - MAL Client ID (for anime metadata)
    - Better Stack (for centralized logging)
 
@@ -150,6 +151,15 @@ TMDB_API_KEY=your-tmdb-api-key
 ```
 
 Without this, the app works but won't show posters or episode titles in the dashboard.
+
+**To support videos with TVDB IDs (optional):**
+
+Get an API key at [thetvdb.com/api-information](https://thetvdb.com/api-information) and add to `.env`:
+```bash
+TVDB_API_KEY=your-tvdb-api-key
+```
+
+Some Stremio addons use TVDB IDs. With the key they are converted to IMDb IDs, so subtitle providers can be searched. The attribution required by TheTVDB is shown on the site once the key is set.
 
 **To enable MyAnimeList metadata (optional):**
 
