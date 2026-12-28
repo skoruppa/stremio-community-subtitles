@@ -129,12 +129,11 @@
         <div class="names">
             <h1>{{ heading(title) }}</h1>
             {% set where = place(title) %}
-            {% if where %}<span>{{ where }}</span>{% endif %}
+            <div class="title-place">{{ kind_tag(activity.content_id, activity.content_type) }}{% if where %} <span>{{ where }}</span>{% endif %}</div>
         </div>
         <div class="title-card-info names">
             {{ file_chip(activity) }}
             <div class="tags">
-                {{ kind_tag(activity.content_id, activity.content_type) }}
                 <span class="id-chip">{{ activity.content_id }}</span>
                 {{ hash_chip(activity) }}
             </div>

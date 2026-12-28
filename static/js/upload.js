@@ -148,11 +148,11 @@
             poster(title, 'lg'),
             el('div', {class: 'names'},
                 el('h2', {}, heading(title, '')),
-                place && el('span', {text: place})
+                el('div', {class: 'title-place'}, kindTag(title), place && ' ', place && el('span', {text: place}))
             ),
             el('div', {class: 'names title-card-info'},
                 context.file && el('span', {class: 'id-chip file-chip', title: context.file}, el('i', {class: 'fas fa-film', 'aria-hidden': 'true'}), context.file),
-                el('span', {class: 'tags muted'}, kindTag(title), describe(title), el('span', {class: 'id-chip', text: title.id}),
+                el('span', {class: 'tags muted'}, describe(title), el('span', {class: 'id-chip', text: title.id}),
                     context.hash && el('span', {class: 'id-chip'}, el('i', {class: 'fas fa-hashtag', 'aria-hidden': 'true'}), context.hash))
             ),
             el('button', {type: 'button', class: 'btn btn-outline-warning', onclick: reset},

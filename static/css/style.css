@@ -807,6 +807,12 @@ body {
     align-self: end;
 }
 
+.title-place {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
 .title-card > .btn {
     grid-column: 3;
     grid-row: 1 / -1;
@@ -886,6 +892,11 @@ body {
     gap: 0.5rem;
 }
 
+.row-body > :is(.buttons, .row-actions) {
+    justify-content: flex-end;
+    margin-left: auto;
+}
+
 .votes {
     display: contents;
 }
@@ -900,6 +911,7 @@ body {
     display: flex;
     flex-wrap: wrap;
     align-items: center;
+    justify-content: flex-end;
     gap: 0.5rem;
 }
 
@@ -1531,6 +1543,42 @@ body {
 
     .latest .btn-success {
         flex: 1 1 0;
+    }
+
+    .names:has(> .title-place) {
+        display: flow-root;
+    }
+
+    .names > :has(+ .title-place) {
+        display: inline;
+    }
+
+    :has(+ .title-place) .title-year::before {
+        content: "\A";
+        white-space: pre;
+    }
+
+    .names > .small-text:has(~ .title-place) {
+        display: block;
+        margin-bottom: 0.25rem;
+    }
+
+    .title-place {
+        display: contents;
+    }
+
+    .title-place > .tag {
+        float: right;
+        margin: 0.125rem 0 0 0.5rem;
+    }
+
+    .title-place > .tag + span {
+        display: block;
+        margin-top: 0.375rem;
+    }
+
+    .title-place + .file-line {
+        margin-top: 0.375rem;
     }
 
     .file-line {
