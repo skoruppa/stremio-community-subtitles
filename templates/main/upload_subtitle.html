@@ -152,6 +152,7 @@
     'extensions': extensions,
     'csrf': csrf_token(),
     'urls': {
+        'page': url_for('upload.upload_page'),
         'search': url_for('upload.search'),
         'recent': url_for('upload.recent_titles'),
         'title': url_for('upload.title_details', title_id='TITLE_ID'),

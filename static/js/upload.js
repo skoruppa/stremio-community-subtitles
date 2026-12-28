@@ -189,6 +189,7 @@
     };
 
     const reset = () => {
+        history.replaceState(null, '', config.urls.page);
         title = null;
         clearFiles();
         for (const id of ['uploadTitle', 'uploadDrop', 'uploadDone']) show(id, false);
