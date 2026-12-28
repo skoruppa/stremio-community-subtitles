@@ -1,281 +1,215 @@
 {% extends "base.html" %}
-{% from "_form_helpers.html" import render_field, render_field_with_info, render_submit_button %}
 
-{% block title %}{{ _('Upload Subtitle') }} - {{ super() }}{% endblock %}
+{% block title %}{{ _('Upload Subtitles') }} - {{ super() }}{% endblock %}
 
 {% block content %}
-<div class="row mb-4">
-    <div class="col">
-        {% if is_advanced_upload %}
-            <h1 class="mb-3">
-                {{ _('Upload Subtitle') }}
-                <span class="badge bg-warning text-dark ms-2">{{ _('Advanced Users') }}</span>
-            </h1>
-            <div class="alert alert-info">
-                <i class="fas fa-info-circle me-2"></i>
-                <strong>{{ _('Advanced Upload Mode:') }}</strong> {{ _('This feature is for experienced users who want to upload subtitles without having an activity entry in their dashboard.') }}
-                <br><br>
-                {{ _("You'll need to provide the Content ID manually. To upload subtitles for what you are watching right now, open the activity entry for it from the") }} <a href="{{ url_for('main.dashboard') }}">{{ _('Dashboard') }}</a>.
-            </div>
-        {% else %}
-            <h1 class="mb-3">{{ _('Upload Subtitle') }}</h1>
-            <p class="lead">
-                {{ _('Upload a subtitle file for') }}
-                {% if metadata and metadata.title %}
-                    <strong>{{ metadata.title }}</strong>
-                {% else %}
-                    <strong>{{ activity.content_id }}</strong>
-                {% endif %}
-            </p>
-        {% endif %}
+<div id="upload" class="upload">
+    <div class="mb-4">
+        <h1 class="mb-1">{{ _('Upload Subtitles') }}</h1>
+        <p class="upload-muted fs-5 mb-0">{{ _('Find the title, then add one file or a ZIP with the whole season.') }}</p>
     </div>
-</div>
+    <noscript><div class="alert alert-warning">{{ _('This page needs JavaScript.') }}</div></noscript>
 
-<div class="row">
-    <div class="col-lg-8">
-        <div class="card shadow-sm">
-            <div class="card-header bg-primary text-white">
-                <h5 class="mb-0">
-                    <i class="fas fa-file-upload me-2"></i>{{ _('Subtitle Information') }}</h5>
-            </div>
-            <div class="card-body">
-                <form method="POST" enctype="multipart/form-data" novalidate>
-                    {{ form.hidden_tag() }}
-
-                    {% if is_advanced_upload %}
-                        <!-- Advanced upload fields -->
-                        <div class="row mb-3">
-                            <div class="col-12">
-                                <div class="alert alert-warning">
-                                    <h6><i class="fas fa-exclamation-triangle me-2"></i>{{ _('Content Identification') }}</h6>
-                                    <p class="mb-2">{{ _('Provide the Content ID and type for the content you want to upload subtitles for:') }}</p>
-                                    <ul class="mb-0">
-                                        <li><strong>{{ _('IMDB ID:') }}</strong> {{ _('Format like') }} <code>tt1234567</code> {{ _('(for movies and TV series)') }}</li>
-                                        <li><strong>{{ _('Kitsu ID:') }}</strong> {{ _('Format like') }} <code>kitsu:12345</code> {{ _('(for anime)') }}</li>
-                                    </ul>
-                                </div>
-                            </div>
-                        </div>
-
-                        <div class="row">
-                            <div class="col-md-8">
-                                {{ render_field_with_info(form.content_id, _("Enter IMDB ID (tt1234567) or Kitsu ID (kitsu:12345)")) }}
-                            </div>
-                            <div class="col-md-4">
-                                {{ render_field(form.content_type) }}
-                            </div>
-                        </div>
-
-                        <div class="row" id="series-fields" style="display: none;">
-                            <div class="col-md-6">
-                                {{ render_field_with_info(form.season_number, _("Season number (default: 1). Ignore for kitsu")) }}
-                            </div>
-                            <div class="col-md-6">
-                                {{ render_field_with_info(form.episode_number, _("Episode number (required for series)")) }}
-                            </div>
-                        </div>
-
-                        <hr class="my-4">
-                    {% endif %}
-
-                    <!-- Common subtitle upload fields -->
-                    {{ render_field(form.subtitle_file) }}
-                    {{ render_field(form.language) }}
-                    {{ render_field_with_info(form.encoding, _("Enter 'utf8' (default), 'auto' for automatic detection, or a specific encoding like 'cp1250', 'latin1', etc.")) }}
-                    {{ render_field_with_info(form.fps, _("Select FPS only for subtitle formats that use frames. Leave as 'Auto' if unsure.")) }}
-                    {{ render_field(form.author) }}
-                    {{ render_field(form.version_info) }}
-                    
-                    <div class="mb-3">
-                        {{ form.forced.label(class="form-check-label") }}
-                        {{ form.forced(class="form-check-input ms-2") }}
-                    </div>
-
-                    {{ render_submit_button(form.submit) }}
-                </form>
-            </div>
+    <section id="uploadSearch" class="upload-card" aria-label="{{ _('Choose a title') }}" {% if start %}hidden{% endif %}>
+        <label for="uploadQuery" class="fw-semibold">{{ _('What are these subtitles for?') }}</label>
+        <div class="upload-query">
+            <i class="fas fa-magnifying-glass" aria-hidden="true"></i>
+            <input id="uploadQuery" type="search" class="form-control" autocomplete="off" maxlength="200" placeholder="{{ _('Title, ID or link from IMDb or Kitsu') }}">
+            <span id="uploadSearching" class="spinner-border spinner-border-sm" aria-hidden="true" hidden></span>
         </div>
-    </div>
-
-    <div class="col-lg-4">
-        {% if not is_advanced_upload %}
-            <!-- Regular upload - show content info -->
-            <div class="card shadow-sm mb-4">
-                <div class="card-header bg-info text-white">
-                    <h5 class="mb-0">
-                        <i class="fas fa-info-circle me-2"></i>{{ _('Content Information') }}</h5>
-                </div>
-                <div class="card-body">
-                    <ul class="list-group list-group-flush">
-                        <li class="list-group-item">
-                            <strong>{{ _('Title:') }}</strong>
-                            {% if metadata and metadata.title %}
-                                {{ metadata.title }}
-                            {% else %}
-                                {{ activity.content_id }}
-                            {% endif %}
-                        </li>
-                        <li class="list-group-item">
-                            <strong>{{ _('Type:') }}</strong>
-                            <span class="badge {% if activity.content_type == 'movie' %}bg-info{% else %}bg-warning{% endif %}">
-                                {% if activity.content_type == 'movie' %}{{ _('Movie') }}{% elif activity.content_type == 'series' %}{{ _('Series') }}{% else %}{{ activity.content_type|capitalize }}{% endif %}
-                            </span>
-                        </li>
-                        <li class="list-group-item">
-                            <strong>{{ _('ID:') }}</strong> {{ activity.content_id }}
-                        </li>
-                        {% if activity.video_hash %}
-                        <li class="list-group-item">
-                            <strong>{{ _('Video Hash:') }}</strong>
-                            <span class="text-monospace">{{ activity.video_hash }}</span>
-                        </li>
-                        {% endif %}
-                        {% if season is not none %}
-                        <li class="list-group-item">
-                            <strong>{{ _('Season:') }}</strong> {{ season }}
-                        </li>
-                        {% endif %}
-                        {% if episode is not none %}
-                        <li class="list-group-item">
-                            <strong>{{ _('Episode:') }}</strong> {{ episode }}
-                        </li>
-                        {% endif %}
-                    </ul>
-
-                    {% if metadata and metadata.poster_url %}
-                    <div class="mt-3 text-center">
-                        <img src="{{ metadata.poster_url|poster('w185') }}" alt="Poster" class="img-thumbnail" style="max-height: 200px;">
-                    </div>
-                    {% endif %}
-                </div>
-            </div>
-        {% else %}
-            <!-- Advanced upload - show help info -->
-            <div class="card shadow-sm mb-4">
-                <div class="card-header bg-success text-white">
-                    <h5 class="mb-0">
-                        <i class="fas fa-lightbulb me-2"></i>{{ _('How to Find Content IDs') }}</h5>
-                </div>
-                <div class="card-body">
-                    <h6>{{ _('IMDB ID (Movies & TV Shows):') }}</h6>
-                    <ol class="small">
-                        <li>{{ _('Go to') }} <a href="https://www.imdb.com" target="_blank">imdb.com</a></li>
-                        <li>{{ _('Search for your content') }}</li>
-                        <li>{{ _('Copy the ID from URL (e.g.,') }} <code>tt1234567</code>)</li>
-                    </ol>
-
-                    <h6 class="mt-3">{{ _('Kitsu ID (Anime):') }}</h6>
-                    <ol class="small">
-                        <li>{{ _('Go to') }} <a href="https://kitsu.app" target="_blank">kitsu.app</a></li>
-                        <li>{{ _('Search for your anime') }}</li>
-                        <li>{{ _('Investigate url of the thumbnail') }}</li>
-                        <li>{{ _('Copy the ID from thumbnail\'s') }} <strong>data-src</strong> {{ _('and add') }} <code>kitsu:</code> {{ _('prefix') }}</li>
-                        <li>{{ _('Example:') }} <code>kitsu:12345</code></li>
-                    </ol>
-                </div>
-            </div>
-        {% endif %}
-
-        <div class="card shadow-sm">
-            <div class="card-header bg-warning text-dark">
-                <h5 class="mb-0">
-                    <i class="fas fa-exclamation-triangle me-2"></i>{{ _('Subtitle Guidelines') }}</h5>
-            </div>
-            <div class="card-body">
-                <ul class="mb-0">
-                    <li>{{ _('Supported formats: SRT, SUB, ASS, SSA, TXT') }}</li>
-                    <li>{{ _('Maximum file size: 2MB') }}</li>
-                    <li>{{ _('Ensure proper timing and formatting') }}</li>
-                    <li>{{ _('Avoid hardcoded advertisements') }}</li>
-                    <li>{{ _('Respect copyright and intellectual property') }}</li>
-                    {% if is_advanced_upload %}
-                    <li><strong>{{ _('Advanced:') }}</strong> {{ _('No video hash association') }}</li>
-                    {% endif %}
-                </ul>
-            </div>
+        <div id="uploadFilters" class="d-flex flex-wrap gap-2" role="group" aria-label="{{ _('Type') }}">
+            <button type="button" class="upload-filter" data-kind="all" aria-pressed="true">{{ _('All') }}</button>
+            <button type="button" class="upload-filter" data-kind="movie" aria-pressed="false">{{ _('Movies') }}</button>
+            <button type="button" class="upload-filter" data-kind="series" aria-pressed="false">{{ _('TV series') }}</button>
+            <button type="button" class="upload-filter" data-kind="anime" aria-pressed="false">{{ _('Anime') }}</button>
         </div>
-    </div>
+        <div id="uploadRecent" class="upload-divided" hidden>
+            <h2 class="h6 mb-3">{{ _('Recently watched') }}</h2>
+            <div class="upload-recent"></div>
+        </div>
+        <div id="uploadResults" class="upload-results" hidden></div>
+        <p id="uploadMessage" class="upload-divided mb-0" role="status" hidden></p>
+    </section>
+
+    <section id="uploadTitle" class="upload-card upload-title" aria-label="{{ _('Chosen title') }}" hidden></section>
+
+    <label id="uploadDrop" class="upload-drop" hidden>
+        <i class="fas fa-arrow-up-from-bracket" aria-hidden="true"></i>
+        <span id="uploadDropTitle" class="h4 mb-0"></span>
+        <span id="uploadDropHint" class="upload-muted"></span>
+        <input id="uploadFiles" type="file" class="visually-hidden" multiple accept="{% for ext in extensions %}.{{ ext }},{% endfor %}.zip">
+        <span class="btn btn-primary btn-lg mt-2"><span id="uploadReading" class="spinner-border spinner-border-sm me-2" aria-hidden="true" hidden></span>{{ _('Choose files') }}</span>
+        <span class="upload-muted small">{{ extensions|join(', ')|upper }}, ZIP, {{ _('up to %(size)s MB', size=max_bytes // 1048576) }}</span>
+    </label>
+    <div id="uploadErrors" class="alert alert-warning mb-0" role="alert" hidden></div>
+
+    <form id="uploadForm" class="upload-work" novalidate hidden>
+        <section id="uploadMatch" class="upload-card" aria-label="{{ _('Files') }}">
+            <div class="d-flex flex-wrap align-items-center justify-content-between gap-2">
+                <div class="upload-names">
+                    <h2 id="uploadArchive" class="h5 mb-0"></h2>
+                    <span id="uploadSummary" class="upload-muted"></span>
+                </div>
+                <button id="uploadChangeFiles" type="button" class="btn btn-outline-secondary">{{ _('Change file') }}</button>
+            </div>
+            <div id="uploadMovieFile" hidden>
+                <label for="uploadMovieSelect" class="form-label fw-semibold">{{ _('Which file?') }}</label>
+                <select id="uploadMovieSelect" class="form-select"></select>
+            </div>
+            <div id="uploadSeries" hidden>
+                <div id="uploadSeasonBox" class="mb-3">
+                    <label for="uploadSeason" class="form-label fw-semibold">{{ _('Season') }}</label>
+                    <select id="uploadSeason" class="form-select upload-season"></select>
+                </div>
+                <div id="uploadCoverage"></div>
+                <table id="uploadTable" class="upload-table">
+                    <thead><tr><th scope="col">{{ _('File') }}</th><th scope="col">{{ _('Episode') }}</th></tr></thead>
+                    <tbody id="uploadRows"></tbody>
+                </table>
+            </div>
+        </section>
+
+        <section id="uploadDetails" class="upload-card" aria-label="{{ _('Details') }}">
+            <h2 class="h5 mb-0">{{ _('Details') }}</h2>
+            <div class="upload-fields">
+                <div>
+                    <label for="uploadLanguage" class="form-label fw-semibold">{{ _('Subtitle Language') }}</label>
+                    <select id="uploadLanguage" name="language" class="form-select">
+                        {% if preferred_languages %}
+                        <optgroup label="{{ _('Your languages') }}">
+                            {% for code, name in languages if code in preferred_languages %}
+                            <option value="{{ code }}" {% if code == default_language %}selected{% endif %}>{{ name }}</option>
+                            {% endfor %}
+                        </optgroup>
+                        {% endif %}
+                        <optgroup label="{{ _('Other languages') }}">
+                            {% for code, name in languages if code not in preferred_languages %}
+                            <option value="{{ code }}" {% if code == default_language %}selected{% endif %}>{{ name }}</option>
+                            {% endfor %}
+                        </optgroup>
+                    </select>
+                </div>
+                <div>
+                    <label for="uploadVersion" class="form-label fw-semibold">{{ _('Video version') }}</label>
+                    <input id="uploadVersion" name="version" type="text" class="form-control" maxlength="500" autocomplete="off" aria-describedby="uploadVersionHint">
+                    <div id="uploadVersionHint" class="form-text"></div>
+                </div>
+                <div>
+                    <label for="uploadAuthor" class="form-label fw-semibold">{{ _('Author (Optional)') }}</label>
+                    <input id="uploadAuthor" name="author" type="text" class="form-control" maxlength="100" autocomplete="off">
+                </div>
+                <div class="form-check upload-forced">
+                    <input id="uploadForced" name="forced" type="checkbox" value="1" class="form-check-input">
+                    <label for="uploadForced" class="form-check-label">{{ _('Forced/Foreign Parts Only') }}</label>
+                </div>
+            </div>
+            <details class="upload-divided">
+                <summary>{{ _('Encoding and FPS: automatic') }}</summary>
+                <div class="upload-advanced">
+                    <div>
+                        <label for="uploadEncoding" class="form-label fw-semibold">{{ _('Encoding') }}</label>
+                        <select id="uploadEncoding" name="encoding" class="form-select">
+                            <option value="">{{ _('Auto') }}</option>
+                            {% for encoding in ('utf-8', 'utf-16', 'cp1250', 'cp1251', 'cp1252', 'cp1253', 'cp1254', 'cp1255', 'cp1256', 'cp1257', 'cp1258', 'iso8859-2', 'gb18030', 'big5', 'shift_jis', 'euc-kr') %}
+                            <option>{{ encoding }}</option>
+                            {% endfor %}
+                        </select>
+                    </div>
+                    <div>
+                        <label for="uploadFps" class="form-label fw-semibold">FPS</label>
+                        <select id="uploadFps" name="fps" class="form-select">
+                            <option value="">{{ _('Auto') }}</option>
+                            {% for fps in ('23.976', '24', '25', '29.97', '30') %}
+                            <option>{{ fps }}</option>
+                            {% endfor %}
+                        </select>
+                    </div>
+                </div>
+            </details>
+            <button id="uploadSubmit" type="submit" class="btn btn-primary btn-lg"><span id="uploadSending" class="spinner-border spinner-border-sm me-2" aria-hidden="true" hidden></span><span id="uploadSubmitLabel"></span></button>
+            <p id="uploadSkipped" class="upload-warning mb-0" hidden></p>
+        </section>
+    </form>
+
+    <section id="uploadDone" class="upload-card upload-done" role="status" hidden>
+        <i id="uploadDoneIcon" class="fas" aria-hidden="true"></i>
+        <h2 id="uploadDoneTitle" class="h3 mb-0"></h2>
+        <p id="uploadDoneText" class="upload-muted mb-0"></p>
+        <ul id="uploadFailed" class="upload-failed" hidden></ul>
+        <div class="d-flex flex-wrap justify-content-center gap-2 mt-2">
+            <button id="uploadAgain" type="button" class="btn btn-primary btn-lg"></button>
+            {% if start and start.back %}
+            <a id="uploadBack" href="{{ start.back }}" class="btn btn-outline-secondary btn-lg">{{ _('Back to Content') }}</a>
+            {% endif %}
+            <button id="uploadOther" type="button" class="btn btn-outline-secondary btn-lg">{{ _('Another title') }}</button>
+        </div>
+    </section>
 </div>
 
-<div class="row mt-3">
-    <div class="col text-center">
-        {% if is_advanced_upload %}
-            <a href="{{ url_for('main.index') }}" class="btn btn-outline-secondary">
-                <i class="fas fa-home me-2"></i>{{ _('Back to Home') }}</a>
-        {% else %}
-            <a href="{{ url_for('content.content_detail', activity_id=activity.id) }}" class="btn btn-outline-secondary">
-                <i class="fas fa-arrow-left me-2"></i>{{ _('Back to Content') }}</a>
-        {% endif %}
-    </div>
-</div>
+<script id="uploadConfig" type="application/json">{{ {
+    'start': start,
+    'maxBytes': max_bytes,
+    'extensions': extensions,
+    'csrf': csrf_token(),
+    'urls': {
+        'search': url_for('upload.search'),
+        'recent': url_for('upload.recent_titles'),
+        'title': url_for('upload.title_details', title_id='TITLE_ID'),
+        'inspect': url_for('upload.inspect_files'),
+        'submit': url_for('upload.submit')
+    },
+    'text': {
+        'kinds': {'movie': _('Movie'), 'series': _('Series'), 'anime': _('Anime')},
+        'seasons': _('Seasons: {n}'),
+        'episodes': _('Episodes: {n}'),
+        'seasonEpisode': _('Season {season}, episode {episode}'),
+        'episode': _('Episode {episode}'),
+        'season': _('Season {season}'),
+        'specials': _('Specials'),
+        'severalSeasons': _('Several seasons'),
+        'changeTitle': _('Change title'),
+        'nothing': _('Nothing matches "{query}". Try the original title or paste a link from IMDb or Kitsu.'),
+        'nothingOfKind': _('Nothing of this type matches "{query}".'),
+        'failed': _('Something went wrong. Refresh the page and try again.'),
+        'offline': _('No connection to the server. Try again in a moment.'),
+        'dropMovie': _('Drop the subtitle file here'),
+        'dropSeries': _('Drop an episode or a ZIP with the season here'),
+        'hintMovie': _('We will recognize the encoding and the video version.'),
+        'hintSeries': _('Episodes are matched by file names. You can also choose several files at once.'),
+        'tooLarge': _('These files are too large. The limit is {size} MB.'),
+        'wrongType': _('This file type is not supported: {name}'),
+        'files': _('Files: {n}'),
+        'ready': _('Ready to upload'),
+        'matched': _('Matched files: {n} of {total}'),
+        'coverage': _('Episodes covered: {n} of {total}'),
+        'complete': _('All episodes covered'),
+        'skip': _('Skip this file'),
+        'unknownEpisode': _('Episode not recognized'),
+        'otherLanguage': _('Skipped, a different language'),
+        'skipped': _('Skipped'),
+        'duplicate': _('Another file has this episode too'),
+        'skippedFiles': _('Files without an episode that will be skipped: {n}'),
+        'episodeFor': _('Episode for the file {name}'),
+        'seasonFor': _('Season for the file {name}'),
+        'versionOne': _('Read from the file name, you can correct it.'),
+        'versionMany': _('Leave empty to use the name of each file.'),
+        'versionPlaceholder': _('Name of each file'),
+        'upload': _('Upload'),
+        'uploading': _('Uploading...'),
+        'done': _('Subtitles uploaded'),
+        'doneNothing': _('Nothing was uploaded'),
+        'added': _('Added: {n}'),
+        'existing': _('Already in the database: {n}'),
+        'notAdded': _('Not added: {n}'),
+        'selected': _('They are already selected on your account, so Stremio will show them next time you play it.'),
+        'notSelected': _('Subtitle uploaded, but failed to auto-select.'),
+        'nextSeason': _('Upload another season'),
+        'nextFile': _('Upload another file')
+    }
+}|tojson }}</script>
+{% endblock %}
 
-{% if is_advanced_upload %}
 {% block scripts %}
 {{ super() }}
-<script src="{{ url_for('static', filename='js/utils.js') }}?v={{ js_versions['utils.js'] }}"></script>
-<script>
-function parseContentId() {
-    const contentIdField = document.getElementById('content_id');
-    const contentTypeField = document.getElementById('content_type');
-    const seasonField = document.getElementById('season_number');
-    const episodeField = document.getElementById('episode_number');
-    const contentId = contentIdField.value.trim();
-    
-    if (!contentId.includes(':')) return;
-    
-    const parts = contentId.split(':');
-    
-    if (parts[0].startsWith('tt') && parts.length === 3) {
-        const season = parseInt(parts[1]);
-        const episode = parseInt(parts[2]);
-        if (!isNaN(season) && !isNaN(episode)) {
-            contentIdField.value = parts[0];
-            contentTypeField.value = 'series';
-            seasonField.value = season;
-            episodeField.value = episode;
-            document.getElementById('series-fields').style.display = 'block';
-            showToast(`Auto-detected: TV Series - Season ${season}, Episode ${episode}`);
-        }
-    } else if (parts[0] === 'kitsu' && parts.length === 3) {
-        const episode = parseInt(parts[2]);
-        if (!isNaN(episode)) {
-            contentIdField.value = `${parts[0]}:${parts[1]}`;
-            contentTypeField.value = 'series';
-            episodeField.value = episode;
-            document.getElementById('series-fields').style.display = 'block';
-            showToast(`Auto-detected: Anime Series - Episode ${episode}`);
-        }
-    }
-}
-
-document.getElementById('content_type').addEventListener('change', function() {
-    const seriesFields = document.getElementById('series-fields');
-    if (this.value === 'series') {
-        seriesFields.style.display = 'block';
-        const seasonField = document.getElementById('season_number');
-        if (!seasonField.value) seasonField.value = 1;
-    } else {
-        seriesFields.style.display = 'none';
-    }
-});
-
-const contentIdField = document.getElementById('content_id');
-contentIdField.addEventListener('blur', parseContentId);
-contentIdField.addEventListener('paste', () => setTimeout(parseContentId, 10));
-
-document.addEventListener('DOMContentLoaded', function() {
-    const contentType = document.getElementById('content_type');
-    if (contentType.value === 'series') {
-        document.getElementById('series-fields').style.display = 'block';
-    }
-    // Auto-parse content_id if pre-filled from URL
-    const contentIdField = document.getElementById('content_id');
-    if (contentIdField.value.trim()) {
-        parseContentId();
-    }
-});
-</script>
-{% endblock %}
-{% endif %}
-
+<script src="{{ url_for('static', filename='js/upload.js') }}?v={{ js_versions['upload.js'] }}"></script>
 {% endblock %}

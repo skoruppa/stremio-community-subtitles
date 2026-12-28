@@ -102,7 +102,7 @@ def create_app():
     _static_versions = {}
     css_path = os.path.join(app.static_folder, 'css', 'style.css')
     _static_versions['css'] = int(os.path.getmtime(css_path)) if os.path.exists(css_path) else 0
-    js_files = ['utils.js', 'account_settings.js', 'voting.js']
+    js_files = ['utils.js', 'account_settings.js', 'voting.js', 'upload.js']
     _static_versions['js'] = {}
     for js_file in js_files:
         js_path = os.path.join(app.static_folder, 'js', js_file)
@@ -113,6 +113,7 @@ def create_app():
     from .routes.manifest import manifest_bp
     from .routes.subtitles import subtitles_bp
     from .routes.content import content_bp
+    from .routes.upload import upload_bp
     from .routes.providers import providers_bp
     from .routes.language import language_bp
     from .routes.internal import internal_bp
@@ -122,6 +123,7 @@ def create_app():
     app.register_blueprint(manifest_bp)
     app.register_blueprint(subtitles_bp)
     app.register_blueprint(content_bp)
+    app.register_blueprint(upload_bp)
     app.register_blueprint(providers_bp)
     app.register_blueprint(language_bp)
     app.register_blueprint(internal_bp)

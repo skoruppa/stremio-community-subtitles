@@ -117,3 +117,56 @@ def release_matches_episode(release_name, season, episode, ignored_numbers=froze
         return True
     segments = [s for s in release_name.split(';') if s.strip()] or [release_name]
     return any(_segment_matches(s, season, episode, ignored_numbers, alternate_episode) for s in segments)
+
+
+_DASH_NUMBER = re.compile(r'(?:^|\s)-\s*(\d{1,4})(?![a-z0-9])')
+_TRAILING_NUMBER = re.compile(r'-\s*(\d{1,4})\s*(?:$|[\[(])')
+_LEADING_NUMBER = re.compile(r'\s*(\d{1,4})(?![a-z0-9])')
+
+
+def _unlabelled_season(folder, filename):
+    for name in (filename, folder):
+        seasons = release_seasons(name)
+        if len(seasons) == 1:
+            return seasons.pop()
+    return None
+
+
+def _pick_unlabelled_episode(name, numbers, column):
+    marked = _EPISODE_MARKER.findall(name)
+    if marked:
+        return int(marked[0])
+    if column is not None:
+        return numbers[column]
+    if len(numbers) == 1:
+        return numbers[0]
+    found = _TRAILING_NUMBER.search(name) or _LEADING_NUMBER.match(name) or _DASH_NUMBER.search(name)
+    return int(found.group(1)) if found else None
+
+
+def guess_episodes(paths):
+    guesses = [None] * len(paths)
+    unlabelled = {}
+    for index, path in enumerate(paths):
+        folder, _, filename = path.replace('\\', '/').rpartition('/')
+        name = _normalize(filename)
+        labelled = _season_episodes(name)
+        if labelled:
+            guesses[index] = {'season': labelled[0][0], 'episode': labelled[0][1], 'labelled': True}
+            continue
+        season = _unlabelled_season(folder, filename)
+        name = _SHORT_SEASONS.sub(' ', _SEASON_WORD.sub(' ', name))
+        numbers = [int(n) for n in _NUMBER.findall(name) if not _is_year(int(n))]
+        unlabelled[index] = season, name, numbers
+
+    column = None
+    lengths = {len(numbers) for _, _, numbers in unlabelled.values()}
+    if len(unlabelled) > 1 and len(lengths) == 1 and lengths != {0}:
+        columns = list(zip(*(numbers for _, _, numbers in unlabelled.values())))
+        spread = [len(set(values)) for values in columns]
+        if max(spread) > 1:
+            column = spread.index(max(spread))
+
+    for index, (season, name, numbers) in unlabelled.items():
+        guesses[index] = {'season': season, 'episode': _pick_unlabelled_episode(name, numbers, column), 'labelled': False}
+    return guesses

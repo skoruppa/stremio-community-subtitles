@@ -1888,3 +1888,246 @@ msgstr "Przestań przeszukiwać tego dostawcę, zachowując połączenie"
 
 msgid "Pause"
 msgstr "Wstrzymaj"
+
+msgid "Find the title, then add one file or a ZIP with the whole season."
+msgstr "Znajdź tytuł, a potem dodaj jeden plik albo ZIP z całym sezonem."
+
+msgid "This page needs JavaScript."
+msgstr "Ta strona wymaga JavaScriptu."
+
+msgid "Choose a title"
+msgstr "Wybór tytułu"
+
+msgid "What are these subtitles for?"
+msgstr "Do czego są te napisy?"
+
+msgid "Title, ID or link from IMDb or Kitsu"
+msgstr "Tytuł, ID albo link z IMDb lub Kitsu"
+
+msgid "Type"
+msgstr "Rodzaj"
+
+msgid "All"
+msgstr "Wszystko"
+
+msgid "Movies"
+msgstr "Filmy"
+
+msgid "TV series"
+msgstr "Seriale"
+
+msgid "Anime"
+msgstr "Anime"
+
+msgid "Recently watched"
+msgstr "Ostatnio oglądane"
+
+msgid "Chosen title"
+msgstr "Wybrany tytuł"
+
+msgid "Choose files"
+msgstr "Wybierz pliki"
+
+msgid "up to %(size)s MB"
+msgstr "do %(size)s MB"
+
+msgid "Files"
+msgstr "Pliki"
+
+msgid "Change file"
+msgstr "Zmień plik"
+
+msgid "Which file?"
+msgstr "Który plik?"
+
+msgid "Season"
+msgstr "Sezon"
+
+msgid "File"
+msgstr "Plik"
+
+msgid "Episode"
+msgstr "Odcinek"
+
+msgid "Details"
+msgstr "Szczegóły"
+
+msgid "Your languages"
+msgstr "Twoje języki"
+
+msgid "Other languages"
+msgstr "Pozostałe języki"
+
+msgid "Video version"
+msgstr "Wersja wideo"
+
+msgid "Encoding and FPS: automatic"
+msgstr "Kodowanie i FPS: automatycznie"
+
+msgid "Another title"
+msgstr "Inny tytuł"
+
+msgid "Seasons: {n}"
+msgstr "Sezony: {n}"
+
+msgid "Episodes: {n}"
+msgstr "Odcinki: {n}"
+
+msgid "Season {season}, episode {episode}"
+msgstr "Sezon {season}, odcinek {episode}"
+
+msgid "Episode {episode}"
+msgstr "Odcinek {episode}"
+
+msgid "Season {season}"
+msgstr "Sezon {season}"
+
+msgid "Specials"
+msgstr "Odcinki specjalne"
+
+msgid "From file names ({seasons})"
+msgstr "Z nazw plików ({seasons})"
+
+msgid "Change title"
+msgstr "Zmień tytuł"
+
+msgid "Nothing matches \"{query}\". Try the original title or paste a link from IMDb or Kitsu."
+msgstr "Nic nie pasuje do \"{query}\". Spróbuj oryginalnego tytułu albo wklej link z IMDb lub Kitsu."
+
+msgid "Nothing of this type matches \"{query}\"."
+msgstr "Nic tego rodzaju nie pasuje do \"{query}\"."
+
+msgid "Something went wrong. Refresh the page and try again."
+msgstr "Coś poszło nie tak. Odśwież stronę i spróbuj ponownie."
+
+msgid "No connection to the server. Try again in a moment."
+msgstr "Brak połączenia z serwerem. Spróbuj za chwilę."
+
+msgid "Drop the subtitle file here"
+msgstr "Upuść tu plik z napisami"
+
+msgid "Drop an episode or a ZIP with the season here"
+msgstr "Upuść tu odcinek albo ZIP z sezonem"
+
+msgid "We will recognize the encoding and the video version."
+msgstr "Kodowanie i wersję wideo rozpoznamy sami."
+
+msgid "Episodes are matched by file names. You can also choose several files at once."
+msgstr "Odcinki dopasujemy po nazwach plików. Możesz też zaznaczyć kilka plików naraz."
+
+msgid "These files are too large. The limit is {size} MB."
+msgstr "Te pliki są za duże. Limit to {size} MB."
+
+msgid "This file type is not supported: {name}"
+msgstr "Nieobsługiwany typ pliku: {name}"
+
+msgid "Files: {n}"
+msgstr "Pliki: {n}"
+
+msgid "Ready to upload"
+msgstr "Gotowy do wysłania"
+
+msgid "Matched files: {n} of {total}"
+msgstr "Dopasowane pliki: {n} z {total}"
+
+msgid "Episodes covered: {n} of {total}"
+msgstr "Odcinki w paczce: {n} z {total}"
+
+msgid "All episodes covered"
+msgstr "Masz komplet odcinków"
+
+msgid "Skip this file"
+msgstr "Pomiń plik"
+
+msgid "Episode not recognized"
+msgstr "Nie rozpoznano odcinka"
+
+msgid "Skipped, a different language"
+msgstr "Pominięty, inny język"
+
+msgid "Skipped"
+msgstr "Pominięty"
+
+msgid "Another file has this episode too"
+msgstr "Ten odcinek ma też inny plik"
+
+msgid "Files without an episode that will be skipped: {n}"
+msgstr "Pliki bez odcinka, które pominiemy: {n}"
+
+msgid "Episode for the file {name}"
+msgstr "Odcinek dla pliku {name}"
+
+msgid "Read from the file name, you can correct it."
+msgstr "Odczytana z nazwy pliku, możesz poprawić."
+
+msgid "Leave empty to use the name of each file."
+msgstr "Puste pole oznacza nazwę każdego pliku."
+
+msgid "Name of each file"
+msgstr "Nazwa każdego pliku"
+
+msgid "Upload"
+msgstr "Prześlij"
+
+msgid "Uploading..."
+msgstr "Przesyłanie..."
+
+msgid "Subtitles uploaded"
+msgstr "Napisy przesłane"
+
+msgid "Nothing was uploaded"
+msgstr "Nic nie przesłano"
+
+msgid "Added: {n}"
+msgstr "Dodane: {n}"
+
+msgid "Already in the database: {n}"
+msgstr "Już były w bazie: {n}"
+
+msgid "Not added: {n}"
+msgstr "Niedodane: {n}"
+
+msgid "They are already selected on your account, so Stremio will show them next time you play it."
+msgstr "Są już wybrane na Twoim koncie, więc Stremio pokaże je przy następnym odtworzeniu."
+
+msgid "Upload another season"
+msgstr "Prześlij kolejny sezon"
+
+msgid "Upload another file"
+msgstr "Prześlij kolejny plik"
+
+msgid "Search is not responding. Try again in a moment."
+msgstr "Wyszukiwarka nie odpowiada. Spróbuj za chwilę."
+
+msgid "This file type is not supported."
+msgstr "Nieobsługiwany typ pliku."
+
+msgid "Saving failed. Please try again."
+msgstr "Zapis się nie udał. Spróbuj ponownie."
+
+msgid "This ZIP file is damaged or is not a ZIP file."
+msgstr "Ten ZIP jest uszkodzony albo nie jest plikiem ZIP."
+
+msgid "The files in this ZIP are too large."
+msgstr "Pliki w tym ZIP-ie są za duże."
+
+msgid "There are no subtitles in this ZIP file."
+msgstr "W tym ZIP-ie nie ma napisów."
+
+msgid "This ZIP file has too many subtitles."
+msgstr "W tym ZIP-ie jest za dużo napisów."
+
+msgid "This file cannot be read from the ZIP."
+msgstr "Nie da się odczytać tego pliku z ZIP-a."
+
+msgid "This file is too large."
+msgstr "Ten plik jest za duży."
+
+msgid "Wrong encoding. Try automatic detection."
+msgstr "Złe kodowanie. Spróbuj automatycznego wykrywania."
+
+msgid "This is not a subtitle file we can read."
+msgstr "Nie umiemy odczytać tego pliku jako napisów."
+
+msgid "There are no subtitles in this file."
+msgstr "W tym pliku nie ma napisów."

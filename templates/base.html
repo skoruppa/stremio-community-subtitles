@@ -75,7 +75,7 @@
                     "{{ url_for('main.dashboard') }}",
                     "{{ url_for('main.configure') }}",
                     "{{ url_for('main.account_settings') }}",
-                    "{{ url_for('subtitles.upload_subtitle') }}",
+                    "{{ url_for('upload.upload_page') }}",
                     "{{ url_for('subtitles.my_subtitles') }}*",
                     "{{ url_for('subtitles.selected_subtitles') }}*",
                     "{{ url_for('subtitles.voted_subtitles') }}*"
@@ -194,7 +194,7 @@
                     </li>
                     {% if current_user.is_authenticated %}
                     <li class="nav-item">
-                        <a class="nav-link" href="{{ url_for('subtitles.upload_subtitle') }}">
+                        <a class="nav-link" href="{{ url_for('upload.upload_page') }}">
                             <i class="fas fa-upload me-1"></i>{{ _('Upload Subtitles') }}
                         </a>
                     </li>

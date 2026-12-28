@@ -1,8 +1,6 @@
 from quart_wtf import QuartForm
-from quart_wtf.file import FileField, FileAllowed, FileRequired
-from wtforms import StringField, PasswordField, BooleanField, SubmitField, SelectField, SelectMultipleField, TextAreaField
-from wtforms.fields.numeric import IntegerField
-from wtforms.validators import DataRequired, Email, EqualTo, Length, ValidationError, Optional
+from wtforms import StringField, PasswordField, BooleanField, SubmitField, SelectMultipleField
+from wtforms.validators import DataRequired, Email, EqualTo, Length
 from .models import User
 from .languages import LANGUAGES
 from quart_babel import lazy_gettext as _l
@@ -42,85 +40,6 @@ class RegistrationForm(QuartForm):
                 return False
         
         return True
-
-
-class SubtitleUploadForm(QuartForm):
-    # Basic fields (always present)
-    subtitle_file = FileField(_l('Subtitle File (.srt, .sub, .txt, .ass, .ssa)'), validators=[
-        FileRequired(),
-        FileAllowed(['srt', 'sub', 'txt', 'ass', 'ssa'], _l('Only .srt, .sub, .txt, .ass, .ssa files allowed!'))
-    ])
-    language = SelectField(_l('Subtitle Language'), validators=[DataRequired()])
-    encoding = StringField(_l('Encoding'), default='utf8', validators=[Length(max=20)])
-    fps = SelectField(_l('FPS (Frames Per Second)'),
-                      choices=[('', _l('Auto')), ('23.976', '23.976'), ('24', '24'), ('25', '25'), ('29.97', '29.97'),
-                               ('30', '30')],
-                      validators=[])
-    author = StringField(_l('Author (Optional)'), validators=[Length(max=100)])
-    version_info = TextAreaField(_l('Version/Sync Info (Optional)'), validators=[Length(max=500)])
-    forced = BooleanField(_l('Forced/Foreign Parts Only'), default=False)
-
-    # Advanced upload fields (only shown for advanced upload)
-    content_id = StringField(_l('Content ID'),
-                             validators=[Optional()],
-                             description=_l('IMDB ID (e.g., tt1234567) or Kitsu ID (e.g., kitsu:12345)'))
-    content_type = SelectField(_l('Content Type'),
-                               choices=[('movie', _l('Movie')), ('series', _l('TV Series'))],
-                               validators=[Optional()])
-    season_number = IntegerField(_l('Season Number'),
-                                 validators=[Optional()],
-                                 description=_l('Required for TV series (default: 1)'))
-    episode_number = IntegerField(_l('Episode Number'),
-                                  validators=[Optional()],
-                                  description=_l('Required for TV series'))
-
-    submit = SubmitField(_l('Upload Subtitle'))
-
-    def validate_content_id(self, field):
-        """Custom validation for content_id field"""
-        if field.data:
-            content_id = field.data.strip()
-            
-            # Parse Stremio format: tt1234567:1:3 or kitsu:12345:3
-            if ':' in content_id:
-                parts = content_id.split(':')
-                
-                # Handle IMDB format: tt1234567:season:episode
-                if parts[0].startswith('tt') and len(parts) == 3:
-                    try:
-                        season = int(parts[1])
-                        episode = int(parts[2])
-                        # Auto-correct the form data
-                        field.data = parts[0]  # Set to just tt1234567
-                        self.content_type.data = 'series'
-                        self.season_number.data = season
-                        self.episode_number.data = episode
-                        return
-                    except (ValueError, IndexError):
-                        pass
-                
-                # Handle Kitsu format: kitsu:12345:episode
-                elif parts[0] == 'kitsu' and len(parts) == 3:
-                    try:
-                        episode = int(parts[2])
-                        # Auto-correct the form data
-                        field.data = f"{parts[0]}:{parts[1]}"  # Set to kitsu:12345
-                        self.content_type.data = 'series'
-                        self.episode_number.data = episode
-                        return
-                    except (ValueError, IndexError):
-                        pass
-            
-            # Standard validation
-            if not (content_id.startswith('tt') or content_id.startswith('kitsu:')):
-                raise ValidationError(
-                    _l('Content ID must be either IMDB ID (starting with "tt") or Kitsu ID (format "kitsu:12345")'))
-
-    def validate_episode_number(self, field):
-        """Custom validation for episode_number - required when content_type is series"""
-        if hasattr(self, 'content_type') and self.content_type.data == 'series':
-            if not field.data:
-                raise ValidationError(_l('Episode number is required for TV series'))
 
 
 class ChangePasswordForm(QuartForm):

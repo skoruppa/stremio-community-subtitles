@@ -111,7 +111,7 @@
                                 <i class="fas fa-times me-1"></i><span class="d-none d-md-inline">{{ _('Reset All Selections') }}</span><span class="d-md-none">{{ _('Reset') }}</span></button>
                         </form>
                     {% endif %}
-                    <a href="{{ url_for('subtitles.upload_subtitle', activity_id=activity.id) }}" class="btn btn-sm btn-success d-inline-block">
+                    <a href="{{ url_for('upload.upload_page', activity_id=activity.id) }}" class="btn btn-sm btn-success d-inline-block">
                         <i class="fas fa-upload me-1"></i><span class="d-none d-md-inline">{{ _('Upload New') }}</span><span class="d-md-none">{{ _('Upload') }}</span></a>
                 </div>
             </div>
@@ -216,7 +216,7 @@
                 {% if not active_details_by_lang and not all_subs_matching_hash and not all_subs_no_hash and not all_subs_other_hash and not provider_results_by_lang %}
                 <div class="p-4 text-center">
                     <p class="mb-3">{{ _('No community subtitles available for this content yet.') }}</p>
-                    <a href="{{ url_for('subtitles.upload_subtitle', activity_id=activity.id) }}" class="btn btn-primary">
+                    <a href="{{ url_for('upload.upload_page', activity_id=activity.id) }}" class="btn btn-primary">
                         <i class="fas fa-upload me-1"></i>{{ _('Be the first to upload subtitles') }}</a>
                 </div>
                 {% endif %}
