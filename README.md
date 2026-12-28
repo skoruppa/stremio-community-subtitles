@@ -1,6 +1,6 @@
 # Stremio Community Subtitles Addon
 
-![Version](https://img.shields.io/badge/version-0.7.5-blue.svg)
+![Version](https://img.shields.io/badge/version-0.9.0-blue.svg)
 ![License](https://img.shields.io/badge/license-MIT-green.svg)
 ![Status](https://img.shields.io/badge/status-Active-brightgreen.svg)
 
@@ -10,7 +10,7 @@
 
 A Stremio addon that enables you to use custom subtitles on any device – something normally only possible on desktop Stremio. Simply upload your subtitle files for the video you just started watching, and they'll be instantly available across all your devices through the addon.
 
-Every subtitle you upload helps build a community database that benefits all users. Multiple subtitle provider integrations (OpenSubtitles, SubDL, Subsource) allow manual selection of any available subtitles and linking them to specific video versions, ensuring perfectly synchronized subtitles for future viewers.
+Every subtitle you upload helps build a community database that benefits all users. Multiple subtitle provider integrations (OpenSubtitles, SubDL, SubSource, Subs.ro, Napisy24, TheSubtitleDB) allow manual selection of any available subtitles and linking them to specific video versions, ensuring perfectly synchronized subtitles for future viewers.
 
 ## ✨ Features
 
@@ -18,8 +18,9 @@ Every subtitle you upload helps build a community database that benefits all use
 - **🌍 Community Database** – Your uploads help other users watching the same files
 - **🌓 Light, Dark & System Themes** – Match the website to your preferred appearance automatically
 - **🤖 Automatic Subtitle Selection** – Subtitles are selected automatically based on your video file
-- **📤 Upload Without Watching** – Upload subtitles without starting playback
-- **🎯 Multiple Subtitle Providers** – Connect to OpenSubtitles, SubDL, and Subsource for enhanced subtitle search
+- **📤 Upload Without Watching** - Find a movie, series or anime by title and upload subtitles without starting playback
+- **📦 Whole Seasons at Once** - Upload a ZIP and every file is matched to its episode
+- **🎯 Multiple Subtitle Providers** - Connect to six external providers for enhanced subtitle search
 - **🔍 Manual Provider Selection** – Choose any available subtitle from connected providers for a specific video
 - **🔗 Link to Video Version** – Linked subtitles stay synced for future viewers
 - **🧠 Viewing History Integration**
@@ -29,11 +30,17 @@ Every subtitle you upload helps build a community database that benefits all use
   - your provider selections
   - your votes
 
-### ✅ New in 0.7.0
+### ✅ New in 0.9.0
 
-- **🚀 Performance** – Optimized subtitle search, removed blocking operations, faster response times
-- **🗄️ Bundled MariaDB** – Self-hosting now includes MariaDB out of the box (no external DB needed)
-- **🌐 Internationalization** – Full interface translation support with 15 languages
+- **📤 New upload page** - Search by title with posters, pick a recently watched video, or paste an ID or a link
+- **📦 Season uploads** - Add a ZIP or many files at once, also with several seasons, and correct any match by hand
+- **🔤 Automatic encoding detection** - No more guessing the encoding of your file
+- **🆔 TVDB IDs** - Videos opened with a TVDB ID now find subtitles too
+- **⏸️ Pause a provider** - Turn a provider off without disconnecting it
+- **🏷️ Clearer labels** - The subtitle list shows where each subtitle comes from
+- **🌍 More subtitle languages** - Bosnian and Malayalam
+- **🌐 Website in 16 languages** - German, Russian, Japanese and Romanian are new
+- **🚀 Performance** - Faster pages, subtitle lists and downloads
 
 ---
 
@@ -52,9 +59,12 @@ Every subtitle you upload helps build a community database that benefits all use
 Connect to external subtitle providers from [account settings](https://stremio-community-subtitles.top/account):
 
 **Supported Providers:**
-- **OpenSubtitles** – Requires API key or account
-- **SubDL** – Requires API key
-- **Subsource** – Requires API key
+- **OpenSubtitles** - Requires an OpenSubtitles.com account
+- **SubDL** - Requires an API key
+- **SubSource** - Requires an API key
+- **Subs.ro** - Requires an API key, mostly Romanian subtitles
+- **Napisy24** - No account needed, Polish subtitles only
+- **TheSubtitleDB** - No account needed
 
 Once connected:
 
@@ -73,9 +83,12 @@ Once connected:
 
 ### Upload Without Playback
 
-- Provide a `contentId` (IMDb or Kitsu)
-- Upload subtitles even if you are not watching
-- Later, you can link them to a specific video hash once confirmed in sync
+1. Open the [upload page](https://stremio-community-subtitles.top/content/upload)
+2. Search for the title, or paste an ID or a link from IMDb or Kitsu
+3. Drop one subtitle file, several files, or a ZIP with the whole season
+4. Check the matched episodes, correct them if needed, and upload
+
+Later, you can link them to a specific video hash once confirmed in sync.
 
 ### Automatic Matching
 
@@ -108,22 +121,31 @@ Read the privacy policy here:
 
 👉 **[Join us on Crowdin](https://crowdin.com/project/stremio-community-subtitles)** to help translate the interface!
 
+After changing texts in the code, refresh the source file for Crowdin (`-k _l` is needed for the texts in forms):
+
+```bash
+pybabel extract -F babel.cfg -k _l -o translations/messages.pot .
+```
+
 **Translation Status:**
-- 🇬🇧 English — ✅ Complete (base language)
-- 🇵🇱 Polski (Polish) — ✅ Complete
-- 🇻🇳 Tiếng Việt (Vietnamese) — ✅ Complete
-- 🇪🇸 Español (Spanish) — 🟢 99%
-- 🇸🇦 العربية (Arabic) — 🟢 99%
-- 🇵🇹 Português (Portuguese) — 🟢 99%
-- 🇧🇷 Português (BR) — 🟢 99%
-- 🇹🇷 Türkçe (Turkish) — 🟢 98%
-- 🇫🇷 Français (French) — 🟢 98%
-- 🇮🇹 Italiano (Italian) — 🟢 98%
-- 🇨🇳 中文 (Chinese) — 🟢 97%
-- 🇮🇱 עברית (Hebrew) — 🟡 28%
-- 🇩🇪 Deutsch (German) — 🔴 Help needed
-- 🇷🇺 Русский (Russian) — 🔴 Help needed
-- 🇯🇵 日本語 (Japanese) — 🔴 Help needed
+- 🇬🇧 English - ✅ Complete (base language)
+- 🇵🇱 Polski (Polish) - ✅ Complete
+- 🇻🇳 Tiếng Việt (Vietnamese) - ✅ Complete
+- 🇪🇸 Español (Spanish) - ✅ Complete
+- 🇸🇦 العربية (Arabic) - ✅ Complete
+- 🇵🇹 Português (Portuguese) - ✅ Complete
+- 🇧🇷 Português (BR) - ✅ Complete
+- 🇹🇷 Türkçe (Turkish) - ✅ Complete
+- 🇫🇷 Français (French) - ✅ Complete
+- 🇮🇹 Italiano (Italian) - ✅ Complete
+- 🇨🇳 中文 (Chinese) - ✅ Complete
+- 🇮🇱 עברית (Hebrew) - 🟡 Needs review
+- 🇩🇪 Deutsch (German) - 🟡 Needs review
+- 🇷🇺 Русский (Russian) - 🟡 Needs review
+- 🇯🇵 日本語 (Japanese) - 🟡 Needs review
+- 🇷🇴 Română (Romanian) - 🟡 Needs review
+
+The newest texts are machine translated, and languages marked "Needs review" mostly so. Corrections from native speakers are very welcome on Crowdin.
 
 ## 🤝 Support
 
@@ -162,6 +184,24 @@ docker compose up -d --build
 ```
 
 See **[DOCKER.md](DOCKER.md)** for complete deployment guide.
+
+## 🙌 Credits
+
+**Data sources**
+
+<a href="https://www.themoviedb.org"><img src="static/credits/tmdb.svg" alt="TMDB" height="14"></a>
+
+This product uses the TMDB API but is not endorsed or certified by TMDB.
+
+<a href="https://thetvdb.com"><picture><source media="(prefers-color-scheme: dark)" srcset="static/credits/tvdb-dark.png"><img src="static/credits/tvdb-light.png" alt="TheTVDB" height="32"></picture></a>
+
+Metadata provided by [TheTVDB](https://thetvdb.com). Please consider adding missing information or [subscribing](https://thetvdb.com/subscribe).
+
+Titles and anime data also come from [Cinemeta](https://v3-cinemeta.strem.io), [Kitsu](https://kitsu.app), [MyAnimeList](https://myanimelist.net) and [anime-lists](https://github.com/Fribb/anime-lists).
+
+**Contributors**
+
+Thanks to [everyone who contributed code](https://github.com/skoruppa/stremio-community-subtitles/graphs/contributors), to the translators on Crowdin, and to everyone who uploads subtitles. Bug reports, ideas and pull requests are welcome in [Issues](https://github.com/skoruppa/stremio-community-subtitles/issues).
 
 ## 📄 License
 
