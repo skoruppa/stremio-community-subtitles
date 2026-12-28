@@ -77,6 +77,11 @@ def init_async_db(app):
     
     return async_engine, async_session_maker
 
+async def close_async_db():
+    if async_engine is not None:
+        await async_engine.dispose()
+
+
 auth_manager = QuartAuth()
 csrf = CSRFProtect()
 babel = Babel()

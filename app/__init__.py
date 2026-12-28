@@ -177,7 +177,9 @@ def create_app():
         return response
 
     from .lib.http import close_http_session
+    from .extensions import close_async_db
     app.after_serving(close_http_session)
+    app.after_serving(close_async_db)
 
     os.makedirs(app.config['UPLOAD_FOLDER'], exist_ok=True)
 
