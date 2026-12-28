@@ -2,5 +2,5 @@
 Version and User-Agent configuration for Stremio Community Subtitles addon.
 """
 
-VERSION = '0.9.5'
+VERSION = '0.9.6'
 USER_AGENT = f'StremioCommunitySubtitlesAddon/{VERSION}'
