@@ -170,7 +170,7 @@
         {% if language.count or not has_providers %}
         <section class="panel" aria-label="{{ _('All subtitles') }}">
             {% if language.count %}
-            <h2 class="fs-5">{{ _('All subtitles') }}</h2>
+            <h2 class="panel-head">{{ _('All subtitles') }}</h2>
             {% endif %}
             {% if (language.community and language.sources) or language.sources|length > 1 %}
             <div class="pills" role="group" aria-label="{{ _('Source') }}">

@@ -37,36 +37,34 @@
     <div class="columns">
         {% if activities|length > 1 %}
         <div class="column-main">
-            <section class="panel" aria-label="{{ _('Earlier') }}">
-                <div>
-                    <h2>{{ _('Earlier') }}</h2>
-                    <ul class="rows plain-list">
-                        {% for activity in activities[1:] %}
-                        {% set title = title_parts(metadata_map.get(activity.id), activity.content_id) %}
-                        {% set where = place(title) %}
-                        <li>
-                            <a class="recent-link" href="{{ url_for('content.content_detail', activity_id=activity.id) }}">
-                                {{ poster(title.poster, 'sm') }}
-                                <span class="row-body">
-                                    <span class="names">
-                                        <span class="row-title">{{ heading(title) }}</span>
-                                        <span class="tags">{{ kind_tag(activity.content_id, activity.content_type) }}{% if where %}<span>{{ where }}</span>{% endif %}{% if title.name != activity.content_id %}<span class="id-text">{{ activity.content_id }}</span>{% endif %}</span>
-                                    </span>
-                                    <span class="muted small-text">{{ when(activity.timestamp, true) }}</span>
+            <section class="panel panel-list" aria-label="{{ _('Earlier') }}">
+                <h2 class="panel-head">{{ _('Earlier') }}</h2>
+                <ul class="rows plain-list">
+                    {% for activity in activities[1:] %}
+                    {% set title = title_parts(metadata_map.get(activity.id), activity.content_id) %}
+                    {% set where = place(title) %}
+                    <li>
+                        <a class="recent-link" href="{{ url_for('content.content_detail', activity_id=activity.id) }}">
+                            {{ poster(title.poster, 'sm') }}
+                            <span class="row-body">
+                                <span class="names">
+                                    <span class="row-title">{{ heading(title) }}</span>
+                                    <span class="tags">{{ kind_tag(activity.content_id, activity.content_type) }}{% if where %}<span>{{ where }}</span>{% endif %}{% if title.name != activity.content_id %}<span class="id-text">{{ activity.content_id }}</span>{% endif %}</span>
                                 </span>
-                            </a>
-                            {{ delete_button(url_for('main.delete_activity', activity_id=activity.id), _('Delete Activity'), _('Are you sure you want to delete this activity record?')) }}
-                        </li>
-                        {% endfor %}
-                    </ul>
-                </div>
-                <p class="muted small-text">{{ _('We store only your last %(max)s activities.', max=max_activities) }}</p>
+                                <span class="muted small-text">{{ when(activity.timestamp, true) }}</span>
+                            </span>
+                        </a>
+                        {{ delete_button(url_for('main.delete_activity', activity_id=activity.id), _('Delete Activity'), _('Are you sure you want to delete this activity record?')) }}
+                    </li>
+                    {% endfor %}
+                </ul>
+                <p class="panel-foot muted small-text">{{ _('We store only your last %(max)s activities.', max=max_activities) }}</p>
             </section>
         </div>
         {% endif %}
         <div>
             <section class="panel panel-list" aria-label="{{ _('Your subtitles') }}">
-                <h2>{{ _('Your subtitles') }}</h2>
+                <h2 class="panel-head">{{ _('Your subtitles') }}</h2>
                 {% for endpoint, label, count, color in [
                     ('subtitles.my_subtitles', _('Uploaded'), uploaded_count, 'btn-success'),
                     ('subtitles.selected_subtitles', _('Selected'), selections_count, 'btn-primary'),

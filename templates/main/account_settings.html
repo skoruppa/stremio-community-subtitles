@@ -6,7 +6,7 @@
 
 {% macro option(name, enabled, label, hint) %}
 <label class="option">
-    <span><span class="fw-semibold">{{ label }}</span><span class="muted small-text">{{ hint }}</span></span>
+    <span><span class="fw-medium">{{ label }}</span><span class="muted small-text">{{ hint }}</span></span>
     <span class="form-check form-switch p-0 m-0"><input class="form-check-input" type="checkbox" role="switch" data-setting="{{ name }}"{% if enabled %} checked{% endif %}></span>
 </label>
 {% endmacro %}
@@ -17,8 +17,8 @@
     <div class="columns">
         <div class="column-main">
             <section class="panel" aria-label="{{ _('Preferred Subtitle Languages') }}">
-                <div>
-                    <h2 class="fs-5">{{ _('Preferred Subtitle Languages') }}</h2>
+                <div class="panel-head">
+                    <h2>{{ _('Preferred Subtitle Languages') }}</h2>
                     <span class="muted small-text">{{ _('We search for subtitles in these languages for every video.') }}</span>
                 </div>
                 <form id="languageForm" method="POST" action="{{ url_for('main.account_settings') }}" novalidate>
@@ -32,7 +32,7 @@
             <section id="settings" class="panel panel-list" aria-label="{{ _('Options') }}"
                      data-url="{{ url_for('main.account_settings') }}" data-csrf="{{ csrf_token() }}"
                      data-saved="{{ _('Setting updated successfully') }}" data-failed="{{ _('Failed to update setting') }}">
-                <h2 class="fs-5">{{ _('Subtitle list in Nuvio/Stremio') }}</h2>
+                <h2 class="panel-head">{{ _('Subtitle list in Nuvio/Stremio') }}</h2>
                 {{ option('return_all_results', user.return_all_results, _('Return all results'), _('When enabled, all found subtitles will be returned instead of just the best match. Your auto/manual selection stays as #1, additional results appear as separate entries.')) }}
                 {{ option('prioritize_ass_subtitles', user.prioritize_ass_subtitles, _('Prioritize .ass subtitles'), _('When enabled, .ass/.ssa subtitles will appear first in the Nuvio/Stremio subtitle list')) }}
                 {{ option('prioritize_forced_subtitles', user.prioritize_forced_subtitles, _('Prioritize forced subtitles'), _('When enabled, forced/foreign parts subtitles will be prioritized')) }}
@@ -42,7 +42,7 @@
 
             <section class="panel panel-list" aria-label="{{ _('Subtitle Providers') }}">
                 <div class="panel-head">
-                    <h2 class="fs-5">{{ _('Subtitle Providers') }}</h2>
+                    <h2>{{ _('Subtitle Providers') }}</h2>
                     <span class="muted small-text">{{ _('Connect to external subtitle providers for enhanced search capabilities.') }}</span>
                 </div>
                 <ul class="plain-list">
@@ -55,7 +55,7 @@
 
         <div>
             <section class="panel" aria-label="{{ _('Account Information') }}">
-                <h2>{{ _('Account Information') }}</h2>
+                <h2 class="panel-head">{{ _('Account Information') }}</h2>
                 <div class="names small-text">
                     <div class="row-title">{{ user.username }}</div>
                     <div class="muted">{{ user.email }}</div>
@@ -65,7 +65,7 @@
             </section>
             {% include "main/_addon_panel.html" %}
             <section class="panel" aria-label="{{ _('Danger Zone') }}">
-                <h2>{{ _('Danger Zone') }}</h2>
+                <h2 class="panel-head">{{ _('Danger Zone') }}</h2>
                 <p class="muted small-text">{{ _('Deleting your account will permanently remove all your data including uploaded subtitles, selections, and votes.') }} {{ _('This action cannot be undone.') }}</p>
                 <button type="button" class="btn btn-outline-danger" data-bs-toggle="modal" data-bs-target="#deleteAccountModal"><i class="fas fa-trash-can" aria-hidden="true"></i>{{ _('Delete Account') }}</button>
             </section>
