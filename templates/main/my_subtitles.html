@@ -12,7 +12,7 @@
     <section class="panel" aria-label="{{ _('Uploaded Subtitles') }}">
         <ul class="rows plain-list">
             {% for subtitle in subtitles %}
-            {% call row(metadata_map.get(subtitle.id), subtitle.content_id, subtitle.version_info, subtitle.language, subtitle.source_type, subtitle.upload_timestamp, author=subtitle.author, own=subtitle.is_upload, forced=subtitle.forced, hash=subtitle.video_hash, community=false) %}
+            {% call row(metadata_map.get(subtitle.id), subtitle.content_id, subtitle.version_info, subtitle.language, subtitle.source_type, subtitle.upload_timestamp, author=subtitle.author, own=subtitle.is_upload, forced=subtitle.forced, hash=subtitle.video_hash, community=subtitle.source_type == 'community' and not subtitle.is_upload) %}
                 {{ vote_buttons(subtitle.id, subtitle.votes, user_votes.get(subtitle.id)) }}
                 {{ delete_button(url_for('subtitles.delete_subtitle', subtitle_id=subtitle.id), _('Delete Subtitle'), _('Are you sure you want to delete this subtitle?')) }}
             {% endcall %}
