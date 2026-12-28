@@ -1,6 +1,6 @@
 # Stremio Community Subtitles Addon
 
-![Version](https://img.shields.io/badge/version-0.9.0-blue.svg)
+![Version](https://img.shields.io/badge/version-0.9.1-blue.svg)
 ![License](https://img.shields.io/badge/license-MIT-green.svg)
 ![Status](https://img.shields.io/badge/status-Active-brightgreen.svg)
 
@@ -30,7 +30,7 @@ Every subtitle you upload helps build a community database that benefits all use
   - your provider selections
   - your votes
 
-### ✅ New in 0.9.0
+### ✅ New in 0.9
 
 - **🎨 New look** - Every page is redesigned, for phones too, with your own subtitles highlighted and community subtitles always first
 - **📤 New upload page** - Search by title with posters, pick a recently watched video, or paste an ID or a link
@@ -39,6 +39,7 @@ Every subtitle you upload helps build a community database that benefits all use
 - **🆔 TVDB IDs** - Videos opened with a TVDB ID now find subtitles too
 - **⏸️ Pause a provider** - Turn a provider off without disconnecting it
 - **🏷️ Clearer labels** - See where each subtitle comes from and whether it was selected automatically or by you, and reset your choice with one click
+- **🗣️ Your language first** - The subtitle language you most likely want opens first, based on the website and browser language
 - **⬇️ Install in Nuvio** - One click installation in Nuvio, next to Stremio
 - **🌍 More subtitle languages** - Bosnian and Malayalam
 - **🌐 Website in 16 languages** - German, Russian, Japanese and Romanian are new
