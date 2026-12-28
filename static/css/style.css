@@ -1545,6 +1545,10 @@ body {
         flex: 1 1 0;
     }
 
+    .latest-label {
+        display: none;
+    }
+
     .names:has(> .title-place) {
         display: flow-root;
     }
