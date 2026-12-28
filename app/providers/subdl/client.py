@@ -51,19 +51,15 @@ async def search_subtitles(api_key, imdb_id=None, tmdb_id=None, film_name=None, 
     }
     
     try:
-        current_app.logger.info(f"SubDL search with params: {params}")
+        logged_params = {name: value for name, value in params.items() if name != 'api_key'}
+        current_app.logger.info(f"SubDL search with params: {logged_params}")
         async with http_session() as session:
             async with session.get(base_url, params=params, headers=headers, timeout=aiohttp.ClientTimeout(total=5)) as response:
                 response.raise_for_status()
                 return await response.json()
     except aiohttp.ClientResponseError as e:
-        error_msg = f"SubDL API error: {e.status}"
-        try:
-            error_data = await e.response.json()
-            error_msg += f" - {error_data.get('message', await e.response.text())}"
-        except:
-            error_msg += f" - {await e.response.text()}"
-        current_app.logger.error(f"{error_msg} | Request: {base_url} params={params}")
+        error_msg = f"SubDL API error: {e.status} - {e.message}"
+        current_app.logger.error(f"{error_msg} | Request: {base_url} params={logged_params}")
         raise SubDLError(error_msg, e.status)
     except aiohttp.ClientError as e:
         current_app.logger.error(f"SubDL request error: {e}")

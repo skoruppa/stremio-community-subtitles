@@ -12,6 +12,10 @@ from ..extensions import cache
 tmdb_api = themoviedb.tmdb.TMDb()
 
 
+def _without_key(error):
+    return re.sub(r'(api_key=)[^&\s]+', r'\1***', str(error))
+
+
 def _get_tmdb_metadata(content_id, content_type):
     """
     Fetches metadata from TMDB based on IMDb ID extracted from content_id.
@@ -95,7 +99,7 @@ def _get_tmdb_metadata(content_id, content_type):
                         metadata['title'] = f"{metadata['title']} S{season_num:02d}E{episode_num:02d} - {episode_title}"
                 except Exception as ep_e:
                     current_app.logger.warning(
-                        f"Could not fetch TMDB episode info for {imdb_id} S{season_num}E{episode_num}: {ep_e}")
+                        f"Could not fetch TMDB episode info for {imdb_id} S{season_num}E{episode_num}: {_without_key(ep_e)}")
 
             return metadata
 
@@ -104,7 +108,7 @@ def _get_tmdb_metadata(content_id, content_type):
             return None
 
     except Exception as e:
-        current_app.logger.error(f"Error fetching TMDB metadata for {content_id}: {e}")
+        current_app.logger.error(f"Error fetching TMDB metadata for {content_id}: {_without_key(e)}")
         return None
 
 
