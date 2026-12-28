@@ -202,6 +202,18 @@ body {
     transition: background-color 0.2s ease, border-color 0.2s ease;
 }
 
+.footer > .container {
+    display: flex;
+    justify-content: center;
+    white-space: nowrap;
+}
+
+.footer > .container > span {
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
 .credits {
     display: flex;
     flex-wrap: wrap;
@@ -333,6 +345,14 @@ body {
         margin-right: 0;
         overflow: hidden;
         font-size: clamp(0.8rem, 4.1vw, 1rem);
+        text-overflow: ellipsis;
+    }
+
+    .footer > .container > span {
+        font-size: clamp(0.8rem, 3.9vw, 1rem);
+    }
+
+    .form-control:placeholder-shown {
         text-overflow: ellipsis;
     }
 }
@@ -1432,6 +1452,25 @@ body {
 }
 
 @media (max-width: 575.98px) {
+    .pills:not(:has(> .pill-lg)) {
+        gap: 0.375rem;
+    }
+
+    .pill {
+        padding: 0 0.75rem;
+        font-size: 0.875rem;
+    }
+
+    .pill-lg {
+        padding: 0 0.875rem;
+        font-size: 0.9375rem;
+    }
+
+    .rows > li:has(.poster),
+    .recent-link {
+        align-items: flex-start;
+    }
+
     .title-card {
         grid-template-columns: auto minmax(0, 1fr);
         grid-template-rows: auto;
@@ -1494,7 +1533,7 @@ body {
         flex: 0 1 auto;
     }
 
-    .rows .row-body > .names,
+    .row-body > .names,
     .copy-field {
         flex-basis: 100%;
     }
@@ -1847,6 +1886,22 @@ body {
 }
 
 @media (max-width: 359.98px) {
+    .pill-lg {
+        gap: 0.375rem;
+        padding: 0 0.625rem;
+        font-size: 0.875rem;
+    }
+
+    .rows > li:has(.poster),
+    .recent-link {
+        gap: 0.75rem;
+    }
+
+    .recent-link > .poster-sm {
+        width: 2.5rem;
+        height: 3.75rem;
+    }
+
     .file-line > .id-chip:not(.file-chip) {
         font-size: 0.6875rem;
     }
