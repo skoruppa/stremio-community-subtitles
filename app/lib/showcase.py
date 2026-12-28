@@ -16,21 +16,42 @@ _TITLES = {
     ],
 }
 
+_SCENES = {
+    'auto': [
+        [('community', 'fits'), ('provider', None), ('provider', 'ai')],
+        [('provider', 'fits'), ('community', None), ('provider', None)],
+        [('provider', 'fits'), ('provider', 'hi'), ('provider', None)],
+    ],
+    'manual': [
+        [('own', None), ('provider', None), ('provider', None)],
+        [('provider', None), ('community', None), ('provider', 'ai')],
+        [('community', None), ('provider', 'hi'), ('provider', None)],
+    ],
+}
+_RELEASES = ['2160p.WEB-DL', '1080p.WEB-DL', '1080p.BluRay', '1080p.WEBRip', '720p.WEBRip']
 
-def _slide(kind, title_id, name, year, providers):
+
+def _slide(title, picked, scene, providers):
+    kind, title_id, name, year = title
     season = 1 if kind == 'series' else None
     episode = None if kind == 'movie' else random.randint(1, 5 if kind == 'series' else 12)
     marker = {'movie': f'{year}', 'series': f'S01E{episode or 0:02d}', 'anime': f'E{episode or 0:02d}'}[kind]
-    dotted = '.'.join(re.findall(r'\w+', name))
+    release = '.'.join([*re.findall(r'\w+', name), marker])
+    sources = iter(random.sample(providers, len(scene)))
+    subtitles = [
+        {'name': f'{release}.{quality}', 'source': next(sources) if source == 'provider' else source, 'label': label}
+        for (source, label), quality in zip(scene, random.sample(_RELEASES, len(scene)))
+    ]
     return {
-        'kind': kind, 'name': name, 'year': year, 'season': season, 'episode': episode,
+        'kind': kind, 'name': name, 'year': year, 'season': season, 'episode': episode, 'picked': picked,
         'poster': f'https://images.metahub.space/poster/small/{title_id}/img',
-        'chosen': f'{dotted}.{marker}.1080p.WEB-DL',
-        'others': list(zip((f'{dotted}.{marker}.720p.WEBRip', f'{dotted}.{marker}.1080p.BluRay'), providers)),
+        'chosen': subtitles[0], 'others': subtitles[1:],
     }
 
 
-def random_slides(providers, per_kind=2):
-    picked = [(kind, *title) for kind, titles in _TITLES.items() for title in random.sample(titles, per_kind)]
-    random.shuffle(picked)
-    return [_slide(*title, random.sample(providers, min(2, len(providers)))) for title in picked]
+def random_slides(providers):
+    titles = [(kind, *title) for kind, options in _TITLES.items() for title in random.sample(options, 2)]
+    random.shuffle(titles)
+    auto, manual = (random.sample(scenes, len(scenes)) for scenes in _SCENES.values())
+    scenes = [(picked, scene) for pair in zip(auto, manual) for picked, scene in zip(_SCENES, pair)]
+    return [_slide(title, picked, scene, providers) for title, (picked, scene) in zip(titles, scenes)]

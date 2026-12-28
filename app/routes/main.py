@@ -32,7 +32,7 @@ async def index():
     if await current_user.is_authenticated:
         return redirect(url_for('main.dashboard'))
     else:
-        return await render_template('main/index.html', slides=random_slides([provider.name for provider in ProviderRegistry.get_all()]))
+        return await render_template('main/index.html', slides=random_slides([provider.name for provider in ProviderRegistry.get_all() if not provider.supported_languages]))
 
 
 @main_bp.route('/dashboard')

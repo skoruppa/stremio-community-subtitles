@@ -1,5 +1,16 @@
 {% extends "base.html" %}
-{% from "_ui.html" import heading, kind_badge, place, poster, provider_tag, source_tags, tag %}
+{% from "_ui.html" import ai_tag, heading, kind_badge, own_tag, place, poster, provider_tag, source_tags, tag %}
+
+{% macro example(subtitle) %}
+<span class="fw-semibold names">{{ subtitle.name }}</span>
+<div class="tags">
+    {% if subtitle.source == 'own' %}{{ own_tag() }}{% endif %}
+    {% if subtitle.source in ('own', 'community') %}{{ source_tags('community') }}{% else %}{{ provider_tag(subtitle.source) }}{% endif %}
+    {% if subtitle.label == 'fits' %}{{ tag('green', 'check', _('Matches Current Video')) }}{% endif %}
+    {% if subtitle.label == 'ai' %}{{ ai_tag() }}{% endif %}
+    {% if subtitle.label == 'hi' %}{{ tag('cyan', 'ear-deaf', _('Hearing Impaired')) }}{% endif %}
+</div>
+{% endmacro %}
 
 {% block content %}
 <div class="page home">
@@ -32,13 +43,19 @@
                     </div>
                 </div>
                 <div class="home-choice">
-                    <span class="connected fw-semibold small-text">{{ _('First in the list in Nuvio/Stremio') }}</span>
-                    <span class="fw-semibold names">{{ slide.chosen }}</span>
-                    <div class="tags">{{ source_tags('community') }}{{ tag('green', 'check', _('Matches Current Video')) }}</div>
+                    <div class="showcase-head">
+                        <span class="connected fw-semibold small-text">{{ _('First in the list in Nuvio/Stremio') }}</span>
+                        {% if slide.picked == 'auto' %}
+                        <span class="choice-state choice-auto"><i class="fas fa-bolt" aria-hidden="true"></i>{{ _('Auto Selected') }}</span>
+                        {% else %}
+                        <span class="choice-state choice-manual"><i class="fas fa-user" aria-hidden="true"></i>{{ _('User Selected') }}</span>
+                        {% endif %}
+                    </div>
+                    {{ example(slide.chosen) }}
                 </div>
                 <ul class="rows plain-list">
-                    {% for name, provider in slide.others %}
-                    <li><div class="d-flex flex-column gap-1"><span class="fw-semibold names">{{ name }}</span><div class="tags">{{ provider_tag(provider) }}</div></div></li>
+                    {% for subtitle in slide.others %}
+                    <li><div class="d-flex flex-column gap-1">{{ example(subtitle) }}</div></li>
                     {% endfor %}
                 </ul>
             </div>
