@@ -556,7 +556,7 @@ body {
 .tag-own { color: #1a1a1a; background: var(--own); }
 .tag-series { color: #1a1a1a; background: #ffc107; }
 .tag-movie { color: #1a1a1a; background: #0dcaf0; }
-.tag-anime { color: #1a1a1a; background: #d14d8b; }
+.tag-anime { color: #1a1a1a; background: #ff7eb6; }
 
 .tags > .muted {
     margin-right: 0.25rem;
