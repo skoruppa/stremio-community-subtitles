@@ -425,7 +425,7 @@ async def addon_stream(manifest_token: str, content_type: str, content_id: str, 
                     # Build rank-specific download context
                     rank_context = dict(download_context)
                     if candidate.get('type') == 'local' and candidate.get('subtitle'):
-                        rank_context['_rank_local_id'] = candidate['subtitle'].id
+                        rank_context['_rank_local_id'] = str(candidate['subtitle'].id)
                     elif candidate.get('provider_name') and candidate.get('provider_subtitle_id'):
                         rank_context['_rank_provider'] = candidate['provider_name']
                         rank_context['_rank_sub_id'] = candidate['provider_subtitle_id']
