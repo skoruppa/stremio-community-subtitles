@@ -6,7 +6,7 @@ from sqlalchemy import select
 from ..models import UserActivity, Subtitle, User
 from ..lib.metadata import display_title, get_metadata, title_parts
 from ..lib.tvdb import stored_content_ids
-from ..languages import LANGUAGE_DICT, LANGUAGE_FLAGS
+from ..languages import LANGUAGE_DICT, LANGUAGE_FLAGS, likely_first
 from ..extensions import async_session_maker
 from .utils import get_active_subtitle_details, check_opensubtitles_token
 
@@ -240,7 +240,7 @@ async def content_detail(activity_id):
         result = await session.execute(select(User).filter_by(id=user_id))
         user = result.scalar_one_or_none()
         
-        for lang_code in preferred_languages:
+        for lang_code in likely_first(preferred_languages):
             active_subtitle_info = await get_active_subtitle_details(
                 user,
                 activity.content_id,

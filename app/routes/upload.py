@@ -3,14 +3,13 @@ import json
 import os
 import re
 
-from iso639 import Lang
 from quart import Blueprint, abort, current_app, jsonify, render_template, request, url_for
 from quart_auth import current_user, login_required
 from quart_babel import gettext as _
 from sqlalchemy import select
 
 from ..extensions import async_session_maker
-from ..languages import LANGUAGES, LANGUAGE_DICT
+from ..languages import LANGUAGES, LANGUAGE_DICT, likely_first
 from ..lib.metadata import get_metadata_batch, resize_poster
 from ..lib.release_episode import guess_episodes
 from ..lib.titles import build_content_id, get_titles, is_title_id, search_titles, split_content_id
@@ -34,17 +33,6 @@ async def _get_activity(activity_id):
             select(UserActivity).filter_by(id=activity_id, user_id=current_user.auth_id)
         )
         return result.scalar_one_or_none()
-
-
-def _default_language(preferred):
-    for browser_language in request.accept_languages.values():
-        try:
-            code = Lang(browser_language.split('-')[0].strip()).pt3
-        except KeyError:
-            continue
-        if code in preferred:
-            return code
-    return preferred[0] if preferred else 'eng'
 
 
 def _file_stem(name):
@@ -82,7 +70,7 @@ async def upload_page(activity_id=None):
         preferred = [code for code in result.scalar_one_or_none() or [] if code in LANGUAGE_DICT]
     return await render_template(
         'main/upload_subtitle.html', start=start, languages=LANGUAGES, preferred_languages=preferred,
-        default_language=_default_language(preferred), extensions=SUBTITLE_EXTENSIONS,
+        default_language=next(iter(likely_first(preferred)), 'eng'), extensions=SUBTITLE_EXTENSIONS,
         max_bytes=current_app.config['MAX_CONTENT_LENGTH']
     )
 

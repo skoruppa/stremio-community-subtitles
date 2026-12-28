@@ -1,3 +1,7 @@
+from iso639 import Lang
+from iso639.exceptions import DeprecatedLanguageValue, InvalidLanguageValue
+from quart import request
+
 # List of languages for subtitles
 # Format: (language_code, language_name) - Using ISO 639-2 codes
 LANGUAGES = [
@@ -78,3 +82,23 @@ LANGUAGE_FLAGS = {
 def get_language_name(code):
     """Get language name from language code."""
     return LANGUAGE_DICT.get(code, code)
+
+
+LANGUAGE_ERRORS = (DeprecatedLanguageValue, InvalidLanguageValue)
+_BROWSER_CODES = {'in': 'id', 'iw': 'he', 'nb': 'no', 'nn': 'no'}
+
+
+def subtitle_codes(tag):
+    language, _, territory = tag.replace('_', '-').partition('-')
+    if language == 'pt':
+        return ['pob', 'por'] if territory.upper() == 'BR' else ['por', 'pob']
+    try:
+        return [Lang(_BROWSER_CODES.get(language, language)).pt3]
+    except LANGUAGE_ERRORS:
+        return []
+
+
+def likely_first(codes):
+    tags = [request.cookies.get('lang', ''), *request.accept_languages.values()]
+    likely = [code for tag in tags for code in subtitle_codes(tag)]
+    return sorted(codes, key=lambda code: likely.index(code) if code in likely else len(likely))

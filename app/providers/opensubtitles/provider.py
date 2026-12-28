@@ -3,6 +3,7 @@ from typing import List, Dict, Optional, Any
 from quart import current_app
 from iso639 import Lang
 
+from ...languages import LANGUAGE_ERRORS
 from ..base import BaseSubtitleProvider, SubtitleResult, ProviderAuthError, ProviderSearchError, ProviderDownloadError
 from . import client as opensubtitles_client
 
@@ -349,7 +350,7 @@ class OpenSubtitlesProvider(BaseSubtitleProvider):
             else:
                 try:
                     converted.append(Lang(lang).pt1)
-                except KeyError:
+                except LANGUAGE_ERRORS:
                     current_app.logger.warning(f"Could not convert language {lang}")
                     converted.append(lang)
         return ','.join(converted)
@@ -363,7 +364,7 @@ class OpenSubtitlesProvider(BaseSubtitleProvider):
         elif len(lang_code) == 2:
             try:
                 return Lang(lang_code).pt3
-            except KeyError:
+            except LANGUAGE_ERRORS:
                 current_app.logger.warning(f"Could not convert language {lang_code} to ISO 639-3")
                 return lang_code
         return lang_code

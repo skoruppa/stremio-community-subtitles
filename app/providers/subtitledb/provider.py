@@ -8,6 +8,7 @@ from typing import List, Dict, Optional, Any
 from quart import current_app
 from iso639 import Lang
 
+from ...languages import LANGUAGE_ERRORS
 from ..base import BaseSubtitleProvider, SubtitleResult, ProviderSearchError, ProviderDownloadError
 from . import client
 
@@ -162,7 +163,7 @@ class SubtitleDBProvider(BaseSubtitleProvider):
             return _TO_SUBTITLEDB[lang_code]
         try:
             return Lang(lang_code).pt1
-        except (KeyError, AttributeError):
+        except LANGUAGE_ERRORS:
             current_app.logger.debug(f"SubtitleDB: cannot convert language {lang_code}")
             return None
 
@@ -172,7 +173,7 @@ class SubtitleDBProvider(BaseSubtitleProvider):
             return _FROM_SUBTITLEDB[lang_code]
         try:
             return Lang(lang_code).pt3
-        except (KeyError, AttributeError):
+        except LANGUAGE_ERRORS:
             return lang_code
 
     @staticmethod

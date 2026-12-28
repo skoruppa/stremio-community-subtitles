@@ -8,9 +8,8 @@ from sqlalchemy.exc import IntegrityError
 from ..models import User, Role
 from ..forms import LoginForm, RegistrationForm, ChangePasswordForm, ResetPasswordRequestForm, ResetPasswordForm
 from ..extensions import async_session_maker
-from ..languages import LANGUAGES, LANGUAGE_DICT
+from ..languages import LANGUAGES, LANGUAGE_DICT, subtitle_codes
 from ..email import send_confirmation_email, send_password_reset_email
-from iso639 import Lang
 
 auth_bp = Blueprint('auth', __name__)
 
@@ -89,32 +88,9 @@ async def register():
     form.preferred_languages.choices = LANGUAGES
 
     if not form.is_submitted:
-        supported_iso_639_1_codes = []
-        for code_639_2, _ in LANGUAGES:
-            try:
-                if code_639_2 == 'pob':
-                    supported_iso_639_1_codes.append('por')
-                else:
-                    lang = Lang(code_639_2)
-                    supported_iso_639_1_codes.append(lang.pt3)
-            except KeyError:
-                current_app.logger.warning(f"iso639-lang could not find ISO 639-3 for {code_639_2}")
-
-        if supported_iso_639_1_codes:
-            browser_prefs = request.accept_languages.values()
-            best_match_3 = None
-            for browser_pref in browser_prefs:
-                try:
-                    lang_code = browser_pref.split('-')[0].strip()
-                    lang_obj = Lang(lang_code)
-                    if lang_obj.pt3 in LANGUAGE_DICT:
-                        best_match_3 = lang_obj.pt3
-                        break
-                except KeyError:
-                    pass
-
-            if best_match_3:
-                form.preferred_languages.data = [best_match_3]
+        browser_codes = [code for tag in request.accept_languages.values() for code in subtitle_codes(tag) if code in LANGUAGE_DICT]
+        if browser_codes:
+            form.preferred_languages.data = browser_codes[:1]
 
     if await form.validate_on_submit():
         # Additional async validation
