@@ -1,22 +1,18 @@
+
 msgid ""
 msgstr ""
-"Project-Id-Version: stremio-community-subtitles\n"
+"Project-Id-Version:  stremio-community-subtitles\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-08-26 23:00+0200\n"
-"PO-Revision-Date: 2026-08-27 06:51\n"
+"POT-Creation-Date: 2026-12-28 01:28+0100\n"
+"PO-Revision-Date: 2026-08-27 06:51+0000\n"
 "Last-Translator: \n"
+"Language: ar_SA\n"
 "Language-Team: Arabic\n"
+"Plural-Forms: nplurals=6; plural=(n==0 ? 0 : n==1 ? 1 : n==2 ? 2 : n%100>=3 && n%100<=10 ? 3 : n%100>=11 && n%100<=99 ? 4 : 5);\n"
 "MIME-Version: 1.0\n"
-"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Type: text/plain; charset=utf-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Generated-By: Babel 2.18.0\n"
-"Plural-Forms: nplurals=6; plural=(n==0 ? 0 : n==1 ? 1 : n==2 ? 2 : n%100>=3 && n%100<=10 ? 3 : n%100>=11 && n%100<=99 ? 4 : 5);\n"
-"X-Crowdin-Project: stremio-community-subtitles\n"
-"X-Crowdin-Project-ID: 872640\n"
-"X-Crowdin-Language: ar\n"
-"X-Crowdin-File: messages.pot\n"
-"X-Crowdin-File-ID: 4\n"
-"Language: ar_SA\n"
 
 #: app/email.py:125
 msgid "Stremio Community Subtitles - Confirm Your Email"
@@ -26,179 +22,131 @@ msgstr "ترجمة مجتمع البث - تأكيد بريدك الإلكترو�
 msgid "Stremio Community Subtitles - Reset Your Password"
 msgstr "ترجمة مجتمع البث - إعادة تعيين كلمة المرور الخاصة بك"
 
-#: app/forms.py:12 app/forms.py:20 app/forms.py:134
+#: app/forms.py:10 app/forms.py:18 app/forms.py:53
 msgid "Email"
 msgstr "البريد الإلكتروني"
 
-#: app/forms.py:13 app/forms.py:21
+#: app/forms.py:11 app/forms.py:19
 msgid "Password"
 msgstr "كلمة السر"
 
-#: app/forms.py:14
+#: app/forms.py:12
 msgid "Remember Me"
 msgstr "تذكر بياناتي"
 
-#: app/forms.py:15
+#: app/forms.py:13
 msgid "Sign In"
 msgstr "تسجيل الدخول"
 
-#: app/forms.py:19
+#: app/forms.py:17
 msgid "Username"
 msgstr "اسم المستخدم"
 
-#: app/forms.py:22 app/forms.py:140
+#: app/forms.py:20 app/forms.py:59
 msgid "Confirm Password"
 msgstr "تأكيد كلمة المرور"
 
-#: app/forms.py:23 app/forms.py:145
+#: app/forms.py:21 app/forms.py:64
 msgid "Preferred Subtitle Languages"
 msgstr "لغة الترجمة المفضلة"
 
-#: app/forms.py:24 templates/base.html:96 templates/main/index.html:14
+#: app/forms.py:22 templates/base.html:219 templates/main/index.html:19
 msgid "Register"
 msgstr "تسجيل"
 
-#: app/forms.py:49
-msgid "Subtitle File (.srt, .sub, .txt, .ass, .ssa)"
-msgstr "ملف الترجمة (.srt, .sub, .txt, .ass, .ssa)"
-
-#: app/forms.py:51
-msgid "Only .srt, .sub, .txt, .ass, .ssa files allowed!"
-msgstr "فقط .srt, .sub, .txt, .ass, .ssa الملفات المسموح بها!"
-
-#: app/forms.py:53
-msgid "Subtitle Language"
-msgstr "لغة الترجمة"
-
-#: app/forms.py:54
-msgid "Encoding"
-msgstr "الترميز"
-
-#: app/forms.py:55
-msgid "FPS (Frames Per Second)"
-msgstr "FPS (إطارات لكل ثانية)"
-
-#: app/forms.py:56
-msgid "Auto"
-msgstr "تلقائي"
-
-#: app/forms.py:59
-msgid "Author (Optional)"
-msgstr "المؤلف (اختياري)"
-
-#: app/forms.py:60
-msgid "Version/Sync Info (Optional)"
-msgstr "الإصدار/مزامنة معلومات (اختياري)"
-
-#: app/forms.py:61 templates/_provider_subtitle_list_item.html:43
-#: templates/_subtitle_list_item.html:51
-msgid "Forced/Foreign Parts Only"
-msgstr "الأجزاء الأجنبية/الإجبارية فقط"
-
-#: app/forms.py:64
-msgid "Content ID"
-msgstr "ID المحتوى"
-
-#: app/forms.py:66
-msgid "IMDB ID (e.g., tt1234567) or Kitsu ID (e.g., kitsu:12345)"
-msgstr "IMDB ID (e.g., tt1234567) or Kitsu ID (e.g., kitsu:12345)"
-
-#: app/forms.py:67
-msgid "Content Type"
-msgstr "نوع المحتوى"
-
-#: app/forms.py:68 templates/main/content_detail.html:30
-#: templates/main/dashboard.html:63 templates/main/upload_subtitle.html:121
-msgid "Movie"
-msgstr "فيلم"
-
-#: app/forms.py:68
-msgid "TV Series"
-msgstr "مسلسلات"
-
-#: app/forms.py:70
-msgid "Season Number"
-msgstr "رقم الموسم"
-
-#: app/forms.py:72
-msgid "Required for TV series (default: 1)"
-msgstr "مطلوب للمسلسلات التلفزيون (الافتراضي: 1)"
-
-#: app/forms.py:73
-msgid "Episode Number"
-msgstr "رقم الحلقة"
-
-#: app/forms.py:75
-msgid "Required for TV series"
-msgstr "مطلوب للمسلسلات التليفزيون"
-
-#: app/forms.py:77 templates/main/upload_subtitle.html:4
-#: templates/main/upload_subtitle.html:11
-#: templates/main/upload_subtitle.html:21
-msgid "Upload Subtitle"
-msgstr "رفع الترجمة"
-
-#: app/forms.py:117
-msgid "Content ID must be either IMDB ID (starting with \"tt\") or Kitsu ID (format \"kitsu:12345\")"
-msgstr "يجب أن يكون معرف المحتوى إما معرف IMDB (بدءاً ب \"tt\") أو معرف Kitsu (تنسيق \"kitsu:12345\")"
-
-#: app/forms.py:123
-msgid "Episode number is required for TV series"
-msgstr "رقم الحلقة مطلوب للمسلسل التلفزيوني"
-
-#: app/forms.py:127
+#: app/forms.py:46
 msgid "Current Password"
 msgstr "كلمة السر الحالية"
 
-#: app/forms.py:128 app/forms.py:139
+#: app/forms.py:47 app/forms.py:58
 msgid "New Password"
 msgstr "كلمة سر جديدة"
 
-#: app/forms.py:129
+#: app/forms.py:48
 msgid "Confirm New Password"
 msgstr "تأكيد كلمة السر الجديدة"
 
-#: app/forms.py:130 templates/auth/change_password.html:11
-#: templates/main/account_settings.html:174
+#: app/forms.py:49 templates/auth/change_password.html:11
+#: templates/main/account_settings.html:191
 msgid "Change Password"
 msgstr "تغيير كلمة السر"
 
-#: app/forms.py:135
+#: app/forms.py:54
 msgid "Request Password Reset"
 msgstr "طلب إعادة تعيين كلمة السر"
 
-#: app/forms.py:141 templates/auth/reset_password_request.html:11
+#: app/forms.py:60 templates/auth/reset_password_request.html:11
 #: templates/email/reset_password.html:54
 msgid "Reset Password"
 msgstr "إعادة تعيين كلمة السر"
 
-#: app/forms.py:146
+#: app/forms.py:65
 msgid "Update Preference"
 msgstr "تحديث التفضيلات"
 
-#: app/forms.py:150
+#: app/forms.py:69
 msgid "Use OpenSubtitles Integration"
 msgstr "استخدام تكامل الترجمات المفتوحة"
 
-#: app/forms.py:152 templates/providers/opensubtitles_form.html:3
+#: app/forms.py:71 templates/providers/opensubtitles_form.html:3
 msgid "OpenSubtitles Username"
 msgstr "اسم مستخدم OpenSubtitles"
 
-#: app/forms.py:154
+#: app/forms.py:73
 msgid "Your OpenSubtitles.com Username"
 msgstr "اسم المستخدم الخاص بك OpenSubtitles.com"
 
-#: app/forms.py:158 templates/providers/opensubtitles_form.html:12
+#: app/forms.py:77 templates/providers/opensubtitles_form.html:12
 msgid "OpenSubtitles Password"
 msgstr "كلمة سر OpenSubtitles"
 
-#: app/forms.py:160
+#: app/forms.py:79
 msgid "Your OpenSubtitles.com Password"
 msgstr "كلمة سر OpenSubtitles.com"
 
-#: app/forms.py:163
+#: app/forms.py:82
 msgid "Save OpenSubtitles Settings"
 msgstr "حفظ إعدادات OpenSubtitles"
+
+#: app/lib/uploads.py:68
+msgid "This ZIP file is damaged or is not a ZIP file."
+msgstr "ملف ZIP هذا تالف أو ليس ملف ZIP."
+
+#: app/lib/uploads.py:70
+msgid "The files in this ZIP are too large."
+msgstr "الملفات الموجودة في ملف ZIP هذا كبيرة جداً."
+
+#: app/lib/uploads.py:94
+msgid "There are no subtitles in this ZIP file."
+msgstr "لا توجد ترجمات في ملف ZIP هذا."
+
+#: app/lib/uploads.py:96
+msgid "This ZIP file has too many subtitles."
+msgstr "يحتوي ملف ZIP هذا على عدد كبير جداً من الترجمات."
+
+#: app/lib/uploads.py:104
+msgid "This file is too large."
+msgstr "هذا الملف كبير جداً."
+
+#: app/lib/uploads.py:111
+msgid "This file cannot be read from the ZIP."
+msgstr "لا يمكن قراءة هذا الملف من ملف ZIP."
+
+#: app/lib/uploads.py:120
+msgid "Server error: Cloudinary storage is not properly configured."
+msgstr "خطأ في الخادم: التخزين السحابي غير معد بشكل صحيح."
+
+#: app/lib/uploads.py:142
+msgid "Wrong encoding. Try automatic detection."
+msgstr "ترميز خاطئ. جرّب الاكتشاف التلقائي."
+
+#: app/lib/uploads.py:144
+msgid "This is not a subtitle file we can read."
+msgstr "لا يمكننا قراءة هذا الملف كملف ترجمة."
+
+#: app/lib/uploads.py:146
+msgid "There are no subtitles in this file."
+msgstr "لا توجد ترجمات في هذا الملف."
 
 #: app/routes/auth.py:33
 msgid "Invalid email or password"
@@ -208,375 +156,385 @@ msgstr "بريد إلكتروني أو كلمة مرور غير صحيحة"
 msgid "Please confirm your email address before logging in."
 msgstr "الرجاء تأكيد عنوان البريد الإلكتروني الخاص بك قبل تسجيل الدخول."
 
-#: app/routes/auth.py:152
+#: app/routes/auth.py:82
+msgid "Registration is currently disabled."
+msgstr "التسجيل معطل حالياً."
+
+#: app/routes/auth.py:156
 msgid "A confirmation email has been sent."
 msgstr "تم إرسال رسالة تأكيد بالبريد الإلكتروني."
 
-#: app/routes/auth.py:155
+#: app/routes/auth.py:159
 msgid "Registration successful, but failed to send confirmation email. Please contact support."
 msgstr "تم التسجيل بنجاح، ولكن فشل في إرسال رسالة تأكيد بالبريد الإلكتروني. الرجاء الاتصال بالدعم."
 
-#: app/routes/auth.py:157
+#: app/routes/auth.py:161
 msgid "Registration successful! You can now log in."
 msgstr "تم التسجيل بنجاح! يمكنك تسجيل الدخول."
 
-#: app/routes/auth.py:164
+#: app/routes/auth.py:168
 msgid "An error occurred during registration."
 msgstr "حدث خطأ أثناء التسجيل."
 
-#: app/routes/auth.py:170
+#: app/routes/auth.py:174
 msgid "An unexpected error occurred."
 msgstr "حدث خطأ غير متوقع."
 
-#: app/routes/auth.py:185
+#: app/routes/auth.py:189
 msgid "Current password is incorrect"
 msgstr "كلمة المرور الحالية غير صحيحة"
 
-#: app/routes/auth.py:191
+#: app/routes/auth.py:195
 msgid "Your password has been updated"
 msgstr "تم تغيير كلمة المرور الخاصه بك"
 
-#: app/routes/auth.py:211
+#: app/routes/auth.py:215
 msgid "Check your email for instructions"
 msgstr "تحقق من بريدك الإلكتروني للحصول على التعليمات"
 
-#: app/routes/auth.py:214
+#: app/routes/auth.py:218
 msgid "Failed to send reset email. Please try again later."
 msgstr "فشل في إرسال رسالة إعادة الضبط. الرجاء المحاولة مرة أخرى لاحقاً."
 
-#: app/routes/auth.py:216
+#: app/routes/auth.py:220
 msgid "If that email is in our database, we sent a reset link"
 msgstr "إذا كان هذا البريد الإلكتروني في قاعدة بياناتنا، فقد أرسلنا رابط إعادة تعيين"
 
-#: app/routes/auth.py:237
+#: app/routes/auth.py:241
 msgid "Email is required."
 msgstr "البريد الإلكتروني مطلوب."
 
-#: app/routes/auth.py:247
+#: app/routes/auth.py:251
 msgid "A new confirmation email has been sent."
 msgstr "تم إرسال رسالة تأكيد بالبريد الإلكتروني."
 
-#: app/routes/auth.py:250
+#: app/routes/auth.py:254
 msgid "Failed to send confirmation email. Please try again later."
 msgstr "فشل في إرسال رسالة تأكيد البريد الإلكتروني. الرجاء المحاولة مرة أخرى لاحقاً."
 
-#: app/routes/auth.py:252
+#: app/routes/auth.py:256
 msgid "If that email is in our database and not confirmed, we sent a link."
 msgstr "إذا كان هذا البريد الإلكتروني في قاعدة بياناتنا ولم يتم تأكيده، فقد أرسلنا رابط."
 
-#: app/routes/auth.py:264
+#: app/routes/auth.py:268
 msgid "The confirmation link is invalid or has expired."
 msgstr "رابط التأكيد غير صالح أو انتهت صلاحيته."
 
-#: app/routes/auth.py:270 app/routes/auth.py:299
+#: app/routes/auth.py:274 app/routes/auth.py:303
 msgid "User not found."
 msgstr "لم يتم العثور على المستخدم."
 
-#: app/routes/auth.py:274
+#: app/routes/auth.py:278
 msgid "Your email has already been confirmed."
 msgstr "تم بالفعل تأكيد بريدك الإلكتروني."
 
-#: app/routes/auth.py:282
+#: app/routes/auth.py:286
 msgid "Your email has been confirmed. You can now log in."
 msgstr "تم تأكيد بريدك الإلكتروني. يمكنك الآن تسجيل الدخول."
 
-#: app/routes/auth.py:293
+#: app/routes/auth.py:297
 msgid "The reset link is invalid or has expired."
 msgstr "رابط إعادة التعيين غير صالح أو انتهت صلاحيته."
 
-#: app/routes/auth.py:306
+#: app/routes/auth.py:310
 msgid "Your password has been reset."
 msgstr "تم إعادة تعيين كلمة المرور الخاصة بك."
 
-#: app/routes/content.py:229
+#: app/routes/content.py:227
 msgid "An error occurred while searching for subtitles."
 msgstr "حدث خطأ أثناء البحث عن الترجمة."
 
-#: app/routes/main.py:24 app/routes/main.py:97
+#: app/routes/main.py:24 app/routes/main.py:90
 msgid "Please log in to access this page."
 msgstr "الرجاء تسجيل الدخول للوصول إلى هذه الصفحة."
 
-#: app/routes/main.py:185
+#: app/routes/main.py:188
 msgid "Preferred languages updated successfully!"
 msgstr "تم تحديث اللغات المفضلة بنجاح!"
 
-#: app/routes/main.py:190
+#: app/routes/main.py:193
 msgid "Failed to update language."
 msgstr "فشل في تحديث اللغة."
 
-#: app/routes/main.py:222
+#: app/routes/main.py:225
 msgid "Activity record not found."
 msgstr "لم يتم العثور على سجل الأنشطة."
 
-#: app/routes/main.py:232
+#: app/routes/main.py:235
 msgid "You do not have permission to delete this activity record."
 msgstr "ليس لديك الصلاحية لحذف سجل النشاط هذا."
 
-#: app/routes/main.py:238
+#: app/routes/main.py:241
 msgid "Activity record deleted successfully."
 msgstr "تم حذف سجل النشاط بنجاح."
 
-#: app/routes/main.py:242
+#: app/routes/main.py:245
 msgid "Error deleting activity record. Please try again."
 msgstr "حدث خطأ أثناء حذف سجل النشاط. الرجاء المحاولة مرة أخرى."
 
-#: app/routes/main.py:260
+#: app/routes/main.py:263
 msgid "Username confirmation does not match. Account not deleted."
 msgstr "تأكيد اسم المستخدم غير متطابق. لم يتم حذف الحساب."
 
-#: app/routes/main.py:281
+#: app/routes/main.py:284
 msgid "Your account has been permanently deleted."
 msgstr "تم حذف حسابك بشكل دائم."
 
-#: app/routes/main.py:287
+#: app/routes/main.py:290
 msgid "Error deleting account. Please try again or contact support."
 msgstr "حدث خطأ أثناء حذف الحساب. الرجاء المحاولة مرة أخرى أو الاتصال بالدعم."
 
-#: app/routes/providers.py:22 app/routes/providers.py:75
+#: app/routes/providers.py:22 app/routes/providers.py:77
+#: app/routes/providers.py:107
 #, python-format
 msgid "Provider %(name)s not found"
 msgstr "لم يتم العثور على مقدم الخدمة %(name)s"
 
-#: app/routes/providers.py:49
+#: app/routes/providers.py:50
 #, python-format
 msgid "%(name)s settings updated!"
 msgstr "تم تحديث إعدادات %(name)s!"
 
-#: app/routes/providers.py:60
+#: app/routes/providers.py:62
 #, python-format
 msgid "Successfully connected to %(name)s!"
 msgstr "تم الاتصال بنجاح بـ %(name)s!"
 
-#: app/routes/providers.py:62
+#: app/routes/providers.py:64
 #, python-format
 msgid "Authentication failed: %(error)s"
 msgstr "فشلت المصادقة: %(error)s"
 
-#: app/routes/providers.py:64
+#: app/routes/providers.py:66
 #, python-format
 msgid "Error connecting to %(name)s: %(error)s"
 msgstr "خطأ في الاتصال بـ %(name)s: %(error)s"
 
-#: app/routes/providers.py:91
+#: app/routes/providers.py:94
 #, python-format
 msgid "Disconnected from %(name)s"
 msgstr "غير متصل بـ %(name)s"
 
-#: app/routes/providers.py:93
+#: app/routes/providers.py:96
 #, python-format
 msgid "Error disconnecting: %(error)s"
 msgstr "خطأ في قطع الاتصال: %(error)s"
 
-#: app/routes/providers.py:119 app/routes/providers.py:202
+#: app/routes/providers.py:119
+#, python-format
+msgid "%(name)s is not connected"
+msgstr "%(name)s غير متصل"
+
+#: app/routes/providers.py:129
+#, python-format
+msgid "%(name)s paused"
+msgstr "تم إيقاف %(name)s مؤقتاً"
+
+#: app/routes/providers.py:131
+#, python-format
+msgid "%(name)s resumed"
+msgstr "تم استئناف %(name)s"
+
+#: app/routes/providers.py:133
+#, python-format
+msgid "Error updating %(name)s: %(error)s"
+msgstr "خطأ في تحديث %(name)s: %(error)s"
+
+#: app/routes/providers.py:159 app/routes/providers.py:242
 msgid "Missing required parameters"
 msgstr "الإعدادات المطلوبة مفقودة"
 
-#: app/routes/providers.py:164
+#: app/routes/providers.py:204
 msgid "Subtitle selected successfully!"
 msgstr "تم اختيار الترجمة بنجاح!"
 
-#: app/routes/providers.py:167
+#: app/routes/providers.py:207
 #, python-format
 msgid "Error selecting subtitle: %(error)s"
 msgstr "خطأ في اختيار العنوان الفرعي: %(error)s"
 
-#: app/routes/providers.py:189
+#: app/routes/providers.py:229
 msgid "Cannot link subtitle: video has no hash"
 msgstr "لا يمكن ربط الترجمة: الفيديو ليس له hash"
 
-#: app/routes/providers.py:225
+#: app/routes/providers.py:265
 msgid "This subtitle is already linked to this video version"
 msgstr "هذه الترجمة مرتبطة مسبقاً بهذا الإصدار من الفيديو"
 
-#: app/routes/providers.py:312
+#: app/routes/providers.py:352
 msgid "Subtitle successfully linked to this video version!"
 msgstr "تم ربط الترجمة بنجاح بنسخة الفيديو هذه!"
 
-#: app/routes/providers.py:316 app/routes/subtitles.py:1169
+#: app/routes/providers.py:356 app/routes/subtitles.py:1087
 msgid "Error linking subtitle"
 msgstr "خطأ أثناء ربط الترجمة"
 
-#: app/routes/subtitles.py:815
-msgid "Content ID must be either IMDB ID (starting with \"tt\") or Kitsu ID (format \"kitsu:12345\") or MAL ID (format \"mal:12345\")"
-msgstr "يجب أن يكون معرف المحتوى إما معرف IMDB (بدءاً ب \"tt\") أو معرف Kitsu (تنسيق \"kitsu:12345\") أو معرف MAL (تنسيق \"mal:12345\")"
-
-#: app/routes/subtitles.py:825
-msgid "Episode number is required for series"
-msgstr "رقم الحلقة مطلوب للمسلسل"
-
-#: app/routes/subtitles.py:916
-msgid "These subtitles already exist for this content and video version."
-msgstr "هذه الترجمات موجودة بالفعل لهذا المحتوى و إصدار الفيديو."
-
-#: app/routes/subtitles.py:947
-msgid "Server error: Cloudinary storage is not properly configured."
-msgstr "خطأ في الخادم: التخزين السحابي غير معد بشكل صحيح."
-
-#: app/routes/subtitles.py:973
-#, python-format
-msgid "Error processing/uploading subtitle: %(error)s"
-msgstr "حدث خطأ أثناء معالجة/تحميل الترجمة: %(error)s"
-
-#: app/routes/subtitles.py:982
-msgid "Internal error: Subtitle path not determined."
-msgstr "خطأ داخلي: لم يتم تحديد مسار الترجمة."
-
-#: app/routes/subtitles.py:1041
-msgid "Subtitle uploaded and selected successfully!"
-msgstr "تم تحميل الترجمة واختيار بنجاح!"
-
-#: app/routes/subtitles.py:1045
-msgid "Subtitle uploaded, but failed to auto-select."
-msgstr "تم رفع الترجمة ، ولكن فشل في التحديد التلقائي."
-
-#: app/routes/subtitles.py:1057
-msgid "Error uploading subtitle. Please try again."
-msgstr "خطأ في تحميل الترجمة. الرجاء المحاولة مرة أخرى."
-
-#: app/routes/subtitles.py:1078
+#: app/routes/subtitles.py:996
 msgid "Cannot link: your video has no hash (try playing it first)"
 msgstr "تعذر الربط: الفيديو الخاص بك لا يحتوي على هاش (جرب تشغيله أولاً)"
 
-#: app/routes/subtitles.py:1092
+#: app/routes/subtitles.py:1010
 msgid "Subtitle does not match this content"
 msgstr "الترجمة لا تتطابق مع هذا المحتوى"
 
-#: app/routes/subtitles.py:1105
+#: app/routes/subtitles.py:1023
 msgid "This subtitle is already linked to your video version"
 msgstr "هذه الترجمة مرتبطة بالفعل بإصدار الفيديو الخاص بك"
 
-#: app/routes/subtitles.py:1163
+#: app/routes/subtitles.py:1081
 msgid "Subtitle linked to your video version. It will now auto-select for others with the same file."
 msgstr "تم ربط الترجمة بإصدار الفيديو الخاص بك. سيتم تحديدها تلقائياً للآخرين الذين لديهم نفس الملف."
 
-#: app/routes/subtitles.py:1221
+#: app/routes/subtitles.py:1139
 msgid "Subtitle selection updated."
 msgstr "تم تحديث اختيار الترجمة."
 
-#: app/routes/subtitles.py:1225
+#: app/routes/subtitles.py:1143
 msgid "Error updating subtitle selection."
 msgstr "حدث خطأ أثناء تحديث اختيار الترجمة."
 
-#: app/routes/subtitles.py:1247
+#: app/routes/subtitles.py:1165
 msgid "Voting is not available for this type of subtitle."
 msgstr "التصويت غير متوفر لهذا النوع من الترجمة."
 
-#: app/routes/subtitles.py:1262 templates/main/content_detail.html:328
+#: app/routes/subtitles.py:1180 templates/main/content_detail.html:328
 #: templates/main/my_subtitles.html:142
 #: templates/main/selected_subtitles.html:168
 #: templates/main/voted_subtitles.html:140
 msgid "Vote removed."
 msgstr "تمت إزالة التصويت."
 
-#: app/routes/subtitles.py:1267 templates/main/content_detail.html:330
+#: app/routes/subtitles.py:1185 templates/main/content_detail.html:330
 #: templates/main/my_subtitles.html:144
 #: templates/main/selected_subtitles.html:170
 #: templates/main/voted_subtitles.html:142
 msgid "Vote updated."
 msgstr "تم تحديث التصويت."
 
-#: app/routes/subtitles.py:1273 templates/main/content_detail.html:329
+#: app/routes/subtitles.py:1191 templates/main/content_detail.html:329
 #: templates/main/my_subtitles.html:143
 #: templates/main/selected_subtitles.html:169
 #: templates/main/voted_subtitles.html:141
 msgid "Vote recorded."
 msgstr "تم تسجيل التصويت."
 
-#: app/routes/subtitles.py:1284 templates/main/content_detail.html:331
+#: app/routes/subtitles.py:1202 templates/main/content_detail.html:331
 #: templates/main/my_subtitles.html:145
 #: templates/main/selected_subtitles.html:171
 #: templates/main/voted_subtitles.html:143
 msgid "Error processing vote."
 msgstr "خطأ في معالجة التصويت."
 
-#: app/routes/subtitles.py:1302
+#: app/routes/subtitles.py:1220
 msgid "You do not have permission to delete this selection."
 msgstr "ليس لديك الصلاحية لحذف هذا التحديد."
 
-#: app/routes/subtitles.py:1308
+#: app/routes/subtitles.py:1226
 msgid "Selection deleted successfully."
 msgstr "تم حذف التحديد بنجاح."
 
-#: app/routes/subtitles.py:1312
+#: app/routes/subtitles.py:1230
 msgid "Error deleting selection."
 msgstr "خطأ في حذف التحديد."
 
-#: app/routes/subtitles.py:1345
+#: app/routes/subtitles.py:1276
 msgid "All subtitle selections for this content have been reset."
 msgstr "تم إعادة تعيين جميع اختيارات الترجمة لهذا المحتوى."
 
-#: app/routes/subtitles.py:1351
+#: app/routes/subtitles.py:1282
 msgid "No selections to reset for this content."
 msgstr "لا توجد إختيارات لإعادة تعيينها لهذا المحتوى."
 
-#: app/routes/subtitles.py:1580
+#: app/routes/subtitles.py:1478
 msgid "You do not have permission to delete this subtitle."
 msgstr "ليس لديك الصلاحية لحذف هذه الترجمة."
 
-#: app/routes/subtitles.py:1644
+#: app/routes/subtitles.py:1542
 msgid "Subtitle deleted successfully."
 msgstr "تم حذف الترجمة بنجاح."
 
-#: app/routes/subtitles.py:1648
+#: app/routes/subtitles.py:1546
 msgid "Error deleting subtitle."
 msgstr "خطأ في حذف الترجمة."
 
-#: app/routes/subtitles.py:1676
-msgid "You do not have permission to download this subtitle."
-msgstr "ليس لديك إذن لتنزيل هذه الترجمة."
-
-#: app/routes/subtitles.py:1701
+#: app/routes/subtitles.py:1588
 #, python-format
 msgid "Admin's %(provider)s account is not configured/active; cannot download this linked subtitle."
 msgstr "حساب المدير %(provider)s لم يتم تكوينه/نشطه؛ لا يمكن تحميل هذه الترجمة المرتبطة."
 
-#: app/routes/subtitles.py:1716 app/routes/subtitles.py:1726
+#: app/routes/subtitles.py:1603 app/routes/subtitles.py:1613
+#: app/routes/subtitles.py:1708
 #, python-format
 msgid "Error downloading from %(provider)s: %(error)s"
 msgstr "خطأ في التحميل من %(provider)s: %(error)s"
 
-#: app/routes/subtitles.py:1723
+#: app/routes/subtitles.py:1610
 #, python-format
 msgid "%(provider)s authentication expired. Please log in again in account settings."
 msgstr "انتهت صلاحية المصادقة %(provider)s. الرجاء تسجيل الدخول مرة أخرى في إعدادات الحساب."
 
-#: app/routes/subtitles.py:1752
+#: app/routes/subtitles.py:1658
+msgid "Provider not found."
+msgstr "لم يتم العثور على المزود."
+
+#: app/routes/subtitles.py:1666
+#, python-format
+msgid "%(provider)s is not connected. Please connect in account settings."
+msgstr "%(provider)s غير متصل. الرجاء الاتصال به في إعدادات الحساب."
+
+#: app/routes/subtitles.py:1711 app/routes/subtitles.py:1715
+msgid "Error downloading subtitle."
+msgstr "خطأ في تنزيل الترجمة."
+
+#: app/routes/subtitles.py:1727
 msgid "Target video hash is missing."
 msgstr "الهاش للفيديو المستهدف مفقود."
 
-#: app/routes/subtitles.py:1755
+#: app/routes/subtitles.py:1730
 msgid "Activity ID is missing."
 msgstr "معرّف ID مفقود."
 
-#: app/routes/subtitles.py:1761
+#: app/routes/subtitles.py:1736
 msgid "Invalid Activity ID format."
 msgstr "صيغة معرف ID غير صالحة."
 
-#: app/routes/subtitles.py:1780
+#: app/routes/subtitles.py:1755
 msgid "Content ID mismatch between subtitle and activity."
 msgstr "عدم تطابق Content ID بين الترجمة والنشاط."
 
-#: app/routes/subtitles.py:1784
+#: app/routes/subtitles.py:1759
 msgid "This operation is not applicable to provider-linked entries in this manner."
 msgstr "وهذه العملية لا تنطبق على المدخلات المرتبطة بالمزود بهذه الطريقة."
 
-#: app/routes/subtitles.py:1787
+#: app/routes/subtitles.py:1762
 msgid "Original subtitle does not have a file path, cannot mark as compatible."
 msgstr "الترجمة الأصلية ليس لديها مسار ملف، لا يمكن وضع علامة على أنها متوافقة."
 
-#: app/routes/subtitles.py:1805
+#: app/routes/subtitles.py:1780
 msgid "A compatible subtitle entry for this hash already exists. Selecting it."
 msgstr "يوجد بالفعل إدخال ترجمة متوافقة لهذا hash. قم باختياره."
 
-#: app/routes/subtitles.py:1824
+#: app/routes/subtitles.py:1799
 msgid "Subtitle marked as compatible with the current video version."
 msgstr "تم وضع علامة على أن الترجمة متوافقة مع إصدار الفيديو الحالي."
 
-#: app/routes/subtitles.py:1865
+#: app/routes/subtitles.py:1840
 msgid "An error occurred."
 msgstr "حدث خطأ ما."
 
-#: app/routes/utils.py:1067
+#: app/routes/upload.py:136
+msgid "Search is not responding. Try again in a moment."
+msgstr "البحث لا يستجيب. حاول مرة أخرى بعد قليل."
+
+#: app/routes/upload.py:248
+msgid "This file type is not supported."
+msgstr "نوع الملف هذا غير مدعوم."
+
+#: app/routes/upload.py:264
+msgid "Saving failed. Please try again."
+msgstr "فشل الحفظ. الرجاء المحاولة مرة أخرى."
+
+#: app/routes/utils.py:1196
 msgid "OpenSubtitles authentication expired. Please log in again in account settings."
 msgstr "انتهت صلاحية مصادقة OpenSubtitles. الرجاء تسجيل الدخول مرة أخرى في إعدادات الحساب."
 
@@ -589,63 +547,83 @@ msgid "Next"
 msgstr "التالي"
 
 #: templates/_provider_status.html:16
+msgid "Paused"
+msgstr "متوقف مؤقتاً"
+
+#: templates/_provider_status.html:20
 msgid "Connected"
 msgstr "متصل"
 
-#: templates/_provider_status.html:20
+#: templates/_provider_status.html:24
 msgid "Not Connected"
 msgstr "غير متصل"
 
-#: templates/_provider_status.html:24
+#: templates/_provider_status.html:28
 msgid "Hash Matching"
 msgstr "مطابقة الهاش"
 
-#: templates/_provider_status.html:34
+#: templates/_provider_status.html:38
 msgid "Settings"
 msgstr "الاعدادات"
 
-#: templates/_provider_status.html:39
+#: templates/_provider_status.html:45
+msgid "Search this provider again"
+msgstr "البحث في هذا المزود مجدداً"
+
+#: templates/_provider_status.html:46
+msgid "Resume"
+msgstr "استئناف"
+
+#: templates/_provider_status.html:50
+msgid "Stop searching this provider, keeping the connection"
+msgstr "إيقاف البحث في هذا المزود مع إبقاء الاتصال"
+
+#: templates/_provider_status.html:51
+msgid "Pause"
+msgstr "إيقاف مؤقت"
+
+#: templates/_provider_status.html:57
 #, python-format
 msgid "Disconnect from %(name)s?"
 msgstr "قطع الاتصال بـ %(name)s؟"
 
-#: templates/_provider_status.html:42
+#: templates/_provider_status.html:60
 msgid "Disconnect"
 msgstr "قطع الاتصال"
 
-#: templates/_provider_status.html:49 templates/_provider_status.html:73
+#: templates/_provider_status.html:67 templates/_provider_status.html:91
 msgid "Connect"
 msgstr "اتصال"
 
-#: templates/_provider_status.html:62
+#: templates/_provider_status.html:80
 #, python-format
 msgid "Connect to %(name)s"
 msgstr "الاتصال بـ %(name)s"
 
-#: templates/_provider_status.html:71 templates/_provider_status.html:119
-#: templates/main/account_settings.html:221
+#: templates/_provider_status.html:89 templates/_provider_status.html:137
+#: templates/main/account_settings.html:238
 msgid "Cancel"
 msgstr "إلغاء"
 
-#: templates/_provider_status.html:87
+#: templates/_provider_status.html:105
 #, python-format
 msgid "%(name)s Settings"
 msgstr "إعدادات %(name)s"
 
-#: templates/_provider_status.html:104 templates/providers/subdl_form.html:15
+#: templates/_provider_status.html:122 templates/providers/subdl_form.html:15
 #: templates/providers/subsource_form.html:14
 msgid "Try to provide ASS/SSA format"
 msgstr "حاول توفير صيغة ASS/SSA"
 
-#: templates/_provider_status.html:107
+#: templates/_provider_status.html:125
 msgid "Enable this to always offer ASS format option for this provider."
 msgstr "تمكين هذا الخيار لتوفر دائماً خيار تنسيق ASS لهذا المزود."
 
-#: templates/_provider_status.html:114
+#: templates/_provider_status.html:132
 msgid "No additional settings available for this provider."
 msgstr "لا توجد إعدادات إضافية متاحة لهذا المزود."
 
-#: templates/_provider_status.html:121
+#: templates/_provider_status.html:139
 msgid "Save"
 msgstr "حفظ"
 
@@ -678,22 +656,33 @@ msgstr "AI ترجمة"
 msgid "Hearing Impaired"
 msgstr "ضعف السمع"
 
+#: templates/_provider_subtitle_list_item.html:43
+#: templates/_subtitle_list_item.html:51
+#: templates/main/upload_subtitle.html:103
+msgid "Forced/Foreign Parts Only"
+msgstr "الأجزاء الأجنبية/الإجبارية فقط"
+
 #: templates/_provider_subtitle_list_item.html:50
 #: templates/_subtitle_list_item.html:72
 msgid "Selected"
 msgstr "تحديد"
 
-#: templates/_provider_subtitle_list_item.html:62
+#: templates/_provider_subtitle_list_item.html:53
+#: templates/_subtitle_list_item.html:106
+msgid "Download Subtitle"
+msgstr "تنزيل الترجمة"
+
+#: templates/_provider_subtitle_list_item.html:66
 #: templates/_subtitle_list_item.html:98
 msgid "Link this subtitle to the current video version for the community"
 msgstr "اربط هذه الترجمة إلى إصدار الفيديو الحالي للمجتمع"
 
-#: templates/_provider_subtitle_list_item.html:63
+#: templates/_provider_subtitle_list_item.html:67
 #: templates/_subtitle_list_item.html:89 templates/_subtitle_list_item.html:99
 msgid "Link"
 msgstr "الرابط"
 
-#: templates/_provider_subtitle_list_item.html:78
+#: templates/_provider_subtitle_list_item.html:82
 #: templates/_subtitle_list_item.html:77
 msgid "Select"
 msgstr "تحديد"
@@ -752,46 +741,76 @@ msgstr "هل أنت متأكد من حذف هذا الملف؟ لا يمكن ا�
 msgid "Delete Subtitle"
 msgstr "حذف الترجمة"
 
-#: templates/base.html:53 templates/main/dashboard.html:3
-#: templates/main/upload_subtitle.html:18
+#: templates/base.html:105 templates/base.html:160
+msgid "Choose appearance"
+msgstr "اختر المظهر"
+
+#: templates/base.html:105 templates/base.html:109 templates/base.html:160
+#: templates/base.html:164 templates/base.html:323
+msgid "Appearance"
+msgstr "المظهر"
+
+#: templates/base.html:112 templates/base.html:167 templates/base.html:319
+msgid "Light"
+msgstr "فاتح"
+
+#: templates/base.html:117 templates/base.html:172 templates/base.html:320
+msgid "Dark"
+msgstr "داكن"
+
+#: templates/base.html:122 templates/base.html:177 templates/base.html:321
+msgid "System"
+msgstr "النظام"
+
+#: templates/base.html:128 templates/base.html:132 templates/base.html:183
+#: templates/base.html:187
+msgid "Language"
+msgstr "اللغة"
+
+#: templates/base.html:150 templates/main/dashboard.html:3
 msgid "Dashboard"
 msgstr "لوحة التحكم"
 
-#: templates/base.html:56 templates/main/account_settings.html:162
+#: templates/base.html:153 templates/main/account_settings.html:179
 #: templates/main/dashboard.html:101
 msgid "Install Addon"
 msgstr "تثبيت الإضافة"
 
-#: templates/base.html:76
+#: templates/base.html:198 templates/main/upload_subtitle.html:3
+#: templates/main/upload_subtitle.html:8
 msgid "Upload Subtitles"
 msgstr "رفع الترجمة"
 
-#: templates/base.html:84 templates/main/my_subtitles.html:4
+#: templates/base.html:206 templates/main/my_subtitles.html:4
 #: templates/main/my_subtitles.html:9
 msgid "My Subtitles"
 msgstr "ترجماتي"
 
-#: templates/base.html:86 templates/main/account_settings.html:4
-#: templates/main/account_settings.html:9
+#: templates/base.html:208 templates/main/account_settings.html:4
+#: templates/main/account_settings.html:13
 msgid "Account Settings"
 msgstr "إعدادات الحساب"
 
-#: templates/base.html:88
+#: templates/base.html:210
 msgid "Logout"
 msgstr "تسجيل خروج"
 
-#: templates/auth/login.html:11 templates/base.html:93
-#: templates/main/index.html:13
+#: templates/auth/login.html:11 templates/base.html:215
+#: templates/main/index.html:17
 msgid "Login"
 msgstr "تسجيل دخول"
 
-#: templates/base.html:120
+#: templates/base.html:231
 msgid "Like my addon? Consider"
 msgstr "هل أعجبني إضافتي؟ فكّر"
 
-#: templates/base.html:120
+#: templates/base.html:231
 msgid "buying me a coffee"
 msgstr "اشتري لي قهوة"
+
+#: templates/base.html:259
+msgid "Credits"
+msgstr "مصادر البيانات"
 
 #: templates/auth/change_password.html:26 templates/auth/reset_password.html:27
 msgid "Password Tips"
@@ -825,44 +844,44 @@ msgstr "نسيت كلمة المرور؟"
 msgid "Didn't receive confirmation email?"
 msgstr "لم تتلق رسالة تأكيد بالبريد الإلكتروني؟"
 
-#: templates/auth/login.html:32 templates/providers/opensubtitles_form.html:7
+#: templates/auth/login.html:33 templates/providers/opensubtitles_form.html:7
 msgid "Don't have an account?"
 msgstr "ليس لديك حساب؟"
 
-#: templates/auth/login.html:32 templates/providers/opensubtitles_form.html:7
+#: templates/auth/login.html:33 templates/providers/opensubtitles_form.html:7
 msgid "Register here"
 msgstr "التسجيل هنا"
 
-#: templates/auth/register.html:11
+#: templates/auth/register.html:15
 msgid "Create an Account"
 msgstr "إنشاء حساب"
 
-#: templates/auth/register.html:28
+#: templates/auth/register.html:32
 msgid "Already have an account?"
 msgstr "لديك حساب من قبل؟"
 
-#: templates/auth/register.html:28
+#: templates/auth/register.html:32
 #: templates/auth/reset_password_request.html:26
 msgid "Login here"
 msgstr "تسجيل الدخول هنا"
 
-#: templates/auth/register.html:40
+#: templates/auth/register.html:44
 msgid "Why Register?"
 msgstr "لماذا التسجيل؟"
 
-#: templates/auth/register.html:46
+#: templates/auth/register.html:50
 msgid "Get your personal Stremio addon installation link"
 msgstr "احصل على رابط تثبيت إضافة ستريميو الخاص بك"
 
-#: templates/auth/register.html:50
+#: templates/auth/register.html:54
 msgid "Upload and share subtitles with the community"
 msgstr "تحميل ومشاركة الترجمة مع المجتمع"
 
-#: templates/auth/register.html:54
+#: templates/auth/register.html:58
 msgid "Vote on subtitle quality to help others find the best translations"
 msgstr "التصويت على جودة الترجمة لمساعدة الآخرين على العثور على أفضل الترجمات"
 
-#: templates/auth/register.html:58
+#: templates/auth/register.html:62
 msgid "Track your subtitle history and contributions"
 msgstr "تتبع تاريخ الترجمة ومساهماتك"
 
@@ -972,182 +991,201 @@ msgstr "إذا لم تطلب إعادة تعيين كلمة مرور، يرجى 
 msgid "You have requested to reset your password. Please click the link below to set a new password:"
 msgstr "لقد طلبت إعادة تعيين كلمة المرور الخاصة بك. الرجاء النقر على الزر أدناه لتعيين كلمة مرور جديدة:"
 
-#: templates/main/account_settings.html:11
+#: templates/errors/error.html:12
+msgid "Home"
+msgstr "الرئيسية"
+
+#: templates/errors/error.html:16
+msgid "Go Back"
+msgstr "رجوع"
+
+#: templates/main/account_settings.html:15
 msgid "Manage your account preferences and settings."
 msgstr "إدارة تفضيلات وإعدادات حسابك."
 
-#: templates/main/account_settings.html:20
+#: templates/main/account_settings.html:24
 msgid "Language Preferences"
 msgstr "تفضيلات اللغة"
 
-#: templates/main/account_settings.html:30
+#: templates/main/account_settings.html:34
 msgid "This setting determines which languages will be used to search subtitles by the addon."
 msgstr "يحدد هذا الإعداد اللغات التي سيتم استخدامها للبحث عن الترجمات بواسطة الإضافة."
 
-#: templates/main/account_settings.html:40
+#: templates/main/account_settings.html:44
 msgid "Options"
 msgstr "الخيارات"
 
-#: templates/main/account_settings.html:45
+#: templates/main/account_settings.html:49
 msgid "Show no subtitles message"
 msgstr "لا تظهر أي رسالة ترجمات"
 
-#: templates/main/account_settings.html:46
+#: templates/main/account_settings.html:50
 msgid "When enabled, subtitles entry will always appear in Stremio, even if there are no subtitles available"
 msgstr "عند التمكين، سيظهر إدخال الترجمة دائما في ستريميو، حتى إذا لم تكن هناك ترجمات متوفرة"
 
-#: templates/main/account_settings.html:51
-#: templates/main/account_settings.html:66
-#: templates/main/account_settings.html:81
-#: templates/main/account_settings.html:98
+#: templates/main/account_settings.html:55
+#: templates/main/account_settings.html:70
+#: templates/main/account_settings.html:85
+#: templates/main/account_settings.html:100
+#: templates/main/account_settings.html:115
 msgid "Setting updated successfully"
 msgstr "تم تحديث الإعدادات بنجاح"
 
-#: templates/main/account_settings.html:52
-#: templates/main/account_settings.html:67
-#: templates/main/account_settings.html:82
-#: templates/main/account_settings.html:99
+#: templates/main/account_settings.html:56
+#: templates/main/account_settings.html:71
+#: templates/main/account_settings.html:86
+#: templates/main/account_settings.html:101
+#: templates/main/account_settings.html:116
 msgid "Failed to update setting"
 msgstr "فشل تحديث الإعدادات"
 
-#: templates/main/account_settings.html:53
-#: templates/main/account_settings.html:68
-#: templates/main/account_settings.html:83
-#: templates/main/account_settings.html:100
+#: templates/main/account_settings.html:57
+#: templates/main/account_settings.html:72
+#: templates/main/account_settings.html:87
+#: templates/main/account_settings.html:102
+#: templates/main/account_settings.html:117
 msgid "Error updating setting"
 msgstr "خطأ أثناء تحديث الإعدادات"
 
-#: templates/main/account_settings.html:60
+#: templates/main/account_settings.html:64
 msgid "Prioritize .ass subtitles"
 msgstr "أولوية ترجمات .ass"
 
-#: templates/main/account_settings.html:61
+#: templates/main/account_settings.html:65
 msgid "When enabled, .ass/.ssa subtitles will appear first in Stremio's subtitle list"
 msgstr "عند التمكين، ستظهر ترجمات .ass/.ssa أولا في قائمة ترجمات ستريميو"
 
-#: templates/main/account_settings.html:75
+#: templates/main/account_settings.html:79
 msgid "Prioritize forced subtitles"
 msgstr "إعطاء الأولوية للترجمات الإجبارية"
 
-#: templates/main/account_settings.html:76
+#: templates/main/account_settings.html:80
 msgid "When enabled, forced/foreign parts subtitles will be prioritized"
 msgstr "عند التفعيل، سيتم إعطاء الأولوية لترجمات الأجزاء الأجنبية/الإجبارية"
 
-#: templates/main/account_settings.html:92
+#: templates/main/account_settings.html:94
 msgid "Ignore AI-translated subtitles"
-msgstr ""
+msgstr "تجاهل الترجمات المنجزة بالذكاء الاصطناعي"
 
-#: templates/main/account_settings.html:93
+#: templates/main/account_settings.html:95
 msgid "When enabled, AI/machine translated subtitles will be completely excluded from auto-selection"
-msgstr ""
+msgstr "عند التمكين، سيتم استبعاد الترجمات المنجزة بالذكاء الاصطناعي أو آلياً بالكامل من الاختيار التلقائي"
 
-#: templates/main/account_settings.html:111
+#: templates/main/account_settings.html:109
+msgid "Return all results"
+msgstr "إظهار جميع النتائج"
+
+#: templates/main/account_settings.html:110
+msgid "When enabled, all found subtitles will be returned instead of just the best match. Your auto/manual selection stays as #1, additional results appear as separate entries."
+msgstr "عند التمكين، ستظهر جميع الترجمات التي تم العثور عليها بدلاً من أفضل تطابق فقط. يبقى اختيارك التلقائي أو اليدوي في المرتبة الأولى، وتظهر النتائج الأخرى كعناصر منفصلة."
+
+#: templates/main/account_settings.html:128
 msgid "Subtitle Providers"
 msgstr "مقدمي خدمات الترجمة"
 
-#: templates/main/account_settings.html:114
+#: templates/main/account_settings.html:131
 msgid "Connect to external subtitle providers for enhanced search capabilities."
 msgstr "الاتصال بموفري الترجمة الخارجيين لتعزيز قدرات البحث."
 
-#: templates/main/account_settings.html:129
+#: templates/main/account_settings.html:146
 msgid "Account Information"
 msgstr "معلومات الحساب"
 
-#: templates/main/account_settings.html:134
+#: templates/main/account_settings.html:151
 msgid "Username:"
 msgstr "اسم المستخدم:"
 
-#: templates/main/account_settings.html:137
+#: templates/main/account_settings.html:154
 msgid "Email:"
 msgstr "البريد الإلكتروني:"
 
-#: templates/main/account_settings.html:140
+#: templates/main/account_settings.html:157
 msgid "Member Since:"
 msgstr "عضو منذ:"
 
-#: templates/main/account_settings.html:143
+#: templates/main/account_settings.html:160
 msgid "Current Languages:"
 msgstr "اللغات الحالية:"
 
-#: templates/main/account_settings.html:149
+#: templates/main/account_settings.html:166
 msgid "No languages selected"
 msgstr "لم يتم اختيار لغة"
 
-#: templates/main/account_settings.html:158 templates/main/dashboard.html:97
+#: templates/main/account_settings.html:175 templates/main/dashboard.html:97
 msgid "Addon Installation"
 msgstr "تثبيت الإضافة"
 
-#: templates/main/account_settings.html:161
+#: templates/main/account_settings.html:178
 msgid "Need to install your addon in Stremio?"
 msgstr "تحتاج إلى تثبيت الإضافة الخاصة بك في ستريميو؟"
 
-#: templates/main/account_settings.html:168
+#: templates/main/account_settings.html:185
 msgid "Security"
 msgstr "الأمان"
 
-#: templates/main/account_settings.html:171
+#: templates/main/account_settings.html:188
 msgid "Manage your account security settings:"
 msgstr "إدارة تفضيلات وإعدادات حسابك:"
 
-#: templates/main/account_settings.html:181
+#: templates/main/account_settings.html:198
 msgid "Danger Zone"
 msgstr "منطقة خطر"
 
-#: templates/main/account_settings.html:184
+#: templates/main/account_settings.html:201
 msgid "Warning:"
 msgstr "تحذير:"
 
-#: templates/main/account_settings.html:184
+#: templates/main/account_settings.html:201
 msgid "This action cannot be undone."
 msgstr "لايمكن التراجع عن هذا الاجراء."
 
-#: templates/main/account_settings.html:185
+#: templates/main/account_settings.html:202
 msgid "Deleting your account will permanently remove all your data including uploaded subtitles, selections, and votes."
 msgstr "سيؤدي حذف حسابك إلى إزالة جميع بياناتك بشكل دائم بما في ذلك الترجمات التي تم تحميلها، والتحديدات، والتصويت."
 
-#: templates/main/account_settings.html:187
-#: templates/main/account_settings.html:198
+#: templates/main/account_settings.html:204
+#: templates/main/account_settings.html:215
 msgid "Delete Account"
 msgstr "حذف الحساب"
 
-#: templates/main/account_settings.html:202
+#: templates/main/account_settings.html:219
 msgid "Are you absolutely sure?"
 msgstr "هل أنت متأكد تمامًا؟"
 
-#: templates/main/account_settings.html:203
+#: templates/main/account_settings.html:220
 msgid "This will permanently delete your account and all associated data:"
 msgstr "سيؤدي هذا إلى حذف حسابك وكافة البيانات المرتبطة به بشكل دائم:"
 
-#: templates/main/account_settings.html:205
+#: templates/main/account_settings.html:222
 msgid "All uploaded subtitles"
 msgstr "جميع الترجمات المرفوعة"
 
-#: templates/main/account_settings.html:206
+#: templates/main/account_settings.html:223
 msgid "All subtitle selections"
 msgstr "جميع اختيارات الترجمة"
 
-#: templates/main/account_settings.html:207
+#: templates/main/account_settings.html:224
 msgid "All votes"
 msgstr "جميع التصويت"
 
-#: templates/main/account_settings.html:208
+#: templates/main/account_settings.html:225
 msgid "Activity history"
 msgstr "تاريخ النشاط"
 
-#: templates/main/account_settings.html:209
+#: templates/main/account_settings.html:226
 msgid "Provider connections"
 msgstr "اتصالات موفر الخدمة"
 
-#: templates/main/account_settings.html:211
+#: templates/main/account_settings.html:228
 msgid "This action cannot be undone!"
 msgstr "لا يمكن التراجع عن هذا الإجراء!"
 
-#: templates/main/account_settings.html:215
+#: templates/main/account_settings.html:232
 #, python-format
 msgid "Type your username %(username)s to confirm:"
 msgstr "اكتب اسم المستخدم %(username)s للتأكيد:"
 
-#: templates/main/account_settings.html:223
+#: templates/main/account_settings.html:240
 msgid "Delete My Account"
 msgstr "حذف حسابي"
 
@@ -1260,28 +1298,29 @@ msgid "Restart Stremio and try again"
 msgstr "إعادة تشغيل ستريميو وحاول مجدداً"
 
 #: templates/main/content_detail.html:23
-#: templates/main/upload_subtitle.html:106
 msgid "Content Information"
 msgstr "معلومات المحتوى"
 
 #: templates/main/content_detail.html:28
-#: templates/main/upload_subtitle.html:119
 msgid "Type:"
 msgstr "النوع:"
 
 #: templates/main/content_detail.html:30 templates/main/dashboard.html:63
-#: templates/main/upload_subtitle.html:121
+#: templates/main/upload_subtitle.html:162
+msgid "Movie"
+msgstr "فيلم"
+
+#: templates/main/content_detail.html:30 templates/main/dashboard.html:63
+#: templates/main/upload_subtitle.html:162
 msgid "Series"
 msgstr "مسلسل تلفزيوني"
 
 #: templates/main/content_detail.html:34
-#: templates/main/upload_subtitle.html:125
 msgid "ID:"
 msgstr "ID:"
 
 #: templates/main/content_detail.html:38
 #: templates/main/selected_subtitles.html:92
-#: templates/main/upload_subtitle.html:129
 msgid "Video Hash:"
 msgstr "هاش الفيديو:"
 
@@ -1290,12 +1329,10 @@ msgid "Filename:"
 msgstr "اسم الملف:"
 
 #: templates/main/content_detail.html:50
-#: templates/main/upload_subtitle.html:135
 msgid "Season:"
 msgstr "الموسم:"
 
 #: templates/main/content_detail.html:55
-#: templates/main/upload_subtitle.html:140
 msgid "Episode:"
 msgstr "الحلقة:"
 
@@ -1323,9 +1360,18 @@ msgstr "ترجمات المجتمع"
 msgid "Reset All Selections"
 msgstr "إعادة تعيين جميع الاختيارات"
 
+#: templates/main/content_detail.html:111
+msgid "Reset"
+msgstr "إعادة تعيين"
+
 #: templates/main/content_detail.html:115
 msgid "Upload New"
 msgstr "تحميل جديد"
+
+#: templates/main/content_detail.html:115
+#: templates/main/upload_subtitle.html:197
+msgid "Upload"
+msgstr "رفع"
 
 #: templates/main/content_detail.html:130
 msgid "Currently Selected"
@@ -1436,51 +1482,55 @@ msgstr "التصويتات المقدمة"
 msgid "Stremio Community Subtitles Addon"
 msgstr "إضافة ترجمة مجتمع البث"
 
-#: templates/main/index.html:10
+#: templates/main/index.html:11
 msgid "Find, share, and vote on subtitles provided by the community for Stremio. Log in or register to get started and receive your personalized addon installation link."
 msgstr "البحث عن الترجمة المقدمة من المجتمع لستريميو ومشاركتها والتصويت عليها. قم بتسجيل الدخول أو التسجيل للبدء واستلام رابط تثبيت الإضافات الشخصية الخاص بك."
 
-#: templates/main/index.html:24
+#: templates/main/index.html:13
+msgid "Find, share, and vote on subtitles provided by the community for Stremio. Log in to get started and receive your personalized addon installation link."
+msgstr "ابحث عن الترجمات التي يوفرها المجتمع لستريميو وشاركها وصوّت عليها. سجّل الدخول للبدء والحصول على رابط تثبيت الإضافة الخاص بك."
+
+#: templates/main/index.html:30
 msgid "Find Subtitles"
 msgstr "البحث عن الترجمات"
 
-#: templates/main/index.html:25
+#: templates/main/index.html:31
 msgid "Easily find subtitles for your favorite movies and TV shows directly in Stremio."
 msgstr "ابحث بسهولة عن ترجمات للأفلام والبرامج التلفزيونية المفضلة لديك مباشرة في ستريميو."
 
-#: templates/main/index.html:33
+#: templates/main/index.html:39
 msgid "Share Subtitles"
 msgstr "مشاركة الترجمة"
 
-#: templates/main/index.html:34
+#: templates/main/index.html:40
 msgid "Upload and share your subtitles with the community to help others enjoy content in their language."
 msgstr "قم بتحميل ومشاركة الترجمات الخاصة بك مع المجتمع لمساعدة الآخرين على الاستمتاع بالمحتوى بلغتهم."
 
-#: templates/main/index.html:42
+#: templates/main/index.html:48
 msgid "Vote on Quality"
 msgstr "التصويت على الجودة"
 
-#: templates/main/index.html:43
+#: templates/main/index.html:49
 msgid "Vote on subtitles to help others find the best quality translations for their viewing experience."
 msgstr "قم بالتصويت على الترجمات لمساعدة الآخرين على العثور على أفضل ترجمات ذات جودة لتجربتهم."
 
-#: templates/main/index.html:51
+#: templates/main/index.html:57
 msgid "How It Works"
 msgstr "كيف تعمل"
 
-#: templates/main/index.html:57
+#: templates/main/index.html:64
 msgid "Register for an account"
 msgstr "سجل للحصول على حساب"
 
-#: templates/main/index.html:58
+#: templates/main/index.html:66
 msgid "Install the addon in Stremio using your personal link"
 msgstr "قم بتثبيت الإضافة في ستريميو باستخدام رابطك الشخصي"
 
-#: templates/main/index.html:59
+#: templates/main/index.html:67
 msgid "Start watching content with community subtitles"
 msgstr "البدء في مشاهدة المحتوى مع ترجمة المجتمع"
 
-#: templates/main/index.html:60
+#: templates/main/index.html:68
 msgid "Upload your own subtitles or vote on existing ones"
 msgstr "قم بتحميل الترجمات الخاصة بك أو التصويت على الترجمات الموجودة"
 
@@ -1549,171 +1599,327 @@ msgstr "لا يوجد اختيار بعد"
 msgid "You haven't selected any subtitles yet."
 msgstr "لم تقم باختيار أي ترجمات بعد."
 
-#: templates/main/upload_subtitle.html:12
-msgid "Advanced Users"
-msgstr "المستخدمين المتقدمين"
+#: templates/main/upload_subtitle.html:9
+msgid "Find the title, then add one file or a ZIP with the whole season."
+msgstr "ابحث عن العنوان، ثم أضف ملفاً واحداً أو ملف ZIP للموسم كاملاً."
 
-#: templates/main/upload_subtitle.html:16
-msgid "Advanced Upload Mode:"
-msgstr "وضع التحميل المتقدم:"
+#: templates/main/upload_subtitle.html:11
+msgid "This page needs JavaScript."
+msgstr "تحتاج هذه الصفحة إلى JavaScript."
 
-#: templates/main/upload_subtitle.html:16
-msgid "This feature is for experienced users who want to upload subtitles without having an activity entry in their dashboard."
-msgstr "هذه الميزة للمستخدمين ذوي الخبرة الذين يريدون تحميل الترجمات دون إدخال نشاط في لوحة التحكم الخاصة بهم."
+#: templates/main/upload_subtitle.html:13
+msgid "Choose a title"
+msgstr "اختر عنواناً"
 
-#: templates/main/upload_subtitle.html:18
-msgid "You'll need to provide the Content ID manually. To upload subtitles for what you are watching right now, open the activity entry for it from the"
-msgstr "سوف تحتاج إلى توفير معرف المحتوى يدوياً. لتحميل الترجمات لما تشاهده الآن، افتح إدخال النشاط له من"
+#: templates/main/upload_subtitle.html:14
+msgid "What are these subtitles for?"
+msgstr "لأي محتوى هذه الترجمات؟"
+
+#: templates/main/upload_subtitle.html:17
+msgid "Title, ID or link from IMDb or Kitsu"
+msgstr "العنوان أو المعرّف أو رابط من IMDb أو Kitsu"
+
+#: templates/main/upload_subtitle.html:20
+msgid "Type"
+msgstr "النوع"
+
+#: templates/main/upload_subtitle.html:21
+msgid "All"
+msgstr "الكل"
+
+#: templates/main/upload_subtitle.html:22
+msgid "Movies"
+msgstr "أفلام"
 
 #: templates/main/upload_subtitle.html:23
-msgid "Upload a subtitle file for"
-msgstr "تحميل ملف الترجمة لـ"
+msgid "TV series"
+msgstr "مسلسلات"
 
-#: templates/main/upload_subtitle.html:39
-msgid "Subtitle Information"
-msgstr "معلومات الترجمة"
+#: templates/main/upload_subtitle.html:24
+#: templates/main/upload_subtitle.html:162
+msgid "Anime"
+msgstr "أنمي"
 
-#: templates/main/upload_subtitle.html:50
-msgid "Content Identification"
-msgstr "تعريف المحتوى"
+#: templates/main/upload_subtitle.html:27
+msgid "Recently watched"
+msgstr "شوهد مؤخراً"
 
-#: templates/main/upload_subtitle.html:51
-msgid "Provide the Content ID and type for the content you want to upload subtitles for:"
-msgstr "توفير ID وكتابة المحتوى الذي تريد تحميل الترجمة لـ:"
+#: templates/main/upload_subtitle.html:34
+msgid "Chosen title"
+msgstr "العنوان المختار"
+
+#: templates/main/upload_subtitle.html:41
+msgid "Choose files"
+msgstr "اختر الملفات"
+
+#: templates/main/upload_subtitle.html:42
+#, python-format
+msgid "up to %(size)s MB"
+msgstr "حتى %(size)s ميغابايت"
+
+#: templates/main/upload_subtitle.html:47
+msgid "Files"
+msgstr "الملفات"
 
 #: templates/main/upload_subtitle.html:53
-msgid "IMDB ID:"
-msgstr "IMDB ID:"
+msgid "Change file"
+msgstr "تغيير الملف"
 
-#: templates/main/upload_subtitle.html:53
-#: templates/main/upload_subtitle.html:54
-msgid "Format like"
-msgstr "التنسيق مثل"
+#: templates/main/upload_subtitle.html:56
+msgid "Which file?"
+msgstr "أي ملف؟"
 
-#: templates/main/upload_subtitle.html:53
-msgid "(for movies and TV series)"
-msgstr "(بالنسبة للمسلسلات والافلام)"
+#: templates/main/upload_subtitle.html:61
+msgid "Season"
+msgstr "الموسم"
 
-#: templates/main/upload_subtitle.html:54
-msgid "Kitsu ID:"
-msgstr "Kitsu ID:"
+#: templates/main/upload_subtitle.html:66
+msgid "File"
+msgstr "الملف"
 
-#: templates/main/upload_subtitle.html:54
-msgid "(for anime)"
-msgstr "(للأنمي)"
+#: templates/main/upload_subtitle.html:66
+msgid "Episode"
+msgstr "الحلقة"
 
-#: templates/main/upload_subtitle.html:62
-msgid "Enter IMDB ID (tt1234567) or Kitsu ID (kitsu:12345)"
-msgstr "Enter IMDB ID (tt1234567) or Kitsu ID (kitsu:12345)"
+#: templates/main/upload_subtitle.html:72
+#: templates/main/upload_subtitle.html:73
+msgid "Details"
+msgstr "التفاصيل"
 
-#: templates/main/upload_subtitle.html:71
-msgid "Season number (default: 1). Ignore for kitsu"
-msgstr "رقم الموسم (الافتراضي: 1). تجاهل لـ kitsu"
+#: templates/main/upload_subtitle.html:76
+msgid "Subtitle Language"
+msgstr "لغة الترجمة"
 
-#: templates/main/upload_subtitle.html:74
-msgid "Episode number (required for series)"
-msgstr "رقم الحلقة (مطلوب للمسلسلات)"
-
-#: templates/main/upload_subtitle.html:84
-msgid "Enter 'utf8' (default), 'auto' for automatic detection, or a specific encoding like 'cp1250', 'latin1', etc."
-msgstr "أدخل 'utf8' (الافتراضي)، 'تلقائي' للكشف التلقائي، أو ترميز محدد مثل 'cp1250', 'latin1', الخ."
+#: templates/main/upload_subtitle.html:79
+msgid "Your languages"
+msgstr "لغاتك"
 
 #: templates/main/upload_subtitle.html:85
-msgid "Select FPS only for subtitle formats that use frames. Leave as 'Auto' if unsure."
-msgstr "حدد FPS فقط لتنسيقات الترجمة التي تستخدم الإطار. اتركه كـ \"تلقائي\" إذا لم يكن مؤكداً."
+msgid "Other languages"
+msgstr "لغات أخرى"
 
-#: templates/main/upload_subtitle.html:111
-msgid "Title:"
-msgstr "العنوان:"
+#: templates/main/upload_subtitle.html:93
+msgid "Video version"
+msgstr "إصدار الفيديو"
 
-#: templates/main/upload_subtitle.html:157
-msgid "How to Find Content IDs"
-msgstr "كيفية العثور على معرفات المحتوى ID"
+#: templates/main/upload_subtitle.html:98
+msgid "Author (Optional)"
+msgstr "المؤلف (اختياري)"
 
-#: templates/main/upload_subtitle.html:160
-msgid "IMDB ID (Movies & TV Shows):"
-msgstr "معرف IMDB (الأفلام و البرامج التلفزيونية):"
+#: templates/main/upload_subtitle.html:107
+msgid "Encoding and FPS: automatic"
+msgstr "الترميز وعدد الإطارات: تلقائي"
 
-#: templates/main/upload_subtitle.html:162
-#: templates/main/upload_subtitle.html:169
-msgid "Go to"
-msgstr "الذهاب إلى"
+#: templates/main/upload_subtitle.html:110
+msgid "Encoding"
+msgstr "الترميز"
 
-#: templates/main/upload_subtitle.html:163
-msgid "Search for your content"
-msgstr "البحث عن المحتوى الخاص بك"
+#: templates/main/upload_subtitle.html:112
+#: templates/main/upload_subtitle.html:121
+msgid "Auto"
+msgstr "تلقائي"
 
-#: templates/main/upload_subtitle.html:164
-msgid "Copy the ID from URL (e.g.,"
-msgstr "نسخ الـ ID من عنوان URL (على سبيل المثال"
-
-#: templates/main/upload_subtitle.html:167
-msgid "Kitsu ID (Anime):"
-msgstr "Kitsu ID (Anime):"
-
-#: templates/main/upload_subtitle.html:170
-msgid "Search for your anime"
-msgstr "البحث عن أنمي"
-
-#: templates/main/upload_subtitle.html:171
-msgid "Investigate url of the thumbnail"
-msgstr "التحقق من رابط الصورة المصغرة"
-
-#: templates/main/upload_subtitle.html:172
-msgid "Copy the ID from thumbnail's"
-msgstr "نسخ المعرف من الصورة المصغرة"
-
-#: templates/main/upload_subtitle.html:172
-msgid "and add"
-msgstr "وأضف"
-
-#: templates/main/upload_subtitle.html:172
-msgid "prefix"
-msgstr "بادئة"
-
-#: templates/main/upload_subtitle.html:173
-msgid "Example:"
-msgstr "مثال:"
-
-#: templates/main/upload_subtitle.html:182
-msgid "Subtitle Guidelines"
-msgstr "إرشادات الترجمة"
-
-#: templates/main/upload_subtitle.html:186
-msgid "Supported formats: SRT, SUB, ASS, SSA, TXT"
-msgstr "الصيغ المدعومة: SRT وSUB وASS وSSA وTXT"
-
-#: templates/main/upload_subtitle.html:187
-msgid "Maximum file size: 2MB"
-msgstr "الحد الأقصى لحجم الملف: 2MB"
-
-#: templates/main/upload_subtitle.html:188
-msgid "Ensure proper timing and formatting"
-msgstr "ضمان التوقيت المناسب والتنسيق المناسب"
-
-#: templates/main/upload_subtitle.html:189
-msgid "Avoid hardcoded advertisements"
-msgstr "تجنب الإعلانات المشفرة"
-
-#: templates/main/upload_subtitle.html:190
-msgid "Respect copyright and intellectual property"
-msgstr "احترام حقوق الطبع والنشر والملكية الفكرية"
-
-#: templates/main/upload_subtitle.html:192
-msgid "Advanced:"
-msgstr "المتقدم:"
-
-#: templates/main/upload_subtitle.html:192
-msgid "No video hash association"
-msgstr "لا يوجد تزامن لـ hash الفيديو"
-
-#: templates/main/upload_subtitle.html:204
-msgid "Back to Home"
-msgstr "العودة إلى الصفحة الرئيسية"
-
-#: templates/main/upload_subtitle.html:207
+#: templates/main/upload_subtitle.html:142
 msgid "Back to Content"
 msgstr "العودة إلى المحتوى"
+
+#: templates/main/upload_subtitle.html:144
+msgid "Another title"
+msgstr "عنوان آخر"
+
+#: templates/main/upload_subtitle.html:163
+#, python-brace-format
+msgid "Seasons: {n}"
+msgstr "المواسم: {n}"
+
+#: templates/main/upload_subtitle.html:164
+#, python-brace-format
+msgid "Episodes: {n}"
+msgstr "الحلقات: {n}"
+
+#: templates/main/upload_subtitle.html:165
+#, python-brace-format
+msgid "Season {season}, episode {episode}"
+msgstr "الموسم {season}، الحلقة {episode}"
+
+#: templates/main/upload_subtitle.html:166
+#, python-brace-format
+msgid "Episode {episode}"
+msgstr "الحلقة {episode}"
+
+#: templates/main/upload_subtitle.html:167
+#, python-brace-format
+msgid "Season {season}"
+msgstr "الموسم {season}"
+
+#: templates/main/upload_subtitle.html:168
+msgid "Specials"
+msgstr "حلقات خاصة"
+
+#: templates/main/upload_subtitle.html:169
+msgid "Several seasons"
+msgstr "عدة مواسم"
+
+#: templates/main/upload_subtitle.html:170
+msgid "Change title"
+msgstr "تغيير العنوان"
+
+#: templates/main/upload_subtitle.html:171
+#, python-brace-format
+msgid "Nothing matches \"{query}\". Try the original title or paste a link from IMDb or Kitsu."
+msgstr "لا توجد نتائج مطابقة لـ \"{query}\". جرّب العنوان الأصلي أو الصق رابطاً من IMDb أو Kitsu."
+
+#: templates/main/upload_subtitle.html:172
+#, python-brace-format
+msgid "Nothing of this type matches \"{query}\"."
+msgstr "لا يوجد شيء من هذا النوع يطابق \"{query}\"."
+
+#: templates/main/upload_subtitle.html:173
+msgid "Something went wrong. Refresh the page and try again."
+msgstr "حدث خطأ ما. حدّث الصفحة وحاول مرة أخرى."
+
+#: templates/main/upload_subtitle.html:174
+msgid "No connection to the server. Try again in a moment."
+msgstr "لا يوجد اتصال بالخادم. حاول مرة أخرى بعد قليل."
+
+#: templates/main/upload_subtitle.html:175
+msgid "Drop the subtitle file here"
+msgstr "أفلت ملف الترجمة هنا"
+
+#: templates/main/upload_subtitle.html:176
+msgid "Drop an episode or a ZIP with the season here"
+msgstr "أفلت هنا حلقة أو ملف ZIP للموسم"
+
+#: templates/main/upload_subtitle.html:177
+msgid "We will recognize the encoding and the video version."
+msgstr "سنتعرف على الترميز وإصدار الفيديو."
+
+#: templates/main/upload_subtitle.html:178
+msgid "Episodes are matched by file names. You can also choose several files at once."
+msgstr "تتم مطابقة الحلقات حسب أسماء الملفات. يمكنك أيضاً اختيار عدة ملفات دفعة واحدة."
+
+#: templates/main/upload_subtitle.html:179
+#, python-brace-format
+msgid "These files are too large. The limit is {size} MB."
+msgstr "هذه الملفات كبيرة جداً. الحد الأقصى هو {size} ميغابايت."
+
+#: templates/main/upload_subtitle.html:180
+#, python-brace-format
+msgid "This file type is not supported: {name}"
+msgstr "نوع الملف هذا غير مدعوم: {name}"
+
+#: templates/main/upload_subtitle.html:181
+#, python-brace-format
+msgid "Files: {n}"
+msgstr "الملفات: {n}"
+
+#: templates/main/upload_subtitle.html:182
+msgid "Ready to upload"
+msgstr "جاهز للرفع"
+
+#: templates/main/upload_subtitle.html:183
+#, python-brace-format
+msgid "Matched files: {n} of {total}"
+msgstr "الملفات المطابقة: {n} من {total}"
+
+#: templates/main/upload_subtitle.html:184
+#, python-brace-format
+msgid "Episodes covered: {n} of {total}"
+msgstr "الحلقات المغطاة: {n} من {total}"
+
+#: templates/main/upload_subtitle.html:185
+msgid "All episodes covered"
+msgstr "تمت تغطية جميع الحلقات"
+
+#: templates/main/upload_subtitle.html:186
+msgid "Skip this file"
+msgstr "تخطي هذا الملف"
+
+#: templates/main/upload_subtitle.html:187
+msgid "Episode not recognized"
+msgstr "لم يتم التعرف على الحلقة"
+
+#: templates/main/upload_subtitle.html:188
+msgid "Skipped, a different language"
+msgstr "تم التخطي، لغة مختلفة"
+
+#: templates/main/upload_subtitle.html:189
+msgid "Skipped"
+msgstr "تم التخطي"
+
+#: templates/main/upload_subtitle.html:190
+msgid "Another file has this episode too"
+msgstr "هناك ملف آخر لهذه الحلقة أيضاً"
+
+#: templates/main/upload_subtitle.html:191
+#, python-brace-format
+msgid "Files without an episode that will be skipped: {n}"
+msgstr "ملفات بدون حلقة سيتم تخطيها: {n}"
+
+#: templates/main/upload_subtitle.html:192
+#, python-brace-format
+msgid "Episode for the file {name}"
+msgstr "حلقة الملف {name}"
+
+#: templates/main/upload_subtitle.html:193
+#, python-brace-format
+msgid "Season for the file {name}"
+msgstr "موسم الملف {name}"
+
+#: templates/main/upload_subtitle.html:194
+msgid "Read from the file name, you can correct it."
+msgstr "تمت قراءته من اسم الملف، ويمكنك تصحيحه."
+
+#: templates/main/upload_subtitle.html:195
+msgid "Leave empty to use the name of each file."
+msgstr "اتركه فارغاً لاستخدام اسم كل ملف."
+
+#: templates/main/upload_subtitle.html:196
+msgid "Name of each file"
+msgstr "اسم كل ملف"
+
+#: templates/main/upload_subtitle.html:198
+msgid "Uploading..."
+msgstr "جارٍ الرفع..."
+
+#: templates/main/upload_subtitle.html:199
+msgid "Subtitles uploaded"
+msgstr "تم رفع الترجمات"
+
+#: templates/main/upload_subtitle.html:200
+msgid "Nothing was uploaded"
+msgstr "لم يتم رفع أي شيء"
+
+#: templates/main/upload_subtitle.html:201
+#, python-brace-format
+msgid "Added: {n}"
+msgstr "تمت الإضافة: {n}"
+
+#: templates/main/upload_subtitle.html:202
+#, python-brace-format
+msgid "Already in the database: {n}"
+msgstr "موجودة مسبقاً في قاعدة البيانات: {n}"
+
+#: templates/main/upload_subtitle.html:203
+#, python-brace-format
+msgid "Not added: {n}"
+msgstr "لم تتم إضافتها: {n}"
+
+#: templates/main/upload_subtitle.html:204
+msgid "They are already selected on your account, so Stremio will show them next time you play it."
+msgstr "تم اختيارها مسبقاً في حسابك، لذا سيعرضها ستريميو في المرة القادمة التي تشغّل فيها المحتوى."
+
+#: templates/main/upload_subtitle.html:205
+msgid "Subtitle uploaded, but failed to auto-select."
+msgstr "تم رفع الترجمة ، ولكن فشل في التحديد التلقائي."
+
+#: templates/main/upload_subtitle.html:206
+msgid "Upload another season"
+msgstr "رفع موسم آخر"
+
+#: templates/main/upload_subtitle.html:207
+msgid "Upload another file"
+msgstr "رفع ملف آخر"
 
 #: templates/main/voted_subtitles.html:4 templates/main/voted_subtitles.html:9
 msgid "Voted Subtitles"
@@ -1785,6 +1991,8 @@ msgid "Your SubDL API key"
 msgstr "مفتاح API الخاص بك SubDL"
 
 #: templates/providers/subdl_form.html:7
+#: templates/providers/subsource_form.html:7
+#: templates/providers/subsro_form.html:7
 msgid "Get your API key from"
 msgstr "الحصول على مفتاح API الخاص بك من"
 
@@ -1824,4 +2032,24 @@ msgstr "SubSource يرجع ملفات ZIP التي قد تحتوي على تنس
 #: templates/providers/subsource_form.html:23
 msgid "SubSource offers API access for subtitle downloads. Check their website for current limits."
 msgstr "يوفر SubSource الوصول إلى API لتنزيلات الترجمة. تحقق من موقعهم الإلكتروني بالحدود الحالية."
+
+#: templates/providers/subsro_form.html:3
+msgid "Subs.ro API Key"
+msgstr "مفتاح API لـ Subs.ro"
+
+#: templates/providers/subsro_form.html:5
+msgid "Your Subs.ro API key"
+msgstr "مفتاح API الخاص بك لـ Subs.ro"
+
+#: templates/providers/subsro_form.html:13
+msgid "is a Romanian subtitle database. It primarily offers Romanian subtitles, but also supports English, Italian, French, German, Hungarian, Greek, Portuguese and Spanish."
+msgstr "هي قاعدة بيانات ترجمات رومانية. توفر بشكل أساسي ترجمات بالرومانية، وتدعم أيضاً الإنجليزية والإيطالية والفرنسية والألمانية والمجرية واليونانية والبرتغالية والإسبانية."
+
+#: templates/providers/subtitledb_form.html:4
+msgid "is a free subtitle database. No authentication required — just click Connect to activate."
+msgstr "هي قاعدة بيانات ترجمات مجانية. لا تتطلب تسجيل دخول، فقط انقر على اتصال لتفعيلها."
+
+#: templates/providers/subtitledb_form.html:7
+msgid "Rate limit: 150 downloads/hour. Subtitles are fetched directly by your player."
+msgstr "الحد: 150 عملية تنزيل في الساعة. يجلب المشغّل لديك الترجمات مباشرة."
 

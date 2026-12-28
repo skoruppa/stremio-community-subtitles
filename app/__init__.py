@@ -263,7 +263,8 @@ def create_app():
             'tr': {'flag': '🇹🇷', 'name': 'Türkçe'},
             'ar': {'flag': '🇸🇦', 'name': 'العربية'},
             'he': {'flag': '🇮🇱', 'name': 'עברית'},
-            'vi': {'flag': '🇻🇳', 'name': 'Tiếng Việt'}
+            'vi': {'flag': '🇻🇳', 'name': 'Tiếng Việt'},
+            'ro': {'flag': '🇷🇴', 'name': 'Română'}
         }
         
         # Use same logic as get_locale()
