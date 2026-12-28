@@ -75,9 +75,8 @@ fi
 
 if [ "$ANIME_ONLY" = false ]; then
     echo "[$(date)] Pełny rebuild kontenerów..."
-    docker compose down --remove-orphans
-    docker compose build --no-cache
-    docker compose up -d
+    docker compose build --pull
+    docker compose up -d --remove-orphans
 
     # Czyszczenie starych obrazów
     echo "[$(date)] Czyszczenie starych obrazów Docker..."
