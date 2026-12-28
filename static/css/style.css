@@ -142,6 +142,25 @@ body {
     box-shadow: var(--app-shadow);
 }
 
+.language-menu.show {
+    display: grid;
+    grid-template-columns: repeat(2, max-content);
+}
+
+.language-menu .dropdown-header {
+    grid-column: 1 / -1;
+}
+
+@media (max-width: 575.98px) {
+    .language-menu.dropdown-menu-end[data-bs-popper] {
+        right: -3rem;
+    }
+
+    .language-menu .dropdown-item {
+        padding-inline: 0.75rem;
+    }
+}
+
 .theme-menu .dropdown-header {
     padding: 0.35rem 0.65rem 0.45rem;
 }

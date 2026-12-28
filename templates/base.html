@@ -128,7 +128,7 @@
                     <button class="theme-toggle" type="button" id="langDropdownMobile" data-bs-toggle="dropdown" aria-expanded="false" aria-label="{{ _('Language') }}" title="{{ _('Language') }}">
                         <span aria-hidden="true">{{ language_map.get(current_language, language_map['en'])['flag'] }}</span>
                     </button>
-                    <ul class="dropdown-menu dropdown-menu-end theme-menu" aria-labelledby="langDropdownMobile">
+                    <ul class="dropdown-menu dropdown-menu-end theme-menu language-menu" aria-labelledby="langDropdownMobile">
                         <div class="dropdown-header">{{ _('Language') }}</div>
                         {% for lang_code in supported_languages %}
                         <li><a class="dropdown-item" href="{{ url_for('language.set_language', lang_code=lang_code) }}">
@@ -183,7 +183,7 @@
                         <button class="theme-toggle" type="button" id="langDropdown" data-bs-toggle="dropdown" aria-expanded="false" aria-label="{{ _('Language') }}" title="{{ _('Language') }}">
                             <span aria-hidden="true">{{ language_map.get(current_language, language_map['en'])['flag'] }}</span>
                         </button>
-                        <ul class="dropdown-menu dropdown-menu-end theme-menu" aria-labelledby="langDropdown">
+                        <ul class="dropdown-menu dropdown-menu-end theme-menu language-menu" aria-labelledby="langDropdown">
                             <div class="dropdown-header">{{ _('Language') }}</div>
                             {% for lang_code in supported_languages %}
                             <li><a class="dropdown-item" href="{{ url_for('language.set_language', lang_code=lang_code) }}">
