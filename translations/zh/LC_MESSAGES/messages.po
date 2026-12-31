@@ -3,7 +3,7 @@ msgstr ""
 "Project-Id-Version: stremio-community-subtitles\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
 "POT-Creation-Date: 2026-12-28 02:40+0100\n"
-"PO-Revision-Date: 2026-12-28 10:07\n"
+"PO-Revision-Date: 2026-12-29 05:41\n"
 "Last-Translator: \n"
 "Language-Team: Chinese Simplified\n"
 "MIME-Version: 1.0\n"
@@ -1977,3 +1977,4 @@ msgstr "%(provider)s：已达到每日下载上限，约 %(hours)s 小时后重�
 #, python-format
 msgid "%(provider)s: daily download limit reached. Try again tomorrow."
 msgstr "%(provider)s：已达到每日下载上限，请明天再试。"
+
